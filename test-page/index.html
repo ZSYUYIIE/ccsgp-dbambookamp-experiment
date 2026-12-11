@@ -19,6 +19,8 @@
     button, .filebtn { font-size: 1rem; padding: 10px 14px; border-radius: 8px; border: 0; background: #2f6b2f; color: #fff; cursor: pointer; margin: 4px 6px 4px 0; display: inline-block; }
     button:disabled { background: #9aa99a; cursor: default; }
     .filebtn input { display: none; }
+    .filebtn.off { background: #9aa99a; cursor: default; }
+    .hint { color: #b35900; font-size: 0.9rem; }
     .muted { color: #5b6b5b; font-size: 0.9rem; }
     .verdict { font-size: 1.4rem; font-weight: 700; margin: 8px 0 2px; }
     .healthy { color: #1f7a1f; } .stressed { color: #b35900; } .unsure { color: #555; }
@@ -52,19 +54,24 @@
   <section>
     <h2>2. Check one leaf</h2>
     <label>Species <select id="species"></select></label><br>
-    <label class="filebtn">📷 Take / pick a photo
+    <label class="filebtn off">📷 Take a photo
       <input id="single" type="file" accept="image/*" capture="environment" disabled>
     </label>
+    <label class="filebtn off">🖼️ Pick from gallery
+      <input id="singleGallery" type="file" accept="image/*" disabled>
+    </label>
+    <div class="hint needs-model">Tap "Load CLIP" in step 1 first and wait until it says "Loaded".</div>
     <div id="singleOut"></div>
   </section>
 
   <section>
     <h2>3. Batch test</h2>
     <p class="muted">Pick many photos of the species above (results go into a CSV you fill in with labels), or run the bundled sample set, which has labels.</p>
-    <label class="filebtn">🖼️ Pick several photos
+    <label class="filebtn off">🖼️ Pick several photos
       <input id="batch" type="file" accept="image/*" multiple disabled>
     </label>
     <button id="sample" disabled>Run sample set</button>
+    <div class="hint needs-model">Tap "Load CLIP" in step 1 first.</div>
     <button id="csv" disabled>Download CSV</button>
     <div id="batchStatus" class="muted"></div>
     <div id="timing" class="muted"></div>

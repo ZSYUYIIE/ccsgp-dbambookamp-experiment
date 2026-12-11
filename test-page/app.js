@@ -49,7 +49,9 @@ $('load').onclick = async () => {
     $('loadStatus').textContent =
       `Loaded ${config.model.id} on ${run.device}/${run.dtype} in ${(clip.loadMs / 1000).toFixed(1)} s ` +
       `(includes download the first time; reload the page to measure the cached load time).`;
-    for (const id of ['single', 'batch', 'sample']) $(id).disabled = false;
+    for (const id of ['single', 'singleGallery', 'batch', 'sample']) $(id).disabled = false;
+    document.querySelectorAll('.filebtn.off').forEach((el) => el.classList.remove('off'));
+    document.querySelectorAll('.needs-model').forEach((el) => el.remove());
   } catch (e) {
     $('loadStatus').textContent = `Failed: ${e.message}`;
     $('load').disabled = false;
@@ -82,7 +84,9 @@ function evaluate(row) {
 }
 
 // ---------- single photo ----------
-$('single').onchange = async (e) => {
+// "Take a photo" opens the camera directly (capture attribute); "Pick from
+// gallery" has no capture attribute, because Android then skips the gallery.
+$('single').onchange = $('singleGallery').onchange = async (e) => {
   const file = e.target.files[0];
   if (!file) return;
   $('singleOut').innerHTML = '<p class="muted">Checking…</p>';
