@@ -1,19 +1,9 @@
 // Pure scoring and verdict logic. No model code here, so the same file runs in
 // the browser test page, the Node evaluation script and (later) the app.
 
-export const GROUPS = ['healthy', 'stressed', 'not_leaf'];
+// Indonesian text lives in texts-id.js.
 
-// Draft Indonesian text. The owner should approve the wording before D4.
-export const VERDICT_TEXT_ID = {
-  healthy: 'Terlihat sehat',
-  stressed: 'Ada tanda stres/kerusakan',
-  unsure: 'Tidak dapat dipastikan',
-};
-export const REASON_TEXT_ID = {
-  not_leaf: 'Foto ini sepertinya bukan daun. Ambil foto ulang dari dekat.',
-  close: 'Hasilnya kurang jelas. Coba foto ulang dengan cahaya yang lebih terang.',
-};
-export const DISCLAIMER_ID = 'Pemeriksaan awal, bukan diagnosis.';
+export const GROUPS = ['healthy', 'stressed', 'not_leaf'];
 
 /** Returns [{ group, text }] for one species, with {leaf} filled in. */
 export function buildPrompts(config, species) {

@@ -1,5 +1,6 @@
 import { loadClip } from '../src/clip.js';
-import { buildPrompts, scoreImage, decide, VERDICT_TEXT_ID, REASON_TEXT_ID, DISCLAIMER_ID } from '../src/verdict.js';
+import { buildPrompts, scoreImage, decide } from '../src/verdict.js';
+import { VERDICT_TEXT_ID, REASON_TEXT_ID, DISCLAIMER_ID } from '../src/texts-id.js';
 
 const $ = (id) => document.getElementById(id);
 const config = await (await fetch('../config/prompts.json')).json();
@@ -45,7 +46,7 @@ $('load').onclick = async () => {
     }
   };
   try {
-    clip = await loadClip({ modelId: config.model.id, device: run.device, dtype: run.dtype, onProgress });
+    clip = await loadClip({ modelId: config.model.id, revision: config.model.revision, device: run.device, dtype: run.dtype, onProgress });
     $('loadStatus').textContent =
       `Loaded ${config.model.id} on ${run.device}/${run.dtype} in ${(clip.loadMs / 1000).toFixed(1)} s ` +
       `(includes download the first time; reload the page to measure the cached load time).`;

@@ -2,6 +2,9 @@
   "_readme": "Prompts are English on purpose: CLIP was trained on English captions. The app shows Indonesian text written in advance; the model never writes Indonesian. Each species has three groups. Keep the healthy and stressed groups roughly the same size. {leaf} is replaced by the species' leafName.",
   "model": {
     "id": "Xenova/clip-vit-base-patch32",
+    "_revision": "Pinned Hugging Face commit, so the model files can't change under the app. Update only on purpose, then re-run the evaluation and scripts/build-app.mjs.",
+    "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+    "dtype": "q8",
     "logitScale": 100
   },
   "verdict": {

@@ -62,7 +62,7 @@ const photos = parseCsv(await readFile(labelsPath, 'utf8'));
 const species = [...new Set(photos.map((p) => p.species))];
 
 console.log(`Loading ${config.model.id} (${dtype})…`);
-const clip = await loadClip({ modelId: config.model.id, device: 'cpu', dtype });
+const clip = await loadClip({ modelId: config.model.id, revision: config.model.revision, device: 'cpu', dtype });
 console.log(`Loaded in ${(clip.loadMs / 1000).toFixed(1)} s\n`);
 
 const promptsBySpecies = {};

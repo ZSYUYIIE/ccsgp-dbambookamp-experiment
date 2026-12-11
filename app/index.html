@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f6b2f">
+  <title>Cek Daun · D'Bamboo Kamp</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+  </header>
+
+  <main>
+    <!-- First run: download the model -->
+    <section id="screen-setup" class="screen" hidden>
+      <h2 id="setupTitle"></h2>
+      <p id="setupBody"></p>
+      <button id="downloadBtn" class="primary"></button>
+      <div id="progressWrap" hidden>
+        <div class="progress"><div id="progressBar"></div></div>
+        <p id="progressText" class="muted"></p>
+      </div>
+      <p id="setupError" class="error" hidden></p>
+    </section>
+
+    <!-- Loading the cached model -->
+    <section id="screen-loading" class="screen" hidden>
+      <p id="loadingText" class="muted center"></p>
+    </section>
+
+    <!-- Choose species -->
+    <section id="screen-species" class="screen" hidden>
+      <h2 id="chooseSpecies"></h2>
+      <div id="speciesList" class="species"></div>
+    </section>
+
+    <!-- Take photo -->
+    <section id="screen-photo" class="screen" hidden>
+      <h2><span id="photoTitle"></span>: <span id="photoSpecies"></span></h2>
+      <ul id="photoTips" class="tips"></ul>
+      <label class="primary filebtn"><span id="takePhoto"></span>
+        <input id="cameraInput" type="file" accept="image/*" capture="environment">
+      </label>
+      <label class="secondary filebtn"><span id="pickPhoto"></span>
+        <input id="galleryInput" type="file" accept="image/*">
+      </label>
+      <button id="backToSpecies" class="link"></button>
+    </section>
+
+    <!-- Checking -->
+    <section id="screen-checking" class="screen" hidden>
+      <img id="checkingImg" class="photo" alt="">
+      <p id="checkingText" class="center"></p>
+    </section>
+
+    <!-- Result -->
+    <section id="screen-result" class="screen" hidden>
+      <img id="resultImg" class="photo" alt="">
+      <div id="verdict" class="verdict"></div>
+      <p id="reason"></p>
+      <p id="nextStep"></p>
+      <p id="disclaimer" class="muted"></p>
+      <label class="primary filebtn"><span id="checkAgain"></span>
+        <input id="againCamera" type="file" accept="image/*" capture="environment">
+      </label>
+      <label class="secondary filebtn"><span id="againGallery"></span>
+        <input id="againGalleryInput" type="file" accept="image/*">
+      </label>
+      <button id="changeSpecies" class="link"></button>
+      <details>
+        <summary id="detailsLabel"></summary>
+        <pre id="detailsText"></pre>
+      </details>
+    </section>
+  </main>
+
+  <footer><span id="status"></span></footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
