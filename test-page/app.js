@@ -1,0 +1,203 @@
+import { loadClip } from '../src/clip.js';
+import { buildPrompts, scoreImage, decide, VERDICT_TEXT_ID, REASON_TEXT_ID, DISCLAIMER_ID } from '../src/verdict.js';
+
+const $ = (id) => document.getElementById(id);
+const config = await (await fetch('../config/prompts.json')).json();
+
+let clip = null;
+const promptCache = {}; // species -> prompts with embeddings
+let rows = []; // checked photos: { name, species, label, emb, ms, objectUrl }
+let lastSingle = null;
+const run = { device: '', dtype: '' };
+
+// ---------- setup ----------
+const hasWebGPU = !!navigator.gpu && !!(await navigator.gpu.requestAdapter().catch(() => null));
+$('device').innerHTML =
+  `<option value="wasm">WASM (CPU)</option>` + (hasWebGPU ? `<option value="webgpu">WebGPU</option>` : '');
+$('deviceInfo').textContent =
+  `WebGPU: ${hasWebGPU ? 'yes' : 'no'} · CPU cores: ${navigator.hardwareConcurrency ?? '?'} · ` +
+  `RAM: ${navigator.deviceMemory ? navigator.deviceMemory + ' GB (approx.)' : '?'}`;
+$('species').innerHTML = Object.entries(config.species)
+  .map(([k, v]) => `<option value="${k}">${v.labelId} (${k})</option>`)
+  .join('');
+for (const k of ['groupMethod', 'healthyMargin', 'stressedMargin', 'notLeafMax']) {
+  $(k).value = config.verdict[k];
+  $(k).addEventListener('change', rerender);
+}
+const verdictCfg = () => ({
+  groupMethod: $('groupMethod').value,
+  healthyMargin: +$('healthyMargin').value,
+  stressedMargin: +$('stressedMargin').value,
+  notLeafMax: +$('notLeafMax').value,
+});
+
+// ---------- model ----------
+$('load').onclick = async () => {
+  $('load').disabled = true;
+  run.device = $('device').value;
+  run.dtype = $('dtype').value;
+  const files = {};
+  const onProgress = (p) => {
+    if (p.status === 'progress' && p.total) {
+      files[p.file] = [p.loaded, p.total];
+      const [l, t] = Object.values(files).reduce((a, [x, y]) => [a[0] + x, a[1] + y], [0, 0]);
+      $('loadStatus').textContent = `Downloading… ${(l / 1e6).toFixed(0)} / ${(t / 1e6).toFixed(0)} MB`;
+    }
+  };
+  try {
+    clip = await loadClip({ modelId: config.model.id, device: run.device, dtype: run.dtype, onProgress });
+    $('loadStatus').textContent =
+      `Loaded ${config.model.id} on ${run.device}/${run.dtype} in ${(clip.loadMs / 1000).toFixed(1)} s ` +
+      `(includes download the first time; reload the page to measure the cached load time).`;
+    for (const id of ['single', 'batch', 'sample']) $(id).disabled = false;
+  } catch (e) {
+    $('loadStatus').textContent = `Failed: ${e.message}`;
+    $('load').disabled = false;
+    console.error(e);
+  }
+};
+
+async function promptsFor(species) {
+  if (!promptCache[species]) {
+    const prompts = buildPrompts(config, species);
+    const embs = await clip.embedTexts(prompts.map((p) => p.text));
+    promptCache[species] = prompts.map((p, i) => ({ ...p, emb: embs[i] }));
+  }
+  return promptCache[species];
+}
+
+async function check(input, name, species, label = '') {
+  await promptsFor(species);
+  const { emb, ms } = await clip.embedImage(input);
+  return { name, species, label, emb, ms };
+}
+
+function evaluate(row) {
+  const cfg = verdictCfg();
+  const { groupProbs, promptScores } = scoreImage(row.emb, promptCache[row.species], {
+    logitScale: config.model.logitScale,
+    groupMethod: cfg.groupMethod,
+  });
+  return { ...groupProbs, ...decide(groupProbs, cfg), promptScores };
+}
+
+// ---------- single photo ----------
+$('single').onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  $('singleOut').innerHTML = '<p class="muted">Checking…</p>';
+  const row = await check(file, file.name, $('species').value);
+  row.objectUrl = URL.createObjectURL(file);
+  lastSingle = row;
+  rows.push(row);
+  rerender();
+  e.target.value = '';
+};
+
+function renderSingle() {
+  if (!lastSingle) return;
+  const r = evaluate(lastSingle);
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  const bar = (x) => `<div class="bar" style="width:${Math.round(x * 100)}%"></div>`;
+  $('singleOut').innerHTML = `
+    <img class="preview" src="${lastSingle.objectUrl}" alt="">
+    <div class="verdict ${r.verdict}">${VERDICT_TEXT_ID[r.verdict]}</div>
+    ${r.reason ? `<div>${REASON_TEXT_ID[r.reason]}</div>` : ''}
+    <div class="muted">${DISCLAIMER_ID}</div>
+    <table>
+      <tr><th>healthy</th><td>${pct(r.healthy)}</td><td style="width:50%">${bar(r.healthy)}</td></tr>
+      <tr><th>stressed</th><td>${pct(r.stressed)}</td><td>${bar(r.stressed)}</td></tr>
+      <tr><th>not a leaf</th><td>${pct(r.not_leaf)}</td><td>${bar(r.not_leaf)}</td></tr>
+      <tr><th>gap</th><td colspan="2">${r.gap.toFixed(2)} (healthy if gap >= ${$('healthyMargin').value}, stressed if gap <= -${$('stressedMargin').value})</td></tr>
+      <tr><th>time</th><td colspan="2">${Math.round(lastSingle.ms)} ms</td></tr>
+    </table>
+    <p class="muted">Best-matching prompts:</p>
+    <table>${r.promptScores.slice(0, 5).map((p) => `<tr><td>${p.group}</td><td>${p.text}</td><td>${p.logit.toFixed(1)}</td></tr>`).join('')}</table>`;
+}
+
+// ---------- batch ----------
+$('batch').onchange = async (e) => {
+  const files = [...e.target.files];
+  const species = $('species').value;
+  for (const [i, f] of files.entries()) {
+    $('batchStatus').textContent = `Checking ${i + 1} / ${files.length}…`;
+    rows.push(await check(f, f.name, species));
+  }
+  $('batchStatus').textContent = `Done: ${files.length} photos.`;
+  $('csv').disabled = false;
+  e.target.value = '';
+  rerender();
+};
+
+$('sample').onclick = async () => {
+  const res = await fetch('../data/labels.csv');
+  if (!res.ok) {
+    $('batchStatus').textContent = 'No sample set on this server (data/labels.csv not found).';
+    return;
+  }
+  const lines = (await res.text()).trim().split('\n').slice(1);
+  $('sample').disabled = true;
+  let missing = 0;
+  for (const [i, line] of lines.entries()) {
+    const [file, species, label] = line.split(',');
+    $('batchStatus').textContent = `Checking ${i + 1} / ${lines.length}…`;
+    try {
+      rows.push(await check(new URL(`../data/photos/${file}`, location.href).href, file, species, label));
+    } catch {
+      missing++;
+    }
+  }
+  $('batchStatus').textContent = `Done: ${lines.length - missing} sample photos` +
+    (missing ? ` (${missing} not found on this server; photos are not published, see data/ATTRIBUTION.md).` : '.');
+  $('csv').disabled = false;
+  $('sample').disabled = false;
+  rerender();
+};
+
+function renderBatch() {
+  const evaluated = rows.map((r) => ({ ...r, ...evaluate(r) }));
+  const labelled = evaluated.filter((r) => r.label === 'healthy' || r.label === 'stressed');
+  if (labelled.length) {
+    const groups = { all: labelled };
+    for (const r of labelled) (groups[r.species] ??= []).push(r);
+    const line = ([k, rs]) => {
+      const dmg = rs.filter((r) => r.label === 'stressed');
+      const ok = rs.filter((r) => r.label === 'healthy');
+      const ans = rs.filter((r) => r.verdict !== 'unsure');
+      return `<tr><td>${k}</td><td>${rs.length}</td>
+        <td>${ans.length ? Math.round((100 * ans.filter((r) => r.verdict === r.label).length) / ans.length) + '%' : '-'}</td>
+        <td>${dmg.filter((r) => r.verdict === 'healthy').length}/${dmg.length}</td>
+        <td>${ok.filter((r) => r.verdict === 'stressed').length}/${ok.length}</td>
+        <td>${Math.round((100 * rs.filter((r) => r.verdict === 'unsure').length) / rs.length)}%</td></tr>`;
+    };
+    $('summary').innerHTML = `<table><tr><th></th><th>photos</th><th>agreement</th><th>false healthy</th><th>false stressed</th><th>can't tell</th></tr>
+      ${Object.entries(groups).map(line).join('')}</table>`;
+  }
+  const times = rows.map((r) => r.ms).sort((a, b) => a - b);
+  $('timing').textContent = times.length ? `Median time per photo: ${Math.round(times[times.length >> 1])} ms (${times.length} photos)` : '';
+  $('batchOut').innerHTML = `<table><tr><th>photo</th><th>species</th><th>label</th><th>verdict</th><th>gap</th><th>ms</th></tr>
+    ${evaluated.map((r) => `<tr><td>${r.name}</td><td>${r.species}</td><td>${r.label}</td>
+      <td class="${r.verdict}">${r.verdict}${r.reason ? ` (${r.reason})` : ''}</td><td>${r.gap.toFixed(2)}</td><td>${Math.round(r.ms)}</td></tr>`).join('')}</table>`;
+}
+
+function rerender() {
+  if (!clip) return;
+  renderSingle();
+  renderBatch();
+}
+
+// ---------- CSV ----------
+$('csv').onclick = () => {
+  const cfg = verdictCfg();
+  const device = `${run.device}/${run.dtype}; webgpu=${hasWebGPU}; cores=${navigator.hardwareConcurrency}; ram=${navigator.deviceMemory ?? '?'}; ${navigator.userAgent}`;
+  const head = ['file', 'species', 'label', 'verdict', 'reason', 'gap', 'healthy', 'stressed', 'not_leaf', 'top_prompt', 'ms', 'settings', 'device'];
+  const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
+  const body = rows.map((r) => {
+    const e = evaluate(r);
+    return [r.name, r.species, r.label, e.verdict, e.reason ?? '', e.gap.toFixed(3), e.healthy.toFixed(3), e.stressed.toFixed(3),
+      e.not_leaf.toFixed(3), e.promptScores[0].text, Math.round(r.ms), JSON.stringify(cfg), device].map(q).join(',');
+  });
+  const blob = new Blob([[head.join(','), ...body].join('\n')], { type: 'text/csv' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `clip-test-${Date.now()}.csv` });
+  a.click();
+};
