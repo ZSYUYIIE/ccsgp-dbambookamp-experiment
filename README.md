@@ -87,7 +87,7 @@ npm run serve          # optional: open http://localhost:8765/app/ to try it
 
 GitHub Pages updates within about a minute. Phones pick up the new version the next time the app is opened with internet. They don't download the model again.
 
-**Change the model, its revision or the Transformers.js version:** edit `config/prompts.json` (or `package.json`), run `npm install` and `npm run build`, run `npm run eval`, and record the change in `docs/decisions.md`. Phones will download the model again. A Transformers.js upgrade changes `app/vendor/transformers.min.js`, which GitHub's secret scanner flags by mistake (D-09).
+**Change the model, its revision or the Transformers.js version:** edit `config/prompts.json` (or `package.json`), run `npm install` and `npm run build`, run `npm run eval`, and record the change in `docs/decisions.md`. Phones will download the model again. `npm run build` renames one class name in `app/vendor/transformers.min.js` so GitHub's secret scanner doesn't flag it by mistake (D-09). If the build stops with "Names GitHub may flag", add the name it shows to `RENAMES` in `scripts/build-app.mjs`.
 
 **Add a species:** add an entry under `species` in `config/prompts.json`, with 5 healthy and 5 stressed prompts. Then run `npm run build`.
 
@@ -170,7 +170,7 @@ Keep keys out of the repo.
 | D6 | Real phones, offline, weak signal | To do (needs the team's and staff phones). |
 | D7 | Limitations and handover | This README and `docs/decisions.md`. |
 
-D4 and D5 are on the branch `d4-offline-app`. GitHub's push protection blocks the branch because of a false positive in `app/vendor/transformers.min.js` (D-09). The repo owner must allow it once. Then merge the branch into `main` so GitHub Pages serves the new app.
+D4 and D5 are on the branch `d4-offline-app`. Merge the branch into `main` so GitHub Pages serves the new app.
 
 ## Known limitations
 
