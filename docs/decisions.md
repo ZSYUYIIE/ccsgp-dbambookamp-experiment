@@ -23,7 +23,7 @@ The farm owner agreed to two separate tools: (1) an experiment management websit
   - PhenoVisionL: it only detects growth stages, and it was trained on deciduous woody plants.
   - PlantVillage models as the main model: in Mohanty et al. 2016, accuracy fell from 99.35% to 31.4% on photos from other sources.
   - Gemini's list (MobileNet, EfficientNet, ConvNeXt, YOLO, SegFormer, XGBoost): these are architectures without suitable trained weights.
-- **Still to test:** SigLIP-base (D2). It needs its own scoring (sigmoid, not softmax). Coffee Disease ConvNeXt remains a stretch goal.
+- **D2 result:** SigLIP-base was compared on 13 Dec; see D-14. CLIP stays in the app until the team decides (open question). Coffee Disease ConvNeXt remains a stretch goal.
 
 ### D-04 · No SmolVLM "explain" button in the MVP (Decided, 11 Dec)
 It would add about 180 MB of downloads, may crash low-RAM phones, and its explanation could contradict the verdict. Kept as future work.
@@ -36,8 +36,9 @@ CLIP was trained on English captions, so prompts stay English (`config/prompts.j
 - **Groups:** each species has 5 healthy prompts and 5 stressed prompts; all species share 5 "not a leaf" prompts.
 - **Scoring:** each group's score is its **best-matching prompt** (`max`), so a group can't win by having more prompts. A softmax over the three group scores then gives the probabilities.
 - **Gap:** `gap = (healthy − stressed) / (healthy + stressed)`.
-- **Margins:** the healthy margin (0.3) is stricter than the stressed margin (0.1), because a damaged leaf called healthy is the worst mistake. A photo with not-a-leaf ≥ 0.5 gets "can't tell".
-- **Open:** the margins must be tuned on D3 with farm photos taken on real phones, against a pass/fail target agreed with the owner.
+- **Margins:** the healthy margin is stricter than the stressed margin, because a damaged leaf called healthy is the worst mistake. A photo where not-a-leaf has ≥ 0.5 of the three groups gets "can't tell". The D1 values (0.3 / 0.1) were **replaced on 13 Dec by tuned values (0.7 / 0.05), see D-16**.
+- **Photo quality:** since 13 Dec a quality check runs before the model (D-15).
+- **Open:** the margins must be re-tuned with farm photos taken on real phones, against a pass/fail target agreed with the owner.
 
 ### D-07 · Phones download only CLIP's vision part (Decided, 11 Dec)
 - **What:** the text embeddings for every prompt are computed on a laptop (`npm run build`) and shipped in `app/model-data.json` (about 200 KB).
@@ -51,7 +52,7 @@ CLIP was trained on English captions, so prompts stay English (`config/prompts.j
 ### D-09 · Self-host Transformers.js and the ONNX Runtime files (Decided, 11 Dec)
 - **What:** `app/vendor/` holds `transformers.min.js` (0.6 MB), `ort-wasm-simd-threaded.asyncify.mjs` and the `.wasm` (27 MB), copied from `node_modules` by `npm run build` and committed to git.
 - **Why:** by default these load from the jsDelivr CDN, which breaks offline use.
-- **GitHub secret scanning:** it flags the class name `Mistral3ForConditionalGeneration` in `transformers.min.js` as a "Mistral AI API key" (32 characters next to the word "mistral"). This is a false positive: the file contains no keys. The repo owner allowed it once on 11 Dec 2026 via the link GitHub shows in the push error, choosing "It's a false positive". Expect the same block if the file changes (e.g. a Transformers.js upgrade), and check the flagged line before allowing it.
+- **GitHub secret scanning:** it flags the class name `Mistral3ForConditionalGeneration` in `transformers.min.js` as a "Mistral AI API key" (32 characters next to the word "mistral"). This is a false positive: the file contains no keys. The repo owner allowed it once on 11 Dec 2026 via the link GitHub shows in the push error, choosing "It's a false positive". Expect the same block if the file changes (e.g. a Transformers.js upgrade), and check the flagged line before allowing it. **13 Dec:** pushing the branch `d4-offline-app` was blocked again for commit `d1f75da` (`app/vendor/transformers.min.js` line 40, same false positive). The repo owner has to open the unblock link from the push error and choose "It's a false positive". The file must not be edited to get around the scanner.
 - **Rejected:** a GitHub Actions build step. It would keep binaries out of git, but it's one more thing to break after handover.
 
 ### D-10 · WASM only, no WebGPU, for now (Decided, 11 Dec)
@@ -77,6 +78,69 @@ CLIP was trained on English captions, so prompts stay English (`config/prompts.j
 - **Current setup:** the repo is public (free GitHub Pages) under the personal account `ZSYUYIIE`.
 - **To decide:** before the team leaves, transfer it to an account the farm controls, and decide whether to rename it. The name `…-experiment` could be confused with solution #1. Renaming changes the Pages address.
 
+### D-14 · D2: CLIP vs SigLIP (comparison done 13 Dec; choice Open)
+- **What was compared:** `Xenova/clip-vit-base-patch32` (the app's model) and `Xenova/siglip-base-patch16-224`, both int8 (q8), with the same prompts, on the 41 labelled public starter photos. `npm run eval` does this.
+- **SigLIP scoring:** SigLIP was trained with a sigmoid per text, not CLIP's softmax over all texts. So each prompt gets `sigmoid(117.33 × cosine − 12.93)`, using the learned scale and bias of `google/siglip-base-patch16-224` (read from its weights; Xenova's ONNX files were converted from that model). Each group takes its best prompt, and the gap and margins work as in D-06. Texts are padded to 64 tokens, as SigLIP expects.
+- **Fair comparison:** each model got its own margins, tuned on one half of the photos and measured on the other half (D-16).
+- **Results on the held-out half (20 photos), Node on a laptop:**
+
+  | Model | Damaged called healthy | Healthy called damaged | Healthy called healthy | Can't tell | Agreement* | Time per photo |
+  |---|---|---|---|---|---|---|
+  | CLIP (margins 0.7 / 0.05) | 0/10 | 1/10 | **0/10** | 50% | 90% | 42 ms |
+  | SigLIP (margins 0.1 / 0) | 0/10 | 1/10 | **4/10** | 30% | 93% | 97 ms |
+
+  Per species, held-out half (CLIP / SigLIP): coffee 63% / 50% can't tell, no mistakes for either; tomato 43% / 14% can't tell, 1/4 / 0/4 healthy called damaged; chili 40% / 20% can't tell, 0/2 / 1/2 healthy called damaged.
+
+  \*Agreement only counts photos where the tool gave an answer.
+- **In the browser** (the test page in headless Chrome, WASM, laptop, all 41 photos, same margins): CLIP 193 ms per photo, SigLIP 648 ms. Both had 0/21 damaged called healthy and 4/20 healthy called damaged; can't tell was 56% for CLIP and 32% for SigLIP. Browser and Node numbers differ a little because they resize images differently.
+- **Reading it:** SigLIP separates healthy from damaged leaves better on this set. Its damaged leaves almost all score below zero, and healthy ones above. With CLIP, damaged and healthy leaves overlap so much that the only safe margin means it never says "Terlihat sehat". Against SigLIP: it is about 3.4× slower in the browser, its vision file is 99 MB instead of 89 MB, and it did worse on the few chili (bell pepper) photos. The set is small (20 held-out photos, public, not from the farm), so one photo changes a rate by 10–25 points.
+- **Decision:** **not made here (open question).** The app keeps CLIP for now. The team should time SigLIP on a low-end staff phone with the test page (pick "siglip" in step 1). If a check takes less than a few seconds there, and SigLIP still looks better on farm photos, switch. Switching means changing `model` in `config/prompts.json` and teaching `scripts/build-app.mjs` and `app/app.js` to load SigLIP's classes (`SiglipTextModel`, `SiglipVisionModel`, output `pooler_output`) and to use its `scoring`, `logitScale` and `logitBias`.
+- **Gemini baseline:** not built into the code, because it needs an API key and must never be part of the deployed app. It stays a team task. See "Gemini baseline" in the README.
+
+### D-15 · D5: photo-quality check before the model (Decided 13 Dec; thresholds Provisional)
+- **What:** `src/quality.js` measures the photo and rejects it before the model runs if it is:
+  - too small (short side under 200 px),
+  - too dark (the brightest 10% of the photo is below grey level 70),
+  - washed out (the darkest 10% is above grey level 165),
+  - blurry (edge strength in the sharpest quarter of the photo is below 8).
+- **Answer:** "Tidak dapat dipastikan" with an Indonesian reason (`REASON_TEXT_ID` in `src/texts-id.js`) and an "Ambil foto ulang" button.
+- **Why these measures:**
+  - Brightness uses the darkest and brightest 10% instead of the average. Many starter photos have a white background, which would make an average-based check reject them.
+  - Sharpness looks at the sharpest quarter, so a sharp leaf in front of a blurred background still passes.
+- **How it runs:** in plain JavaScript on a 384-pixel grey copy of the photo, so the app, the test page and the Node scripts compute the same numbers. It takes a few milliseconds plus decoding the photo.
+- **Thresholds:** in `config/prompts.json` under `quality`; `enabled: false` turns the check off.
+- **Tested (`npm run quality`):** all 42 starter photos pass. All 168 deliberately degraded copies (42 each of: shrunk to 160 px, blurred, darkened to 15%, washed out) are rejected, each for the matching reason. The degraded copies go to `data/degraded/` and are not committed. The same result came from the app's own code in headless Chrome.
+- **Margins on the starter set:**
+  - Sharpness: the good photos score 13.6 or more, the blurred copies 4.4 or less.
+  - Darkness: the brightest 10% of the good photos is at grey level 134 or more; for the dark copies it is 38 or less.
+  - Washed out: the darkest 10% of the good photos is at 148 or less, and 179 or more for the washed-out copies. This margin is the smallest.
+- **Limits:**
+  - Mild blur and mild overexposure pass.
+  - A sharp, well-lit photo of soil passes this check; the model's not-a-leaf prompts are meant to catch it.
+  - Real phone photos may sit closer to the thresholds. Check them with the test page's CSV (it records the measurements) and adjust.
+
+### D-16 · D3: margins tuned on one half, reported on the other (method Decided 13 Dec; values Provisional)
+- **Split:** within each species and label, the photos are sorted by file name and alternate between the tuning half and the held-out half (21 / 20 photos). The split is the same every time, and every species and label is in both halves.
+- **Tuning:** `npm run eval` tries every pair of margins in the grid in `config/prompts.json` (`tuning`) on the tuning half. It keeps the pair with the lowest cost: `4 × damaged called healthy + 1 × healthy called damaged + 0.5 × can't tell`. The stressed margin may not be larger than the healthy margin.
+  - Equal cost: fewer damaged-called-healthy wins, then fewer can't-tell. If that is still tied, it takes the middle of the tied range.
+  - The weights put the worst mistake first. They are provisional until the owner gives a pass/fail target.
+- **Result:**
+  - CLIP: 0.7 / 0.05. Every healthy margin from 0.5 to 0.95 was equally good on the tuning half, so it took the middle.
+  - SigLIP: 0.1 / 0.
+  - Held-out numbers are in D-14.
+- **What changed in the app:** CLIP's margins went from 0.3 / 0.1 to 0.7 / 0.05.
+  - With the old margins, 2 of 21 damaged leaves were called healthy. With the new ones, none are.
+  - The cost: the app now answers "Tidak dapat dipastikan" for about half the starter photos, and on this set it never answers "Terlihat sehat".
+  - That is the safe side of the rule in D-06, but it makes the healthy answer useless until the model or prompts improve (see D-14).
+- **Re-tune when:** farm photos are labelled (use the folder layout, D-17), prompts change, or the model changes. Then update `verdict` in `config/prompts.json` and run `npm run build`.
+
+### D-17 · Labels from folders (Decided 13 Dec)
+- **What:** `npm run labels -- <photos> --out <labels.csv>` turns `<species>/<healthy|stressed|unsure|bad>/` folders, plus a top-level `bad/` folder, into `labels.csv` rows. The team sorts photos by dragging them into folders instead of typing file names.
+- **How the labels are used:**
+  - `unsure` photos are not scored.
+  - `bad` photos (blurry, dark, not a leaf) are reported separately by `npm run eval` and `npm run quality`; they should get "can't tell".
+- **Farm photos:** keep them in `data/farm/` (gitignored), because D-12 still applies.
+
 ---
 
 ## Open questions (waiting on the owner or on tests)
@@ -86,9 +150,12 @@ CLIP was trained on English captions, so prompts stay English (`config/prompts.j
 | Which species and varieties? (coffee: Arabica / Robusta?) | Prompts, species list | Owner |
 | Sample photos and the most common plant problems | D2/D3 evaluation | Owner |
 | Staff phone models | D6 testing, D-10 | Owner |
-| Pass/fail target (max % of damaged leaves called healthy, max % "can't tell") | D3 tuning, go/no-go | Owner + team |
-| Approval of the Indonesian wording | Release | Owner |
+| Pass/fail target (max % of damaged leaves called healthy, max % "can't tell"). Until then the tuning cost weights 4 / 1 / 0.5 stand in for it | D-16 tuning, go/no-go | Owner + team |
+| Approval of the Indonesian wording, including the new photo-quality messages (`REASON_TEXT_ID`) and "Ambil foto ulang" | Release | Owner |
 | May farm photos be public? | D-12 | Owner |
-| SigLIP vs CLIP | D-03 | Team, D2 |
-| Margin values | D-06 | Team, D3 |
+| Does SigLIP replace CLIP? It looks better on the starter set but is ~3.4× slower (D-14). Needs timing on a low-end staff phone and a check on farm photos | D-03, D-14 | Team, D6 |
+| Margin values on farm photos (now 0.7 / 0.05 for CLIP, tuned on 21 public photos) | D-06, D-16 | Team, after farm photos |
+| Photo-quality thresholds on real phone photos (now set on public photos) | D-15 | Team, D6 |
+| Testing on real phones: speed, camera, offline, weak signal | D-10, D-11, D-15 | Team, D6 |
+| Gemini baseline (needs an API key; manual, never deployed) | D-14 | Team |
 | Account ownership and repo name | D-13 | Team + owner |
