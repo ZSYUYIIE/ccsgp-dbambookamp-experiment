@@ -14,6 +14,14 @@
     "stressedMargin": 0.1,
     "notLeafMax": 0.5
   },
+  "quality": {
+    "_readme": "Photo-quality check (D5), run before the model. A photo that fails gets 'Tidak dapat dipastikan' with a reason. minShortSide: pixels on the short side. Grey levels go from 0 (black) to 255 (white). minBrightTenth: too dark if the brightest 10% of the photo is darker than this. maxDarkTenth: too bright (washed out) if the darkest 10% is brighter than this. minSharpness: blurry if the sharpest quarter of the photo has less edge strength than this. Provisional: set on public photos; check with eval/quality-check.mjs and with CSVs from the test page on real phones. enabled: false turns the check off.",
+    "enabled": true,
+    "minShortSide": 200,
+    "minBrightTenth": 70,
+    "maxDarkTenth": 165,
+    "minSharpness": 8
+  },
   "sharedPrompts": {
     "not_leaf": [
       "a photo of soil or the ground",

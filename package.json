@@ -5,6 +5,7 @@
     "build": "node scripts/build-app.mjs",
     "eval": "node eval/run-eval.mjs",
     "fetch-photos": "node eval/fetch-photos.mjs",
+    "quality": "node eval/quality-check.mjs",
     "serve": "node scripts/serve.mjs"
   },
   "type": "module",

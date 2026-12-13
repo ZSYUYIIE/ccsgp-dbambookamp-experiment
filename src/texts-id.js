@@ -17,6 +17,11 @@ export const NEXT_STEP_ID = {
 export const REASON_TEXT_ID = {
   not_leaf: 'Foto ini sepertinya bukan daun. Ambil foto ulang dari dekat.',
   close: 'Hasilnya kurang jelas. Coba foto ulang dengan cahaya yang lebih terang.',
+  // Photo-quality check (src/quality.js): the model is not run for these.
+  too_small: 'Foto terlalu kecil. Ambil foto ulang dengan kamera HP, jangan memakai tangkapan layar.',
+  too_dark: 'Foto terlalu gelap. Ambil foto ulang di tempat yang lebih terang.',
+  too_bright: 'Foto terlalu terang. Hindari sinar matahari langsung, lalu ambil foto ulang.',
+  blurry: 'Foto buram. Pegang HP dengan diam, ketuk layar pada daun agar fokus, lalu ambil foto ulang.',
 };
 
 export const DISCLAIMER_ID = 'Pemeriksaan awal, bukan diagnosis.';
@@ -49,6 +54,7 @@ export const UI_ID = {
   photoUnreadable: 'Foto tidak bisa dibaca. Coba ambil foto lagi.',
   // Result
   checkAgain: 'Foto daun lain',
+  retake: 'Ambil foto ulang',
   changeSpecies: 'Ganti tanaman',
   back: 'Kembali',
   details: 'Detail teknis',

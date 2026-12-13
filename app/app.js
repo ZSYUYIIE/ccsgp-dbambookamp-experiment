@@ -1,5 +1,6 @@
 import { AutoImageProcessor, CLIPVisionModelWithProjection, RawImage, env } from './vendor/transformers.min.js';
 import { scoreImage, decide, normalize } from './lib/verdict.js';
+import { measureQuality, checkQuality } from './lib/quality.js';
 import { VERDICT_TEXT_ID, NEXT_STEP_ID, REASON_TEXT_ID, DISCLAIMER_ID, UI_ID as T, fill } from './lib/texts-id.js';
 
 const $ = (id) => document.getElementById(id);
@@ -158,42 +159,55 @@ async function check(file) {
   await new Promise((r) => setTimeout(r, 50)); // let the "checking" screen paint first
 
   const t0 = performance.now();
-  let image, image_embeds;
+  let image, quality, stats, image_embeds;
   try {
     image = await RawImage.fromBlob(file);
-    ({ image_embeds } = await vision(await processor(image)));
+    // Photo-quality check first (D5): a bad photo never reaches the model.
+    stats = measureQuality(image);
+    quality = checkQuality(stats, data.quality);
+    if (quality.ok) ({ image_embeds } = await vision(await processor(image)));
   } catch (e) {
     console.error(e);
-    $('resultImg').src = lastUrl;
-    $('verdict').className = 'verdict unsure';
-    setText('verdict', VERDICT_TEXT_ID.unsure);
-    setText('reason', T.photoUnreadable);
-    setText('nextStep', NEXT_STEP_ID.unsure);
-    setText('detailsText', e.message);
-    show('result');
+    showResult({ verdict: 'unsure', reason: T.photoUnreadable, retake: true, details: e.message });
     return;
   }
   const ms = Math.round(performance.now() - t0);
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const photoLine =
+    `foto ${image.width}×${image.height} · gelap 10% ${stats.darkTenth} · terang 10% ${stats.brightTenth} · ` +
+    `ketajaman ${r1(stats.sharpness)} · ${ms} ms`;
+
+  if (!quality.ok) {
+    showResult({ verdict: 'unsure', reason: REASON_TEXT_ID[quality.reason], retake: true, details: `kualitas foto: ${quality.reason}\n${photoLine}` });
+    return;
+  }
 
   const { groupProbs, promptScores } = scoreImage(normalize(image_embeds.data), prompts[species], {
     logitScale: model.logitScale,
     groupMethod: data.verdict.groupMethod,
   });
   const r = decide(groupProbs, data.verdict);
-
-  $('resultImg').src = lastUrl;
-  $('verdict').className = `verdict ${r.verdict}`;
-  setText('verdict', VERDICT_TEXT_ID[r.verdict]);
-  setText('reason', r.reason ? REASON_TEXT_ID[r.reason] : '');
-  setText('nextStep', NEXT_STEP_ID[r.verdict]);
   const pct = (x) => `${Math.round(x * 100)}%`;
-  setText(
-    'detailsText',
-    `sehat ${pct(groupProbs.healthy)} · stres ${pct(groupProbs.stressed)} · bukan daun ${pct(groupProbs.not_leaf)}\n` +
-      `gap ${r.gap.toFixed(2)} · ${ms} ms · foto ${image.width}×${image.height}\n` +
+  showResult({
+    verdict: r.verdict,
+    reason: r.reason ? REASON_TEXT_ID[r.reason] : '',
+    retake: r.verdict === 'unsure',
+    details:
+      `sehat ${pct(groupProbs.healthy)} · stres ${pct(groupProbs.stressed)} · bukan daun ${pct(groupProbs.not_leaf)}\n` +
+      `gap ${r.gap.toFixed(2)} · ${photoLine}\n` +
       `paling mirip: "${promptScores[0].text}"\n` +
       `${model.id}@${model.revision.slice(0, 7)} ${model.dtype}`,
-  );
+  });
+}
+
+function showResult({ verdict, reason, retake, details }) {
+  $('resultImg').src = lastUrl;
+  $('verdict').className = `verdict ${verdict}`;
+  setText('verdict', VERDICT_TEXT_ID[verdict]);
+  setText('reason', reason);
+  setText('nextStep', NEXT_STEP_ID[verdict]);
+  setText('checkAgain', retake ? T.retake : T.checkAgain);
+  setText('detailsText', details);
   show('result');
 }
 

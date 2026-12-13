@@ -6,7 +6,8 @@
 // It does four things:
 // 1. Copies Transformers.js and the ONNX Runtime files into app/vendor/, so
 //    the app never needs a CDN (needed for offline use).
-// 2. Copies the shared logic (src/verdict.js, src/texts-id.js) into app/lib/.
+// 2. Copies the shared logic (src/verdict.js, src/quality.js, src/texts-id.js)
+//    into app/lib/.
 // 3. Computes the text embeddings for every prompt and writes
 //    app/model-data.json, so phones only download CLIP's vision part.
 // 4. Writes a content hash into app/sw.js, so phones pick up the new version.
@@ -38,7 +39,7 @@ console.log(`vendor: Transformers.js ${tjsVersion}, onnxruntime-web ${ortVersion
 
 // 2. Shared logic
 await mkdir(path.join(APP, 'lib'), { recursive: true });
-for (const f of ['verdict.js', 'texts-id.js']) await copyFile(path.join(ROOT, 'src', f), path.join(APP, 'lib', f));
+for (const f of ['verdict.js', 'quality.js', 'texts-id.js']) await copyFile(path.join(ROOT, 'src', f), path.join(APP, 'lib', f));
 
 // 3. Text embeddings
 const config = JSON.parse(await readFile(path.join(ROOT, 'config', 'prompts.json'), 'utf8'));
@@ -67,6 +68,7 @@ const modelData = {
   runtime: { transformersVersion: tjsVersion, ortVersion, downloadMB },
   model: { id, revision, dtype, logitScale, visionFile },
   verdict: config.verdict,
+  quality: config.quality,
   species,
 };
 await writeFile(path.join(APP, 'model-data.json'), JSON.stringify(modelData));
