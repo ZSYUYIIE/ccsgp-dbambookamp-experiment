@@ -37,28 +37,36 @@ function softmax(xs) {
   return e.map((x) => x / sum);
 }
 
+const sigmoid = (x) => 1 / (1 + Math.exp(-x));
+
 /**
  * imageEmb: normalized Float32Array.
  * prompts: [{ group, text, emb }] with normalized emb.
- * Returns group probabilities (healthy + stressed + not_leaf = 1) and the
- * per-prompt logits for debugging.
+ * Returns one probability per group and the per-prompt logits for debugging.
  *
  * groupMethod 'max': each group's logit is its best-matching prompt, so a
  * group with more prompts does not win just by having more prompts.
  * groupMethod 'mean': each group's prompt embeddings are averaged into one.
+ *
+ * scoring 'softmax' (CLIP, trained that way): logit = logitScale * cosine;
+ * a softmax over the three group logits, so healthy + stressed + not_leaf = 1.
+ * scoring 'sigmoid' (SigLIP, trained that way): logit = logitScale * cosine
+ * + logitBias; each group gets its own sigmoid probability, so the three
+ * don't have to add up to 1.
  */
-export function scoreImage(imageEmb, prompts, { logitScale = 100, groupMethod = 'max' } = {}) {
-  const promptScores = prompts.map((p) => ({ group: p.group, text: p.text, logit: logitScale * dot(imageEmb, p.emb) }));
+export function scoreImage(imageEmb, prompts, { logitScale = 100, logitBias = 0, scoring = 'softmax', groupMethod = 'max' } = {}) {
+  const bias = scoring === 'sigmoid' ? logitBias : 0;
+  const promptScores = prompts.map((p) => ({ group: p.group, text: p.text, logit: logitScale * dot(imageEmb, p.emb) + bias }));
   const groupLogits = GROUPS.map((g) => {
     const inGroup = prompts.filter((p) => p.group === g);
     if (groupMethod === 'mean') {
       const mean = new Float32Array(imageEmb.length);
       for (const p of inGroup) for (let i = 0; i < mean.length; i++) mean[i] += p.emb[i];
-      return logitScale * dot(imageEmb, normalize(mean));
+      return logitScale * dot(imageEmb, normalize(mean)) + bias;
     }
     return Math.max(...promptScores.filter((s) => s.group === g).map((s) => s.logit));
   });
-  const probs = softmax(groupLogits);
+  const probs = scoring === 'sigmoid' ? groupLogits.map(sigmoid) : softmax(groupLogits);
   const groupProbs = Object.fromEntries(GROUPS.map((g, i) => [g, probs[i]]));
   return { groupProbs, promptScores: promptScores.sort((a, b) => b.logit - a.logit) };
 }
@@ -66,13 +74,15 @@ export function scoreImage(imageEmb, prompts, { logitScale = 100, groupMethod = 
 /**
  * gap = (healthy - stressed) / (healthy + stressed), between -1 and 1, so the
  * margins do not depend on how much probability went to "not a leaf".
+ * "Not a leaf" wins when its share of the three groups reaches notLeafMax.
+ * With softmax scoring the share is just the not_leaf probability.
  * healthyMargin is set higher than stressedMargin on purpose: a damaged leaf
  * called "healthy" is the worst mistake.
  */
 export function decide(groupProbs, { healthyMargin = 0.3, stressedMargin = 0.1, notLeafMax = 0.5 } = {}) {
   const { healthy: h, stressed: s, not_leaf: n } = groupProbs;
   const gap = (h - s) / (h + s || 1);
-  if (n >= notLeafMax) return { verdict: 'unsure', reason: 'not_leaf', gap };
+  if (n / (h + s + n || 1) >= notLeafMax) return { verdict: 'unsure', reason: 'not_leaf', gap };
   if (gap >= healthyMargin) return { verdict: 'healthy', reason: null, gap };
   if (gap <= -stressedMargin) return { verdict: 'stressed', reason: null, gap };
   return { verdict: 'unsure', reason: 'close', gap };

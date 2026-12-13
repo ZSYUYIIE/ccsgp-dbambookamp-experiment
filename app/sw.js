@@ -8,7 +8,7 @@
 //   its own cache ("transformers-cache"). This worker never deletes either.
 //
 // VERSION is rewritten by scripts/build-app.mjs whenever a cached file changes.
-const VERSION = '06cefdca354e';
+const VERSION = '4169722e51f4';
 const CACHE = `phc-shell-${VERSION}`;
 
 const SHELL = [
