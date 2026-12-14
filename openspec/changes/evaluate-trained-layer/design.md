@@ -23,7 +23,8 @@ See proposal.md (Why). `eval/coffee-accuracy.mjs` already loads the cached CLIP 
 - **Why:** CLIP is the app's model, so a CLIP layer keeps the same ~89 MB download; it is the result that matters. SigLIP's embeddings are cached too and cost seconds more, and SigLIP is the candidate model (D-19), so its layer is reported as well.
 
 **2. Logistic regression, fixed settings.**
-- Features: the embedding, standardised with the training photos' mean and spread. Loss: mean log-loss + (λ/2)·‖w‖², λ = 0.01, labels healthy = 1, damaged = 0. Solver: accelerated gradient descent from zero weights, up to 500 steps, so the result is the same on every run.
+- Features: the embedding, standardised with the training photos' mean and spread. Loss: mean log-loss + (λ/2)·‖w‖², λ = 0.01, labels healthy = 1, damaged = 0. Solver: L-BFGS from zero weights until the gradient is below 10⁻⁶ (at most 500 steps), so the result is the same on every run. The loss is convex, so the solver only affects speed, not which classifier is found.
+- *Changed during apply:* the first version used accelerated gradient descent. On SigLIP it had not converged after 500 steps (bias 3.47 against 4.34 at the minimum) and the run took about 36 s; L-BFGS converges in about 100 steps.
 - λ is fixed in `config/evaluation.json` and not tuned. Tuning it needs a further inner loop and gives another setting to adjust after seeing results.
 - **Rejected:** a small neural network (more settings, larger JSON, more room to learn the background); a support vector machine (no probability for cut-offs).
 - Folding the standardisation into the weights leaves one weight per embedding number plus a bias (513 numbers for CLIP), so the shipped JSON would be a few KB. A fit on all photos is written to `results/trained-layer-<model>.json` (not committed) to measure that size.

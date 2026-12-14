@@ -18,6 +18,16 @@
     "resamples": 2000,
     "seed": 1
   },
+  "trainedLayer": {
+    "_readme": "Information only (OpenSpec change evaluate-trained-layer): a logistic regression on each model's cached image embeddings, never used by the app. Fixed on 14 Dec 2026 before any result was seen; don't tune these to improve the result. Blocks of bootstrap.blockSize rows within each class are split in order into `folds` contiguous groups; each group is scored by a layer fitted on the others minus `bufferBlocks` blocks on each side of it. Features are standardised; loss = mean log-loss + lambda/2 * |w|^2, solved with L-BFGS (at most maxSteps steps; it converges in about 100). Cut-offs are chosen on the training blocks only (inner folds): the lowest 'healthy' cut-off that calls at most damagedCalledHealthyTarget of damaged training photos healthy, and the highest 'damaged' cut-off that calls at most healthyCalledDamagedTarget of healthy training photos damaged (half the pass limits). Photos in blocks containing a starter photo are left out of the comparison. 'Worth a farm check' needs the pass conditions met and the lower end of the 95% range of (layer AUC - same model's prompt AUC) above farmCheckRule.aucGainLowerBoundAbove.",
+    "models": ["clip", "siglip"],
+    "folds": 5,
+    "bufferBlocks": 1,
+    "lambda": 0.01,
+    "maxSteps": 500,
+    "cutoffTargets": { "damagedCalledHealthy": 0.025, "healthyCalledDamaged": 0.1 },
+    "farmCheckRule": { "aucGainLowerBoundAbove": 0 }
+  },
   "phoneTiming": {
     "_readme": "Median seconds per check on a low-end staff phone, copied from the test page (pick the model in step 1, 'Run sample set'). Leave medianSeconds null until measured; the switch rule then says 'pending phone timing'.",
     "clip": { "medianSeconds": null, "device": null, "date": null },
