@@ -57,19 +57,35 @@ $('load').onclick = async () => {
   run.device = $('device').value;
   run.dtype = $('dtype').value;
   for (const [k, v] of Object.entries(modelCfg.verdict ?? {})) $(k).value = v;
+  // Transformers.js also reports progress while it reads files from this
+  // device's cache, so check first which files are already stored here.
+  // Otherwise a cached load looks like a second download.
+  const prefix = `/${modelCfg.id}/resolve/${modelCfg.revision}/`;
+  const stored = new Set(
+    'caches' in self
+      ? (await (await caches.open('transformers-cache')).keys()).map((r) => r.url).filter((u) => u.includes(prefix)).map((u) => u.split(prefix)[1])
+      : [],
+  );
   const files = {};
   const onProgress = (p) => {
     if (p.status === 'progress' && p.total) {
       files[p.file] = [p.loaded, p.total];
-      const [l, t] = Object.values(files).reduce((a, [x, y]) => [a[0] + x, a[1] + y], [0, 0]);
-      $('loadStatus').textContent = `Downloading… ${(l / 1e6).toFixed(0)} / ${(t / 1e6).toFixed(0)} MB`;
+      const sum = (pick) => Object.entries(files).filter(([f]) => pick(stored.has(f))).reduce((a, [, [x, y]]) => [a[0] + x, a[1] + y], [0, 0]);
+      const [dl, dt] = sum((s) => !s);
+      const [cl, ct] = sum((s) => s);
+      const mb = (x) => (x / 1e6).toFixed(0);
+      $('loadStatus').textContent = dt
+        ? `Downloading… ${mb(dl)} / ${mb(dt)} MB` + (ct ? ` (another ${mb(ct)} MB from this device)` : '')
+        : `Loading from this device (no download)… ${mb(cl)} / ${mb(ct)} MB`;
     }
   };
   try {
     clip = await modelCfg.load({ modelId: modelCfg.id, revision: modelCfg.revision, device: run.device, dtype: run.dtype, onProgress });
+    const downloadedMB = Object.entries(files).filter(([f]) => !stored.has(f)).reduce((a, [, [, t]]) => a + t, 0) / 1e6;
     $('loadStatus').textContent =
-      `Loaded ${modelCfg.id} on ${run.device}/${run.dtype} in ${(clip.loadMs / 1000).toFixed(1)} s ` +
-      `(includes download the first time; reload the page to measure the cached load time or to switch models).`;
+      `Loaded ${modelCfg.id} on ${run.device}/${run.dtype} in ${(clip.loadMs / 1000).toFixed(1)} s, ` +
+      (downloadedMB >= 1 ? `downloaded ${downloadedMB.toFixed(0)} MB. Next time it loads from this device.` : 'from this device (nothing downloaded).') +
+      ' Reload the page to switch models.';
     for (const id of ['single', 'singleGallery', 'batch', 'sample']) $(id).disabled = false;
     document.querySelectorAll('.filebtn.off').forEach((el) => el.classList.remove('off'));
     document.querySelectorAll('.needs-model').forEach((el) => el.remove());
