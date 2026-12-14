@@ -6,17 +6,17 @@
 
 ## 2. Configuration
 
-- [ ] 2.1 Add a `trainedLayer` block with a `_readme` to `config/evaluation.json`: 5 folds, 1-block buffer, λ = 0.01, at most 500 steps, cut-off targets 2.5% damaged called healthy and 10% healthy called damaged, and the farm-check rule (AUC-gain lower bound above 0). Verify `npm run build` leaves `app/` unchanged and `config/prompts.json` has no diff.
+- [x] 2.1 Add a `trainedLayer` block with a `_readme` to `config/evaluation.json`: 5 folds, 1-block buffer, λ = 0.01, at most 500 steps, cut-off targets 2.5% damaged called healthy and 10% healthy called damaged, and the farm-check rule (AUC-gain lower bound above 0). Verify `npm run build` leaves `app/` unchanged and `config/prompts.json` has no diff.
 
 ## 3. Trained layer and baseline
 
-- [ ] 3.1 Add the pure module `eval/trained-layer.mjs`: contiguous block folds with the buffer, standardised L2 logistic regression with accelerated gradient descent, the nearest-class-average baseline, the cut-off rule, and cross-validation with inner folds for the cut-offs. Verify on toy inputs: no test block or its neighbour is in any training set (outer or inner), two runs give identical output, a separable toy set gets AUC 1, and the cut-off rule calls at most 2.5% of toy damaged items healthy.
-- [ ] 3.2 Call it from `eval/coffee-accuracy.mjs` for CLIP and SigLIP, with the quality and not-a-leaf checks before the layer, and write a fit on all photos to `results/trained-layer-<model>.json` (standardisation folded into the weights) to measure its size. Verify every photo gets exactly one held-out score per method, and the extra run time with the cache is under about 30 s.
+- [x] 3.1 Add the pure module `eval/trained-layer.mjs`: contiguous block folds with the buffer, standardised L2 logistic regression (L-BFGS), the nearest-class-average baseline, the cut-off rule, and cross-validation with inner folds for the cut-offs. Verify on toy inputs: no test block or its neighbour is in any training set (outer or inner), two runs give identical output, a separable toy set gets AUC 1, and the cut-off rule calls at most 2.5% of toy damaged items healthy.
+- [x] 3.2 Call it from `eval/coffee-accuracy.mjs` for CLIP and SigLIP, with the quality and not-a-leaf checks before the layer, and write a fit on all photos to `results/trained-layer-<model>.json` (standardisation folded into the weights) to measure its size. Verify every photo gets exactly one held-out score per method, and the extra run time with the cache is under about 30 s.
 
 ## 4. Comparison and report
 
-- [ ] 4.1 Build the comparison set without the starter blocks, run the paired block bootstrap over prompts, layer and baseline of both models, judge the pass conditions, compute the AUC gain (layer − prompts) with its range, and apply the farm-check rule. Print a console summary. Verify the starter-block count is 16 and that the prompt-model rates on the comparison set are close to, but not the same as, the full-set rates.
-- [ ] 4.2 Add the section "Trained layer (information only, not in the app)" to the report, with the caveat above the first table, the comparison table, the AUC gains, the baseline, the cut-offs per fold, the JSON size, the bootstrap limitation and the farm-check result; and state the starter-block overlap in the benchmark section. Verify `npm run eval-coffee` writes it, the caveat precedes the first table, and every number in the section matches the console summary.
+- [x] 4.1 Build the comparison set without the starter blocks, run the paired block bootstrap over prompts, layer and baseline of both models, judge the pass conditions, compute the AUC gain (layer − prompts) with its range, and apply the farm-check rule. Print a console summary. Verify the starter-block count is 16 and that the prompt-model rates on the comparison set are close to, but not the same as, the full-set rates.
+- [x] 4.2 Add the section "Trained layer (information only, not in the app)" to the report, with the caveat above the first table, the comparison table, the AUC gains, the baseline, the cut-offs per fold, the JSON size, the bootstrap limitation and the farm-check result; and state the starter-block overlap in the benchmark section. Verify `npm run eval-coffee` writes it, the caveat precedes the first table, and every number in the section matches the console summary.
 
 ## 5. Record the outcome
 

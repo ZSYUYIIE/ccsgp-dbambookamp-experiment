@@ -14,6 +14,7 @@ OpenSpec change: `evaluate-coffee-accuracy` (capability `model-evaluation`).
 
 - 1544 photos: 783 healthy, 761 damaged (163 red spider mite, 598 rust).
 - Source: RoCoLe (Parraga-Alava et al. 2019, CC BY 4.0), all rows except the 16 in the starter set. **None of these photos were used to set the margins.** See `data/ATTRIBUTION.md`.
+- Overlap with the starter set: the 16 starter photos helped set the margins, and 304 benchmark photos sit in the same 16 blocks of 20 neighbouring rows, which likely show the same plants. The sections above and the decision below include them; the trained-layer comparison leaves them out.
 - Settings: photo-quality check on (short side ≥ 200 px, brightest 10% ≥ 70, darkest 10% ≤ 165, sharpness ≥ 8); CLIP `Xenova/clip-vit-base-patch32@6b7c523` q8, margins 0.7 / 0.05, not-a-leaf 0.5; SigLIP `Xenova/siglip-base-patch16-224@4649052` q8, margins 0.1 / 0, not-a-leaf 0.5.
 
 ## Headline: the app's current settings
@@ -104,6 +105,82 @@ Margins tuned on 783 photos (blocks of 20 consecutive rows within each class; ev
 | Healthy called damaged | 7% | 21% | 9% | 21% |
 | Damaged called damaged | 40% | 79% | 44% | 79% |
 | Can't tell | 75% | 41% | 65% | 43% |
+
+## Trained layer (information only, not in the app)
+
+OpenSpec change `evaluate-trained-layer` (capability `trained-layer-evaluation`). Settings in `config/evaluation.json` (`trainedLayer`), fixed before the results were seen.
+
+**Read this first.**
+
+- The layer learned from the same public RoCoLe photos it is tested on: Robusta coffee in Ecuador. It may have learned their backgrounds, light or camera rather than the leaves. Models trained on PlantVillage photos fell from 99% to 31% accuracy on photos from elsewhere (Mohanty et al. 2016). Testing on other RoCoLe blocks can't detect this, because those photos share the backgrounds and the camera.
+- **It must be re-checked on the farm's own photos before it could go into the app.** Until then, treat these numbers as the best case.
+- The app is unchanged: it still uses CLIP with text prompts. A layer would keep the same model and download, and add a JSON file of about 4 KB.
+
+**How it was measured.**
+
+- A logistic regression on each model's image embedding (CLIP 512 numbers per photo, SigLIP 768 numbers per photo), healthy vs damaged. Features standardised, L2 penalty λ = 0.01, not tuned.
+- The 80 blocks of 20 rows are split in order into 5 folds within each class. Each fold is scored by a layer fitted on the other folds, minus 1 block on each side of the scored blocks. So every photo below was scored by a layer that never saw it, its block or the blocks next to it.
+- "Can't tell" cut-offs are chosen on the training blocks only (inner folds): at most 2.5% of damaged training photos called healthy, and at most 10.0% of healthy training photos called damaged (half the pass limits).
+- As in the app, photos that fail the photo-quality check or that the prompts call "not a leaf" get "can't tell". The benchmark has no non-leaf photos, so the layer's behaviour on them is not measured; the not-a-leaf check would stay on the prompts.
+- "+ average" is a baseline with no fitting: cosine to the average healthy training photo minus cosine to the average damaged one, with the same folds and cut-off rule.
+
+**Photos.** 1240 photos (631 healthy, 522 rust, 87 red spider mite) in 64 blocks. The 16 blocks that contain one of the 16 starter photos (304 photos) are left out for every method, because the starter photos helped tune the prompt margins and their neighbours likely show the same plants. That is why the prompt results here differ slightly from the sections above.
+
+**Ranges:** 2000 block-bootstrap resamples (seed 1), the same draw for every column. They cover which blocks were sampled, not the variation from refitting the layer, so they are somewhat too narrow for the layer.
+
+### Text prompts vs trained layer, same photos
+
+| Condition (limit) | CLIP prompts (app) | CLIP + layer | SigLIP prompts | SigLIP + layer |
+|---|---|---|---|---|
+| Damaged called healthy (≤ 5.0%) | 0.7% (0.0%–1.5%), pass | 1.8% (0.8%–3.1%), pass | 2.6% (1.3%–4.0%), pass | 2.3% (0.7%–4.6%), pass |
+| Can't tell (all photos) (≤ 40.0%) | 73.8% (71.0%–76.6%), **fail** | 35.0% (31.3%–39.0%), pass | 38.9% (36.0%–41.7%), **borderline** | 34.4% (29.9%–39.0%), pass |
+| Healthy called damaged (≤ 20.0%) | 6.3% (4.4%–8.5%), pass | 8.6% (6.3%–10.9%), pass | 18.9% (15.3%–22.0%), **borderline** | 7.9% (5.8%–10.5%), pass |
+| Healthy called healthy (not a condition) | 4.8% (2.8%–7.0%) | 32.6% (26.4%–38.4%) | 20.0% (15.9%–24.6%) | 33.4% (24.8%–42.2%) |
+| AUC | 0.801 (0.761–0.839) | 0.947 (0.927–0.966) | 0.859 (0.828–0.888) | 0.955 (0.934–0.972) |
+| **Meets the pass conditions** | **no** | yes | yes, with borderline | yes |
+
+### What the fitting adds
+
+| AUC difference (95% range) | CLIP | SigLIP |
+|---|---|---|
+| Layer − prompts | +0.147 (0.116 to 0.179) | +0.096 (0.073 to 0.119) |
+| Average baseline − prompts (no fitting) | +0.122 (0.095 to 0.150) | +0.065 (0.039 to 0.090) |
+| Layer − average baseline (the fitting itself) | +0.024 (0.012 to 0.038) | +0.031 (0.013 to 0.051) |
+
+Baseline with no fitting, same photos:
+
+| Condition (limit) | CLIP + average | SigLIP + average |
+|---|---|---|
+| Damaged called healthy (≤ 5.0%) | 2.8% (1.1%–4.8%), pass | 2.0% (1.0%–3.1%), pass |
+| Can't tell (all photos) (≤ 40.0%) | 40.0% (36.4%–43.5%), **borderline** | 39.9% (36.7%–43.2%), **borderline** |
+| Healthy called damaged (≤ 20.0%) | 8.9% (6.7%–11.1%), pass | 8.4% (5.9%–11.3%), pass |
+| Healthy called healthy (not a condition) | 25.7% (20.0%–32.2%) | 28.8% (23.6%–34.1%) |
+| AUC | 0.923 (0.897–0.948) | 0.924 (0.897–0.949) |
+| **Meets the pass conditions** | yes, with borderline | yes, with borderline |
+
+### Worth a farm check?
+
+| Check | Needed | CLIP + layer | SigLIP + layer |
+|---|---|---|---|
+| Meets the pass conditions | yes | yes | yes |
+| Layer − prompts AUC, lower end of 95% range | > 0 | 0.116: holds | 0.073: holds |
+| **Worth re-checking on farm photos** | | **yes** | **yes** |
+
+A "yes" does not put the layer in the app. It says the layer is worth testing on labelled farm photos. A high AUC on RoCoLe can also mean the layer learned the photos' backgrounds.
+
+### Details
+
+Cut-offs per fold, chosen on that fold's training blocks (layer: chance the leaf is healthy):
+
+| Fold | Photos scored (all blocks) | Fitted on | CLIP: healthy if ≥ / damaged if ≤ | SigLIP: healthy if ≥ / damaged if ≤ |
+|---|---|---|---|---|
+| 1 | 336 | 1148 | 0.995 / 0.520 | 0.998 / 0.480 |
+| 2 | 317 | 1109 | 0.992 / 0.579 | 0.985 / 0.483 |
+| 3 | 316 | 1109 | 0.988 / 0.812 | 0.991 / 0.720 |
+| 4 | 318 | 1122 | 0.986 / 0.489 | 0.996 / 0.476 |
+| 5 | 257 | 1228 | 0.991 / 0.472 | 0.996 / 0.481 |
+
+- Size as JSON (weights, bias and cut-offs, 4 significant digits, fitted on all 1544 photos): CLIP 3.6 KB, SigLIP 5.2 KB. Written to `results/trained-layer-<model>.json` (not committed, not used by the app).
 
 ## Browser check
 
