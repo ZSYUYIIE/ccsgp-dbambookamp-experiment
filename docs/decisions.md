@@ -162,6 +162,40 @@ CLIP was trained on English captions, so prompts stay English (`config/prompts.j
   - The tool works best as a "possible damage, show the supervisor" flag, not as a health check. The farm's photos (Arabica or Robusta, top side of the leaf) could still be better or worse.
 - **Decision:** the app keeps CLIP and its margins for now. This adds evidence to the open CLIP-vs-SigLIP question (D-14). SigLIP catches twice as much damage, but it makes the worst mistake more often (3.2% vs 0.9%) and is about 3.4× slower.
 
+### D-19 · Pass conditions and the SigLIP switch rule (rules Decided 14 Dec; limits Provisional)
+- **What:** OpenSpec change `decide-coffee-model`. The rules are in `config/evaluation.json`, and `npm run eval-coffee` applies them. Editing that file changes the report only, never the app.
+- **Pass conditions** (upper limits, provisional until the owner confirms them):
+  - damaged leaves called healthy ≤ 5%;
+  - "can't tell" ≤ 40% of all photos;
+  - healthy leaves called damaged ≤ 20% (false alarms the supervisor must check).
+- **Not a condition:** "healthy called healthy" is still reported, but it isn't a condition, because the tool is used as a "possible damage" flag (D-18).
+- **Results:** each condition is *pass*, *borderline* (only the estimate is within the limit) or *fail*.
+- **Uncertainty:** paired block bootstrap. 2,000 resamples, each drawing whole blocks of 20 neighbouring RoCoLe rows within each class, the same draw for both models, seed 1. The per-photo Wilson ranges in D-18 assume independent photos, so they are too narrow.
+- **Switch rule:** recommend switching to SigLIP only if all three hold:
+  1. the lower end of the 95% range of SigLIP AUC − CLIP AUC is above 0;
+  2. SigLIP meets the pass conditions at its margins;
+  3. its median time per check on a low-end staff phone is ≤ 3 s.
+
+  It was chosen over a fixed 0.05 AUC gap because the observed gap (0.056) would have cleared 0.05 by less than the noise from repeated plants.
+- **Results on the 1,544 coffee photos:**
+
+  | Condition (limit) | CLIP (app, 0.7 / 0.05) | SigLIP (0.1 / 0) |
+  |---|---|---|
+  | Damaged called healthy (≤ 5%) | 0.9% (0.3–1.7%), pass | 3.2% (1.8–4.6%), pass |
+  | Can't tell (≤ 40%) | 74.2% (71.9–76.6%), **fail** | 38.8% (36.2–41.5%), **borderline** |
+  | Healthy called damaged (≤ 20%) | 5.7% (4.0–7.6%), pass | 19.4% (16.2–22.6%), **borderline** |
+  | Meets the pass conditions | **no** | yes, two borderline |
+
+  - SigLIP AUC − CLIP AUC: **0.056 (95% range 0.029 to 0.083)**. Even allowing for repeated plants, SigLIP separates healthy from damaged leaves better.
+- **Recommendation: pending phone timing.** The first two checks hold for SigLIP. The third needs the slowest staff phone to be timed (README, "Timing on phones").
+- **Caveats:**
+  - SigLIP passes only narrowly. Both borderline conditions sit within about 1 point of their limit.
+  - The limits were set after D-18 was known.
+  - All photos are Robusta from Ecuador, not from the farm.
+
+  Treat a "switch" result as "switch, then re-check on farm photos", not as proof.
+- **The app is unchanged.** Switching is a separate change: see D-14 for what it involves.
+
 ---
 
 ## Open questions (waiting on the owner or on tests)
@@ -171,10 +205,10 @@ CLIP was trained on English captions, so prompts stay English (`config/prompts.j
 | Which species and varieties? (coffee: Arabica / Robusta?) | Prompts, species list | Owner |
 | Sample photos and the most common plant problems | D2/D3 evaluation | Owner |
 | Staff phone models | D6 testing, D-10 | Owner |
-| Pass/fail target (max % of damaged leaves called healthy, max % "can't tell"). Until then the tuning cost weights 4 / 1 / 0.5 stand in for it | D-16 tuning, go/no-go | Owner + team |
+| Confirm the pass conditions. Provisional since 14 Dec: damaged called healthy ≤ 5%, can't tell ≤ 40%, healthy called damaged ≤ 20% (D-19, `config/evaluation.json`). Margin tuning still uses the cost weights 4 / 1 / 0.5 | D-16 tuning, D-19 go/no-go | Owner + team |
 | Approval of the Indonesian wording, including the new photo-quality messages (`REASON_TEXT_ID`) and "Ambil foto ulang" | Release | Owner |
 | May farm photos be public? | D-12 | Owner |
-| Does SigLIP replace CLIP? On 1,544 coffee photos it catches 81% of damaged leaves vs 41%, but calls 3.2% of them healthy vs 0.9%, and is ~3.4× slower (D-14, D-18). Needs timing on a low-end staff phone and a check on farm photos | D-03, D-14, D-18 | Team + owner, D6 |
+| Does SigLIP replace CLIP? The switch rule (D-19) says **pending phone timing**: SigLIP is clearly better at separating leaves (AUC +0.056, 95% range 0.029 to 0.083) and meets the provisional pass conditions, two of them only just. Time it on the slowest staff phone and put the result in `config/evaluation.json`; then check on farm photos | D-03, D-14, D-18, D-19 | Team, D6 |
 | Is a "possible damage" flag useful to the owner, given that neither model reliably confirms a healthy coffee leaf (D-18)? | Scope of the tool | Owner |
 | Margin values on farm photos (now 0.7 / 0.05 for CLIP, tuned on 21 public photos) | D-06, D-16 | Team, after farm photos |
 | Photo-quality thresholds on real phone photos (now set on public photos) | D-15 | Team, D6 |

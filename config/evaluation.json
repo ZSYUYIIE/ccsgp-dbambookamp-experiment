@@ -1,0 +1,26 @@
+{
+  "_readme": "Rules for judging the leaf checker (OpenSpec change decide-coffee-model, capability model-selection). Used only by eval/coffee-accuracy.mjs. Editing this file never changes the app; no npm run build needed. Re-run npm run eval-coffee after editing.",
+  "passConditions": {
+    "_readme": "Upper limits, as shares (0.05 = 5%). PROVISIONAL until the farm owner confirms them (set 14 Dec 2026 after seeing D-18). Healthy called healthy is reported but is not a condition: the tool is used as a 'possible damage' flag. A condition is 'pass' when the estimate and the upper end of its 95% range are within the limit, 'borderline' when only the estimate is, 'fail' otherwise.",
+    "provisional": true,
+    "damagedCalledHealthyMax": 0.05,
+    "cantTellMax": 0.4,
+    "healthyCalledDamagedMax": 0.2
+  },
+  "switchRule": {
+    "_readme": "Recommend switching the app from CLIP to SigLIP only if (1) the lower end of the 95% range of SigLIP AUC minus CLIP AUC is above aucDiffLowerBoundAbove, (2) SigLIP meets the pass conditions at its configured margins, and (3) SigLIP's median time per check on a low-end staff phone (phoneTiming below) is at most maxPhoneSeconds.",
+    "aucDiffLowerBoundAbove": 0,
+    "maxPhoneSeconds": 3
+  },
+  "bootstrap": {
+    "_readme": "Paired, class-stratified block bootstrap for the 95% ranges. Photos are grouped in blocks of blockSize consecutive RoCoLe rows within each class, because neighbouring rows often show the same plant. A fixed seed makes the ranges repeatable.",
+    "blockSize": 20,
+    "resamples": 2000,
+    "seed": 1
+  },
+  "phoneTiming": {
+    "_readme": "Median seconds per check on a low-end staff phone, copied from the test page (pick the model in step 1, 'Run sample set'). Leave medianSeconds null until measured; the switch rule then says 'pending phone timing'.",
+    "clip": { "medianSeconds": null, "device": null, "date": null },
+    "siglip": { "medianSeconds": null, "device": null, "date": null }
+  }
+}
