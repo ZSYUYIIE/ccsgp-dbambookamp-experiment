@@ -141,6 +141,27 @@ CLIP was trained on English captions, so prompts stay English (`config/prompts.j
   - `bad` photos (blurry, dark, not a leaf) are reported separately by `npm run eval` and `npm run quality`; they should get "can't tell".
 - **Farm photos:** keep them in `data/farm/` (gitignored), because D-12 still applies.
 
+### D-18 · Coffee accuracy on 1,544 public field photos (measured 14 Dec; app settings unchanged)
+- **What:** OpenSpec change `evaluate-coffee-accuracy`. Every RoCoLe Robusta photo except the 16 starter photos went through the app's steps (photo-quality check, then the model with today's margins). None of these photos were used to set the margins. Full report, with 95% ranges: [docs/results/coffee-accuracy.md](results/coffee-accuracy.md).
+- **Results (laptop):**
+
+  | | CLIP (app, 0.7 / 0.05) | SigLIP (0.1 / 0) |
+  |---|---|---|
+  | Damaged called healthy | 0.9% (7/761) | 3.2% (24/761) |
+  | Damaged called damaged | 41% | 81% |
+  | Healthy called healthy | 4.5% (35/783) | 20% (155/783) |
+  | Healthy called damaged | 5.7% | 19% |
+  | Can't tell | 74% | 39% |
+  | Separation score (AUC) | 0.79 | 0.85 |
+
+- **Browser check:** on 100 of the photos in headless Chrome, 88% of CLIP verdicts and 78% of SigLIP verdicts matched the script. The rates stayed close, because the photos that flip sit near a margin.
+- **Reading it:**
+  - Both models are fairly good at flagging damage: a "damaged" answer is right 87% (CLIP) and 80% (SigLIP) of the time.
+  - Neither is good at confirming a leaf is healthy. CLIP almost never says it. SigLIP says it for 1 in 5 healthy leaves, and 1 in 7 of its "healthy" answers is wrong.
+  - Coffee-tuned margins didn't change this much (see the report).
+  - The tool works best as a "possible damage, show the supervisor" flag, not as a health check. The farm's photos (Arabica or Robusta, top side of the leaf) could still be better or worse.
+- **Decision:** the app keeps CLIP and its margins for now. This adds evidence to the open CLIP-vs-SigLIP question (D-14). SigLIP catches twice as much damage, but it makes the worst mistake more often (3.2% vs 0.9%) and is about 3.4× slower.
+
 ---
 
 ## Open questions (waiting on the owner or on tests)
@@ -153,7 +174,8 @@ CLIP was trained on English captions, so prompts stay English (`config/prompts.j
 | Pass/fail target (max % of damaged leaves called healthy, max % "can't tell"). Until then the tuning cost weights 4 / 1 / 0.5 stand in for it | D-16 tuning, go/no-go | Owner + team |
 | Approval of the Indonesian wording, including the new photo-quality messages (`REASON_TEXT_ID`) and "Ambil foto ulang" | Release | Owner |
 | May farm photos be public? | D-12 | Owner |
-| Does SigLIP replace CLIP? It looks better on the starter set but is ~3.4× slower (D-14). Needs timing on a low-end staff phone and a check on farm photos | D-03, D-14 | Team, D6 |
+| Does SigLIP replace CLIP? On 1,544 coffee photos it catches 81% of damaged leaves vs 41%, but calls 3.2% of them healthy vs 0.9%, and is ~3.4× slower (D-14, D-18). Needs timing on a low-end staff phone and a check on farm photos | D-03, D-14, D-18 | Team + owner, D6 |
+| Is a "possible damage" flag useful to the owner, given that neither model reliably confirms a healthy coffee leaf (D-18)? | Scope of the tool | Owner |
 | Margin values on farm photos (now 0.7 / 0.05 for CLIP, tuned on 21 public photos) | D-06, D-16 | Team, after farm photos |
 | Photo-quality thresholds on real phone photos (now set on public photos) | D-15 | Team, D6 |
 | Testing on real phones: speed, camera, offline, weak signal | D-10, D-11, D-15 | Team, D6 |

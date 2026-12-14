@@ -101,6 +101,37 @@ npm run eval           # CLIP vs SigLIP per species, margin tuning on one half, 
 
 `npm run eval` writes per-photo CSVs to `results/` (not committed). Use `--models clip` to run only CLIP.
 
+**Coffee benchmark (about 1,500 photos).** For an accuracy figure on coffee that doesn't depend on the tiny starter set:
+
+```bash
+npm run fetch-coffee   # 1,544 RoCoLe Robusta field photos → data/coffee-benchmark/ (~390 MB, not committed)
+npm run eval-coffee    # app settings on every photo, CLIP and SigLIP → docs/results/coffee-accuracy.md
+```
+
+The benchmark excludes the 16 coffee photos in the starter set, so none of these photos were used to set the margins. See [docs/results/coffee-accuracy.md](docs/results/coffee-accuracy.md) for the latest results.
+
+Results on the 1,544 coffee photos (14 Dec 2026, laptop):
+
+| | CLIP (in the app) | SigLIP (candidate) |
+|---|---|---|
+| Damaged leaf called healthy (worst mistake) | 0.9% (7/761) | 3.2% (24/761) |
+| Damaged leaf called damaged | 41% | 81% |
+| Healthy leaf called healthy | 4.5% (35/783) | 20% (155/783) |
+| Healthy leaf called damaged | 5.7% | 19% |
+| "Can't tell", all photos | 74% | 39% |
+| A "damaged" answer is right | 87% | 80% |
+| Separation score (AUC, 0.5 = guessing) | 0.79 | 0.85 |
+
+In short: CLIP is safe but mostly says "can't tell". SigLIP catches 4 in 5 damaged leaves, but confirms only 1 in 5 healthy leaves, and calls 1 in 5 healthy leaves damaged. Neither model can reliably tell staff that a coffee leaf is healthy. See the full report for 95% ranges, rust vs mites, and coffee-tuned margins.
+
+**Browser check.** The laptop script and a browser can disagree on photos that score close to a margin. To check this on a phone:
+
+1. `npm run compare-browser -- --sample` copies 100 fixed benchmark photos to `results/browser-sample/`. Copy them to the phone.
+2. Open the test page, choose the model, tap "Load model", choose species "Kopi", tap "Pick several photos", select all 100, then tap "Download CSV".
+3. Copy the CSV back, then run `npm run compare-browser -- --csv <file> --model clip --browser "Chrome on <phone>"` and `npm run eval-coffee`. The agreement goes into the report.
+
+In headless Chrome on a laptop, 88% of CLIP verdicts and 78% of SigLIP verdicts matched the script. The rates on the sample stayed close.
+
 ### Using the farm's own photos
 
 Sort the photos into folders. Species names must match `config/prompts.json`:
