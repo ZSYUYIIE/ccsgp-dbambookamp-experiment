@@ -37,5 +37,5 @@ export async function loadSiglip({ modelId, revision = 'main', device = 'wasm', 
     return { emb: normalize(pooler_output.data), ms: performance.now() - t };
   }
 
-  return { loadMs, embedTexts, embedImage };
+  return { loadMs, embedTexts, embedImage, dispose: () => Promise.all([textModel.dispose(), visionModel.dispose()]) };
 }

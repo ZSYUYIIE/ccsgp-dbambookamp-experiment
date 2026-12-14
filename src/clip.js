@@ -44,5 +44,5 @@ export async function loadClip({ modelId, revision = 'main', device = 'wasm', dt
     return { emb: normalize(image_embeds.data), ms: performance.now() - t };
   }
 
-  return { loadMs, embedTexts, embedImage };
+  return { loadMs, embedTexts, embedImage, dispose: () => Promise.all([textModel.dispose(), visionModel.dispose()]) };
 }
