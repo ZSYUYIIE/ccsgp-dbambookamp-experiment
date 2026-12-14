@@ -248,3 +248,4 @@ export function crossValidate(X, y, items, { method, folds, bufferBlocks, lambda
   }
   return { score, verdict, perFold, foldOf };
 }
+

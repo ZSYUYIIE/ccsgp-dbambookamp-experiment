@@ -11,3 +11,6 @@ data/labels.fetched.csv
 # in git even if a global ignore excludes .agents/. Agent task briefs stay local.
 !.agents/
 .agents/tasks/
+
+# Public model experiments
+data/multicrop/
