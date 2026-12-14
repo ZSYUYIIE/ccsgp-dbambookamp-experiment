@@ -2,7 +2,7 @@
 
 ## 1. Browser check kept in the repository
 
-- [ ] 1.1 Move the local `results/browser-agreement.json` to `docs/results/browser-agreement.json`, make `eval/compare-browser.mjs` write there (keeping other models' entries) and `eval/coffee-accuracy.mjs` read there, and update the README's "Browser check" steps. Verify `npm run eval-coffee` regenerates the report with the "Browser check" section showing 88/100 (CLIP) and 78/100 (SigLIP), and `git check-ignore docs/results/browser-agreement.json` reports nothing.
+- [x] 1.1 Move the local `results/browser-agreement.json` to `docs/results/browser-agreement.json`, make `eval/compare-browser.mjs` write there (keeping other models' entries) and `eval/coffee-accuracy.mjs` read there, and update the README's "Browser check" steps. Verify `npm run eval-coffee` regenerates the report with the "Browser check" section showing 88/100 (CLIP) and 78/100 (SigLIP), and `git check-ignore docs/results/browser-agreement.json` reports nothing.
 
 ## 2. Configuration
 

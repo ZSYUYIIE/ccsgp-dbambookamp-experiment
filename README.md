@@ -130,7 +130,7 @@ In short: CLIP is safe but mostly says "can't tell". SigLIP catches 4 in 5 damag
 
 1. `npm run compare-browser -- --sample` copies 100 fixed benchmark photos to `results/browser-sample/`. Copy them to the phone.
 2. Open the test page, choose the model, tap "Load model", choose species "Kopi", tap "Pick several photos", select all 100, then tap "Download CSV".
-3. Copy the CSV back, then run `npm run compare-browser -- --csv <file> --model clip --browser "Chrome on <phone>"` and `npm run eval-coffee`. The agreement goes into the report.
+3. Copy the CSV back, then run `npm run compare-browser -- --csv <file> --model clip --browser "Chrome on <phone>"` and `npm run eval-coffee`. The agreement is saved in `docs/results/browser-agreement.json` and goes into the report. Commit that file, so the report keeps its browser check when someone regenerates it on another machine.
 
 In headless Chrome on a laptop, 88% of CLIP verdicts and 78% of SigLIP verdicts matched the script. The rates on the sample stayed close.
 

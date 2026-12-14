@@ -329,9 +329,9 @@ if (recommendation)
   console.log(`SigLIP − CLIP AUC ${aucDiff.estimate.toFixed(3)} (95% ${aucDiff.lo.toFixed(3)} to ${aucDiff.hi.toFixed(3)}); switch rule: ${recommendation.recommendation}${recommendation.because ? ` (${recommendation.because})` : ''}`);
 
 // ---------- report ----------
-const browser = existsSync(path.join(ROOT, 'results', 'browser-agreement.json'))
-  ? JSON.parse(await readFile(path.join(ROOT, 'results', 'browser-agreement.json'), 'utf8'))
-  : null;
+// Committed (docs/results/), so a fresh checkout keeps the browser check.
+const BROWSER = path.join(ROOT, 'docs', 'results', 'browser-agreement.json');
+const browser = existsSync(BROWSER) ? JSON.parse(await readFile(BROWSER, 'utf8')) : null;
 const rate = (x) => (x == null ? '–' : `${x.k}/${x.n} (${(100 * x.p).toFixed(1)}%, 95% range ${(100 * x.lo).toFixed(1)}–${(100 * x.hi).toFixed(1)}%)`);
 const answer = (x, what) => (x == null ? `no ${what} answers` : rate(x));
 const short = (x) => (x == null ? '–' : `${(100 * x.p).toFixed(0)}%`);
