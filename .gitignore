@@ -5,3 +5,8 @@ data/farm/
 data/labels.fetched.csv
 results/
 .serve.log
+
+# OpenSpec skills live in .agents/skills (.kiro/skills links to them); keep them
+# in git even if a global ignore excludes .agents/. Agent task briefs stay local.
+!.agents/
+.agents/tasks/
