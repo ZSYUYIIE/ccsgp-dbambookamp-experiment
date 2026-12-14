@@ -7,7 +7,10 @@
     "fetch-photos": "node eval/fetch-photos.mjs",
     "quality": "node eval/quality-check.mjs",
     "labels": "node eval/labels-from-folders.mjs",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "fetch-coffee": "node eval/fetch-coffee.mjs",
+    "eval-coffee": "node eval/coffee-accuracy.mjs",
+    "compare-browser": "node eval/compare-browser.mjs"
   },
   "type": "module",
   "private": true,

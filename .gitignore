@@ -2,8 +2,9 @@ node_modules/
 data/photos/
 data/degraded/
 data/farm/
+data/coffee-benchmark/
 data/labels.fetched.csv
-results/
+/results/
 .serve.log
 
 # OpenSpec skills live in .agents/skills (.kiro/skills links to them); keep them
