@@ -1,0 +1,94 @@
+* { box-sizing:border-box }
+footer a { color:inherit; font:14px/1.5 system-ui; text-underline-offset:3px }
+#cameraDialog { width:min(90vw,600px); max-width:600px }
+#cameraVideo { display:block; width:100%; max-height:55vh; background:#173e2e; margin-top:20px; border-radius:10px; object-fit:contain }
+#cameraStatus { width:100%; margin:12px 0; font-size:15px }
+#captureFrame { background:var(--ink); color:white }
+.score-heading { width:auto; margin:18px 0 4px; font:600 13px/1.4 system-ui; letter-spacing:.04em; color:var(--muted) }
+.preview-label { display:block; font-size:14px; color:var(--muted); margin-top:10px }
+:root { --ink:#173e2e; --line:#c9cdbd; --muted:#56675b; background:#faf8ef; color:var(--ink); font:16px/1.5 "Segoe UI",system-ui,sans-serif }
+body { width:min(1120px,90%); margin:auto; min-height:100svh; display:flex; flex-direction:column }
+header,footer,.brand,button,figcaption,article { display:flex; align-items:center; gap:10px }
+header { height:94px; border-bottom:1px solid var(--line) }
+.brand { margin-right:auto; font:bold 30px Georgia,serif; letter-spacing:-1.3px }
+svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+.brand svg { width:39px; height:40px }
+button,select,.plants label { cursor:pointer; color:inherit; background:transparent; font:inherit; border:1px solid #adb9aa; border-radius:12px; padding:0 16px; min-height:54px; justify-content:center }
+button,.plants label { font-weight:600 }
+header button { font-size:15px; border:none; min-height:42px }
+#lang { border-left:1px solid var(--line); border-radius:0; min-height:26px; padding:0 0 0 28px; font-weight:400; color:var(--muted); gap:7px }
+#lang b { color:var(--ink) }
+main { flex:1; display:grid; grid-template-columns:44% 49%; gap:7%; align-items:center; padding:clamp(40px,7vh,96px) 2% }
+h1,h2 { font:normal clamp(56px,6.1vw,88px)/1.04 Georgia,serif; letter-spacing:-.055em; margin:0 }
+h2 { font-size:40px }
+p { color:var(--muted); margin:14px 0 36px; font-size:17px }
+fieldset,legend,figure { padding:0; margin:0; border:0; min-width:0 }
+legend,label[for] { display:block; font-weight:650; margin-bottom:10px }
+.plants,.actions { display:grid; gap:12px; grid-template-columns:repeat(3,1fr); margin-bottom:24px }
+.plants label { display:flex; align-items:center; gap:9px; position:relative; padding:0 6px }
+input[type=radio] { appearance:none; width:16px; height:16px; border-radius:50%; border:1px solid #919f90; margin:0 }
+input:checked { background:#21583a; box-shadow:inset 0 0 0 3px #edf3dd; border-color:#21583a }
+.plants label:has(:checked) { background:#e6eed7; border-color:#316044; box-shadow:inset 0 0 0 .5px #316044 }
+select { width:100%; appearance:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='m4 7 6 6 6-6' fill='none' stroke='%23173e2e' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center }
+.actions { margin:18px 0 12px; grid-template-columns:1fr 1fr }
+.actions button { min-height:60px; border-color:var(--ink); padding:0 6px }
+#setup,#camera:enabled,dialog button { background:var(--ink); color:white }
+button:enabled:hover,.plants label:hover,select:hover { background-color:#dfe8d4 }
+#setup:hover,#camera:enabled:hover,dialog button:hover { background:#306044 }
+:focus-visible,.plants label:has(:focus-visible) { outline:3px solid #b96926; outline-offset:3px }
+:disabled { opacity:.6; cursor:default }
+figure { text-align:center }
+#plant { width:100%; aspect-ratio:1; object-fit:contain; mix-blend-mode:multiply }
+figcaption { margin-top:14px; justify-content:center; font:19px Georgia,serif }
+#number { font:600 12px system-ui; text-transform:uppercase; letter-spacing:.14em; display:flex; align-items:center; gap:12px }
+#number:after { content:""; width:38px; height:1px; background:#889280 }
+footer,#results,article { border-top:1px solid var(--line); padding:24px 0 }
+footer { justify-content:space-between; font:bold 18px Georgia,serif }
+dialog { background:#faf8ef; border:0; color:inherit; max-width:min(90%,450px); padding:32px; border-radius:18px }
+dialog::backdrop { background:#13281e80 }
+li { margin-bottom:12px }
+#status:not(:empty) { margin-top:16px; font-weight:600 }
+#results h2 { margin-bottom:20px }
+article { gap:22px; overflow-wrap:anywhere }
+article img { width:min(25%,150px); border-radius:10px }
+article span { color:var(--muted); font-size:14px }
+@media(max-width:950px) {
+  main { grid-template-columns:52% 44%; gap:4%; padding-inline:0 }
+  .actions,.plants { gap:7px }
+}
+@media(max-width:760px) {
+  header { height:70px; gap:4px }
+  header button { padding:0 8px; gap:5px; font-size:14px }
+  #lang { padding-left:12px; gap:4px }
+  .brand { font-size:23px; gap:4px }
+  .brand svg { width:29px }
+  main { display:block; position:relative; padding:36px 0; width:min(100%,480px); margin:auto; flex:none }
+  figure { position:absolute; top:22px; right:0; width:31%; pointer-events:none }
+  figcaption { display:none }
+  h1 { font-size:clamp(32px,9.1vw,46px); max-width:70% }
+  p { font-size:15px; width:66%; margin:10px 0 28px }
+  .plants label,.actions button { font-size:15px; gap:6px }
+  footer { margin-top:auto; flex-direction:column; text-align:center }
+  article { align-items:start; gap:12px }
+}
+@media(max-width:365px) {
+  .actions { grid-template-columns:1fr }
+  .plants label { font-size:14px; gap:4px }
+  #tips svg { display:none }
+}
+
+
+[hidden] { display:none }
+#setup,#batch,progress { width:100% }
+#setup,progress { margin-top:20px }
+progress { accent-color:var(--ink); height:12px }
+#status:not(:empty) { font-size:15px; color:var(--muted); margin-top:12px }
+#status.ready::before { content:""; display:inline-block; width:9px; height:9px; margin-right:8px; border-radius:50%; background:#4f8233 }
+#batch { border-color:var(--ink) }
+
+
+article > div { flex:1; min-width:0; max-width:640px }
+.score { display:grid; grid-template-columns:1fr auto; gap:5px 8px; margin-top:12px; font-size:15px; font-variant-numeric:tabular-nums }
+.track { grid-column:1/-1; height:8px; border-radius:8px; background:#e0e5d9; overflow:hidden }
+.track > div { height:100%; background:#387150; border-radius:inherit }
+
