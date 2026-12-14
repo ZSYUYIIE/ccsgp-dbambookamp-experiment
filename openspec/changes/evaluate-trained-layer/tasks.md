@@ -20,7 +20,7 @@
 
 ## 5. Record the outcome
 
-- [ ] 5.1 Add a decision to `docs/decisions.md` with the result, the caveat and the farm-check outcome; update the open-questions table, including "Does a trained layer count as training a model?" for the owner; and summarise in `README.md` how to run it and what it found. Verify the numbers match `docs/results/coffee-accuracy.md`.
+- [x] 5.1 Add a decision to `docs/decisions.md` with the result, the caveat and the farm-check outcome; update the open-questions table, including "Does a trained layer count as training a model?" for the owner; and summarise in `README.md` how to run it and what it found. Verify the numbers match `docs/results/coffee-accuracy.md`.
 - [ ] 5.2 Check nothing else changed and the browser check survives a fresh clone: `npm run build` gives no diff in `app/`; `git diff origin/openspec-coffee-pass-criteria -- app/ config/prompts.json` is empty; `npm run eval` and `npm run quality` succeed; in a fresh `git clone` of the committed branch with no `results/` and the benchmark photos copied in, `npm run eval-coffee` gives a report identical to the committed one apart from the date; `openspec validate evaluate-trained-layer --strict` passes.
 
 ## Workflow follow-up

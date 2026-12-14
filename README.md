@@ -134,6 +134,10 @@ In short: CLIP is safe but mostly says "can't tell". SigLIP catches 4 in 5 damag
 
 In headless Chrome on a laptop, 88% of CLIP verdicts and 78% of SigLIP verdicts matched the script. The rates on the sample stayed close.
 
+**Trained layer (D-20, information only).** `npm run eval-coffee` also fits a small classifier (logistic regression) on each model's cached image embeddings and reports it next to the text prompts, in the report's "Trained layer" section. Its settings are in `config/evaluation.json` (`trainedLayer`). Every photo is scored by a layer fitted on other 20-row blocks, and the blocks around the 16 starter photos are left out. A fit on all photos is written to `results/trained-layer-<model>.json` (not committed, not used by the app).
+
+On 1,240 RoCoLe photos, CLIP with the layer reaches AUC 0.947, against 0.801 with text prompts. It meets all three pass conditions: damaged called healthy 1.8%, can't tell 35.0%, healthy called damaged 8.6%. It also calls 32.6% of healthy leaves healthy, against 4.8% with prompts. **The layer learned from RoCoLe photos and may have learned their backgrounds or camera, so it must be re-checked on farm photos before it could go into the app.** Whether a layer counts as "training a model" is a question for the owner.
+
 ### Using the farm's own photos
 
 Sort the photos into folders. Species names must match `config/prompts.json`:
