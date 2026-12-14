@@ -15,12 +15,12 @@ import { normalize } from './verdict.js';
  * device: 'wasm' | 'webgpu' (browser) or 'cpu' (Node).
  * dtype: 'q8' (int8, works everywhere), 'fp16', 'q4f16' (WebGPU), 'fp32'.
  */
-export async function loadClip({ modelId, device = 'wasm', dtype = 'q8', onProgress } = {}) {
-  const opts = { device, dtype, progress_callback: onProgress };
+export async function loadClip({ modelId, revision = 'main', device = 'wasm', dtype = 'q8', onProgress } = {}) {
+  const opts = { revision, device, dtype, progress_callback: onProgress };
   const t0 = performance.now();
   const [tokenizer, processor, textModel, visionModel] = await Promise.all([
-    AutoTokenizer.from_pretrained(modelId, { progress_callback: onProgress }),
-    AutoProcessor.from_pretrained(modelId, { progress_callback: onProgress }),
+    AutoTokenizer.from_pretrained(modelId, { revision, progress_callback: onProgress }),
+    AutoProcessor.from_pretrained(modelId, { revision, progress_callback: onProgress }),
     CLIPTextModelWithProjection.from_pretrained(modelId, opts),
     CLIPVisionModelWithProjection.from_pretrained(modelId, opts),
   ]);

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Source for icon-192.png and icon-512.png. Content stays inside the
+       central 80% so Android's round "maskable" crop doesn't cut it off. -->
+  <rect width="512" height="512" fill="#2f6b2f"/>
+  <path d="M150 362 C150 220 250 140 372 140 C372 262 292 362 150 362 Z" fill="#e7f0e2"/>
+  <path d="M150 362 L318 194" stroke="#2f6b2f" stroke-width="16" stroke-linecap="round"/>
+  <path d="M232 280 L232 222 M270 242 L270 196 M232 280 L290 280 M270 242 L316 242" stroke="#2f6b2f" stroke-width="10" stroke-linecap="round"/>
+</svg>

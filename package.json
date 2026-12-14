@@ -1,15 +1,16 @@
 {
   "name": "plant-health-checker",
-  "version": "1.0.0",
-  "description": "",
+  "description": "Cek Daun: offline in-browser leaf health checker for D'Bamboo Kamp",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node scripts/build-app.mjs",
+    "eval": "node eval/run-eval.mjs",
+    "fetch-photos": "node eval/fetch-photos.mjs",
+    "quality": "node eval/quality-check.mjs",
+    "labels": "node eval/labels-from-folders.mjs",
+    "serve": "node scripts/serve.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "module",
-  "private": "true",
+  "private": true,
   "dependencies": {
     "@huggingface/transformers": "4.3.2"
   }

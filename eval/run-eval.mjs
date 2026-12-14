@@ -1,125 +1,242 @@
-// Runs every photo in data/labels.csv through CLIP and reports:
+// Scores every photo in data/labels.csv with the app's model (CLIP) and the
+// comparison models (SigLIP), and reports for each model and species:
 //   - agreement with the labels (on photos where the tool gave an answer)
-//   - false "healthy": damaged leaves the tool called healthy (worst mistake)
-//   - false "stressed": healthy leaves the tool called damaged
+//   - damaged called healthy: damaged leaves the tool called healthy (worst mistake)
+//   - healthy called damaged
+//   - healthy called healthy (a tool that never says "healthy" is safe but not useful)
 //   - "can't tell" rate
-//   - time per photo on this machine
-// It also prints a margin sweep for D3. Photos labelled "unsure" are skipped.
+//   - time per photo on this machine (not a phone)
+// The photo-quality check (D5) runs first, as in the app.
 //
-// Usage: node eval/run-eval.mjs [--dtype q8] [--labels data/labels.csv]
+// D3 margin tuning: the labelled photos are split in two halves (alternating
+// within each species and label, in file-name order). Margins are tuned on
+// the tuning half (cost weights in config/prompts.json, "tuning") and the
+// results are reported on the held-out half, so the numbers are not measured
+// on the photos the margins were picked on.
+//
+// Photos labelled "unsure" are not scored. Photos labelled "bad" (with a
+// species) are reported separately: they should get "can't tell".
+//
+// Usage: node eval/run-eval.mjs [--models clip,siglip] [--labels data/labels.csv] [--photos data/photos]
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { RawImage } from '@huggingface/transformers';
 import { loadClip } from '../src/clip.js';
+import { loadSiglip } from '../src/siglip.js';
 import { buildPrompts, scoreImage, decide } from '../src/verdict.js';
+import { measureQuality, checkQuality } from '../src/quality.js';
+import { parseCsv, csvCell } from './csv.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, dflt) => {
   const i = process.argv.indexOf(`--${name}`);
   return i > -1 ? process.argv[i + 1] : dflt;
 };
-const dtype = arg('dtype', 'q8');
 const labelsPath = path.resolve(ROOT, arg('labels', 'data/labels.csv'));
-const photoDir = path.join(path.dirname(labelsPath), 'photos');
+const photoDir = path.resolve(ROOT, arg('photos', path.join(path.dirname(labelsPath), 'photos')));
+const config = JSON.parse(await readFile(path.join(ROOT, 'config', 'prompts.json'), 'utf8'));
 
-function parseCsv(text) {
-  const rows = [];
-  let row = [], cell = '', q = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (q) {
-      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
-      else if (c === '"') q = false;
-      else cell += c;
-    } else if (c === '"') q = true;
-    else if (c === ',') { row.push(cell); cell = ''; }
-    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
-    else if (c !== '\r') cell += c;
-  }
-  if (cell || row.length) { row.push(cell); rows.push(row); }
-  const [header, ...body] = rows;
-  return body.filter((r) => r.length > 1).map((r) => Object.fromEntries(header.map((h, i) => [h, r[i] ?? ''])));
+const MODELS = {
+  clip: { ...config.model, load: loadClip },
+  siglip: { ...config.compareModels.siglip, load: loadSiglip },
+};
+const modelKeys = arg('models', 'clip,siglip').split(',');
+
+// ---------- photos ----------
+const all = parseCsv(await readFile(labelsPath, 'utf8'));
+const isLabelled = (p) => p.label === 'healthy' || p.label === 'stressed';
+const photos = all.filter((p) => (isLabelled(p) || p.label === 'bad') && config.species[p.species]);
+const skipped = all.length - photos.length;
+const species = [...new Set(photos.map((p) => p.species))];
+
+// Split: alternate within each species + label, in file-name order.
+const strata = {};
+for (const p of [...photos].sort((a, b) => a.file.localeCompare(b.file))) (strata[`${p.species}/${p.label}`] ??= []).push(p);
+for (const list of Object.values(strata)) list.forEach((p, i) => (p.split = p.label === 'bad' ? 'bad' : i % 2 === 0 ? 'tune' : 'test'));
+
+const nBad = photos.filter((p) => p.split === 'bad').length;
+console.log(`${photos.length - nBad} labelled photos (${photos.filter((p) => p.split === 'tune').length} tuning, ` +
+  `${photos.filter((p) => p.split === 'test').length} held-out)${nBad ? `, ${nBad} "bad" photos` : ''}` +
+  `${skipped ? `; ${skipped} rows skipped (label unsure, or no known species)` : ''}\n`);
+
+const images = [];
+for (const p of photos) {
+  const image = await RawImage.read(path.join(photoDir, p.file));
+  images.push(image);
+  p.quality = checkQuality(measureQuality(image), config.quality);
+}
+const rejected = photos.filter((p) => isLabelled(p) && !p.quality.ok);
+console.log(`Photo-quality check: ${photos.length - nBad - rejected.length} / ${photos.length - nBad} labelled photos pass` +
+  (rejected.length ? ` (rejected: ${rejected.map((p) => `${p.file} ${p.quality.reason}`).join(', ')})` : '') + '\n');
+
+// ---------- scoring ----------
+const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : '-');
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length ? Math.round(s[s.length >> 1]) : 0;
+};
+
+function verdicts(rows, margins) {
+  return rows.map((r) => (r.quality.ok ? { ...r, ...decide(r.groupProbs, margins) } : { ...r, verdict: 'unsure', reason: r.quality.reason, gap: NaN }));
 }
 
-function summarise(rows) {
-  const scored = rows.filter((r) => r.label === 'healthy' || r.label === 'stressed');
-  const damaged = scored.filter((r) => r.label === 'stressed');
-  const healthy = scored.filter((r) => r.label === 'healthy');
-  const answered = scored.filter((r) => r.verdict !== 'unsure');
-  const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : '-');
+function counts(all) {
+  const rows = all.filter(isLabelled);
+  const damaged = rows.filter((r) => r.label === 'stressed');
+  const healthy = rows.filter((r) => r.label === 'healthy');
   return {
-    photos: scored.length,
-    agreement: pct(answered.filter((r) => r.verdict === r.label).length, answered.length),
-    falseHealthy: `${damaged.filter((r) => r.verdict === 'healthy').length}/${damaged.length}`,
-    falseStressed: `${healthy.filter((r) => r.verdict === 'stressed').length}/${healthy.length}`,
-    cantTell: pct(scored.filter((r) => r.verdict === 'unsure').length, scored.length),
+    n: rows.length,
+    answered: rows.filter((r) => r.verdict !== 'unsure').length,
+    agree: rows.filter((r) => r.verdict === r.label).length,
+    falseHealthy: damaged.filter((r) => r.verdict === 'healthy').length,
+    damaged: damaged.length,
+    falseStressed: healthy.filter((r) => r.verdict === 'stressed').length,
+    trueHealthy: healthy.filter((r) => r.verdict === 'healthy').length,
+    healthy: healthy.length,
+    cantTell: rows.filter((r) => r.verdict === 'unsure').length,
   };
 }
 
-const config = JSON.parse(await readFile(path.join(ROOT, 'config', 'prompts.json'), 'utf8'));
-const photos = parseCsv(await readFile(labelsPath, 'utf8'));
-const species = [...new Set(photos.map((p) => p.species))];
-
-console.log(`Loading ${config.model.id} (${dtype})…`);
-const clip = await loadClip({ modelId: config.model.id, device: 'cpu', dtype });
-console.log(`Loaded in ${(clip.loadMs / 1000).toFixed(1)} s\n`);
-
-const promptsBySpecies = {};
-for (const sp of species) {
-  const prompts = buildPrompts(config, sp);
-  const embs = await clip.embedTexts(prompts.map((p) => p.text));
-  promptsBySpecies[sp] = prompts.map((p, i) => ({ ...p, emb: embs[i] }));
+function summary(rows) {
+  const c = counts(rows);
+  return {
+    photos: c.n,
+    agreement: pct(c.agree, c.answered),
+    'damaged called healthy': `${c.falseHealthy}/${c.damaged}`,
+    'healthy called damaged': `${c.falseStressed}/${c.healthy}`,
+    'healthy called healthy': `${c.trueHealthy}/${c.healthy}`,
+    "can't tell": pct(c.cantTell, c.n),
+    'ms/photo': median(rows.map((r) => r.ms)),
+  };
 }
 
-// Embed each photo once; scoring with different settings is cheap.
-const embedded = [];
-for (const p of photos) {
-  const { emb, ms } = await clip.embedImage(path.join(photoDir, p.file));
-  embedded.push({ ...p, emb, ms });
-  process.stdout.write('.');
+// Compares two lists element by element (first difference decides).
+function lessThan(a, b) {
+  const i = a.findIndex((x, j) => x !== b[j]);
+  return i > -1 && a[i] < b[i];
 }
-console.log('\n');
 
-function run(groupMethod, verdictCfg) {
-  return embedded.map((p) => {
-    const { groupProbs, promptScores } = scoreImage(p.emb, promptsBySpecies[p.species], {
-      logitScale: config.model.logitScale,
-      groupMethod,
+function tune(rows) {
+  const w = config.tuning.cost;
+  const tried = [];
+  for (const hm of config.tuning.healthyMargins) {
+    for (const sm of config.tuning.stressedMargins) {
+      if (sm > hm) continue;
+      const c = counts(verdicts(rows, { ...config.verdict, healthyMargin: hm, stressedMargin: sm }));
+      const cost = w.falseHealthy * c.falseHealthy + w.falseStressed * c.falseStressed + w.cantTell * c.cantTell;
+      // Equal cost: fewer damaged-called-healthy wins, then fewer "can't tell".
+      tried.push({ hm, sm, key: [cost, c.falseHealthy, c.cantTell] });
+    }
+  }
+  const bestKey = tried.reduce((b, t) => (lessThan(t.key, b) ? t.key : b), tried[0].key);
+  const ties = tried.filter((t) => !lessThan(t.key, bestKey) && !lessThan(bestKey, t.key));
+  // Still tied: take the middle of the tied range, so a margin doesn't sit
+  // right next to a tuning photo's score.
+  const middle = (xs) => [...new Set(xs)].sort((a, b) => a - b)[(new Set(xs).size - 1) >> 1];
+  const hm = middle(ties.map((t) => t.hm));
+  const sm = middle(ties.filter((t) => t.hm === hm).map((t) => t.sm));
+  return { margins: { ...config.verdict, healthyMargin: hm, stressedMargin: sm }, cost: bestKey[0], tiedHealthy: [...new Set(ties.map((t) => t.hm))] };
+}
+
+const results = {};
+for (const key of modelKeys) {
+  const m = MODELS[key];
+  if (!m) throw new Error(`Unknown model "${key}". Choose from: ${Object.keys(MODELS).join(', ')}`);
+  console.log(`Loading ${m.id} (${m.dtype})…`);
+  const model = await m.load({ modelId: m.id, revision: m.revision, device: 'cpu', dtype: m.dtype });
+  console.log(`Loaded in ${(model.loadMs / 1000).toFixed(1)} s`);
+  const prompts = {};
+  for (const sp of species) {
+    const list = buildPrompts(config, sp);
+    const embs = await model.embedTexts(list.map((p) => p.text));
+    prompts[sp] = list.map((p, i) => ({ ...p, emb: embs[i] }));
+  }
+  const rows = [];
+  for (const [i, p] of photos.entries()) {
+    const { emb, ms } = await model.embedImage(images[i]);
+    const { groupProbs, promptScores } = scoreImage(emb, prompts[p.species], {
+      logitScale: m.logitScale,
+      logitBias: m.logitBias,
+      scoring: m.scoring,
+      groupMethod: config.verdict.groupMethod,
     });
-    return { ...p, ...groupProbs, ...decide(groupProbs, verdictCfg), topPrompt: promptScores[0].text };
-  });
+    rows.push({ ...p, ms, groupProbs, ...groupProbs, topPrompt: promptScores[0].text });
+    process.stdout.write('.');
+  }
+  console.log('\n');
+  results[key] = rows;
 }
 
-const v = config.verdict;
-const results = { max: run('max', v), mean: run('mean', v) };
+// ---------- report ----------
+const byModelAndSpecies = (fn) => {
+  const table = {};
+  for (const key of modelKeys) {
+    table[`${key} all`] = fn(key, () => true);
+    for (const sp of species) table[`${key} ${sp}`] = fn(key, (r) => r.species === sp);
+  }
+  return table;
+};
 
-for (const method of ['max', 'mean']) {
-  const tag = method === v.groupMethod ? ' (current setting)' : '';
-  console.log(`== groupMethod "${method}"${tag}, healthyMargin ${v.healthyMargin}, stressedMargin ${v.stressedMargin}, notLeafMax ${v.notLeafMax}`);
-  const table = { all: summarise(results[method]) };
-  for (const sp of species) table[sp] = summarise(results[method].filter((r) => r.species === sp));
+if (results.clip) {
+  const v = config.verdict;
+  console.log(`== 1. App settings now (CLIP, healthyMargin ${v.healthyMargin}, stressedMargin ${v.stressedMargin}, notLeafMax ${v.notLeafMax}), all photos`);
+  const rows = verdicts(results.clip, v);
+  const table = { all: summary(rows) };
+  for (const sp of species) table[sp] = summary(rows.filter((r) => r.species === sp));
   console.table(table);
 }
 
-const times = embedded.map((p) => p.ms).sort((a, b) => a - b);
-console.log(`Time per photo on this machine (not a phone): median ${Math.round(times[times.length >> 1])} ms\n`);
-
-console.log(`== Margin sweep, groupMethod "${v.groupMethod}", all species`);
-console.log('   WARNING: tuned and measured on the same photos, so real results will be worse.');
-const sweep = [];
-for (const sm of [0, 0.1, 0.2, 0.3]) {
-  for (const hm of [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6]) {
-    const s = summarise(run(v.groupMethod, { ...v, healthyMargin: hm, stressedMargin: sm }));
-    sweep.push({ healthyMargin: hm, stressedMargin: sm, falseHealthy: s.falseHealthy, falseStressed: s.falseStressed, cantTell: s.cantTell });
-  }
+console.log('== 2. D3 tuning: margins picked on the tuning half');
+const tuned = {};
+const tuneTable = {};
+for (const key of modelKeys) {
+  const best = tune(results[key].filter((r) => r.split === 'tune'));
+  tuned[key] = best.margins;
+  tuneTable[key] = {
+    healthyMargin: best.margins.healthyMargin,
+    stressedMargin: best.margins.stressedMargin,
+    cost: best.cost,
+    'equally good healthyMargins': `${Math.min(...best.tiedHealthy)}–${Math.max(...best.tiedHealthy)}`,
+    ...summary(verdicts(results[key].filter((r) => r.split === 'tune'), best.margins)),
+  };
 }
-console.table(sweep);
+console.table(tuneTable);
+const w = config.tuning.cost;
+console.log(`   cost = ${w.falseHealthy} × damaged called healthy + ${w.falseStressed} × healthy called damaged + ${w.cantTell} × can't tell\n`);
 
-// Per-photo CSV for the team to look through.
+console.log('== 3. CLIP vs SigLIP on the held-out half, each with its tuned margins');
+console.log('   (photos the margins were NOT tuned on; small set, public photos, so treat as a rough comparison)');
+console.table(byModelAndSpecies((key, f) => summary(verdicts(results[key].filter((r) => r.split === 'test' && f(r)), tuned[key]))));
+
+console.log('== 4. Same, all photos (tuning + held-out), for reference');
+console.table(byModelAndSpecies((key, f) => summary(verdicts(results[key].filter(f), tuned[key]))));
+console.log('Time per photo is measured on this machine (Node, CPU), not on a phone.\n');
+
+if (nBad) {
+  console.log('== "bad" photos (should get "can\'t tell")');
+  const table = {};
+  for (const key of modelKeys) {
+    const rows = verdicts(results[key].filter((r) => r.split === 'bad'), tuned[key]);
+    table[key] = {
+      photos: rows.length,
+      "can't tell": rows.filter((r) => r.verdict === 'unsure').length,
+      'by quality check': rows.filter((r) => !r.quality.ok).length,
+      'by the model': rows.filter((r) => r.quality.ok && r.verdict === 'unsure').length,
+    };
+  }
+  console.table(table);
+}
+
+// Per-photo CSVs for the team to look through.
 await mkdir(path.join(ROOT, 'results'), { recursive: true });
-const cols = ['file', 'species', 'label', 'verdict', 'reason', 'gap', 'healthy', 'stressed', 'not_leaf', 'topPrompt', 'ms'];
-const cell = (x) => (typeof x === 'number' ? x.toFixed(3) : /[",\n]/.test(String(x ?? '')) ? `"${String(x).replace(/"/g, '""')}"` : String(x ?? ''));
-const out = path.join(ROOT, 'results', `clip-${dtype}-${v.groupMethod}.csv`);
-await writeFile(out, [cols.join(','), ...results[v.groupMethod].map((r) => cols.map((c) => cell(r[c])).join(','))].join('\n') + '\n');
-console.log(`Per-photo results: ${path.relative(ROOT, out)}`);
+const cols = ['file', 'species', 'label', 'split', 'verdict', 'reason', 'gap', 'healthy', 'stressed', 'not_leaf', 'topPrompt', 'ms'];
+for (const key of modelKeys) {
+  const m = MODELS[key];
+  const rows = verdicts(results[key], tuned[key]);
+  const out = path.join(ROOT, 'results', `${key}-${m.dtype}-tuned.csv`);
+  const header = `# ${m.id} ${m.dtype}; tuned healthyMargin ${tuned[key].healthyMargin}, stressedMargin ${tuned[key].stressedMargin}`;
+  await writeFile(out, [header, cols.join(','), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(','))].join('\n') + '\n');
+  console.log(`Per-photo results: ${path.relative(ROOT, out)}`);
+}

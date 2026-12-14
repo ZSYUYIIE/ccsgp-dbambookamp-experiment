@@ -1,12 +1,26 @@
+import { RawImage } from '@huggingface/transformers';
 import { loadClip } from '../src/clip.js';
-import { buildPrompts, scoreImage, decide, VERDICT_TEXT_ID, REASON_TEXT_ID, DISCLAIMER_ID } from '../src/verdict.js';
+import { loadSiglip } from '../src/siglip.js';
+import { buildPrompts, scoreImage, decide } from '../src/verdict.js';
+import { measureQuality, checkQuality } from '../src/quality.js';
+import { VERDICT_TEXT_ID, REASON_TEXT_ID, DISCLAIMER_ID } from '../src/texts-id.js';
 
 const $ = (id) => document.getElementById(id);
 const config = await (await fetch('../config/prompts.json')).json();
 
-let clip = null;
+// The app's model plus the comparison models (D2), all from config/prompts.json.
+const MODELS = {
+  clip: { ...config.model, load: loadClip },
+  ...Object.fromEntries(
+    Object.entries(config.compareModels)
+      .filter(([k]) => !k.startsWith('_'))
+      .map(([k, m]) => [k, { ...m, load: m.scoring === 'sigmoid' ? loadSiglip : loadClip }]),
+  ),
+};
+let clip = null; // the loaded model (CLIP or SigLIP)
+let modelCfg = null;
 const promptCache = {}; // species -> prompts with embeddings
-let rows = []; // checked photos: { name, species, label, emb, ms, objectUrl }
+let rows = []; // checked photos: { name, species, label, emb, ms, quality, objectUrl }
 let lastSingle = null;
 const run = { device: '', dtype: '' };
 
@@ -17,6 +31,9 @@ $('device').innerHTML =
 $('deviceInfo').textContent =
   `WebGPU: ${hasWebGPU ? 'yes' : 'no'} · CPU cores: ${navigator.hardwareConcurrency ?? '?'} · ` +
   `RAM: ${navigator.deviceMemory ? navigator.deviceMemory + ' GB (approx.)' : '?'}`;
+$('model').innerHTML = Object.entries(MODELS)
+  .map(([k, m]) => `<option value="${k}">${m.id}${k === 'clip' ? ' (app model)' : ''}</option>`)
+  .join('');
 $('species').innerHTML = Object.entries(config.species)
   .map(([k, v]) => `<option value="${k}">${v.labelId} (${k})</option>`)
   .join('');
@@ -24,6 +41,7 @@ for (const k of ['groupMethod', 'healthyMargin', 'stressedMargin', 'notLeafMax']
   $(k).value = config.verdict[k];
   $(k).addEventListener('change', rerender);
 }
+$('qualityOn').addEventListener('change', rerender);
 const verdictCfg = () => ({
   groupMethod: $('groupMethod').value,
   healthyMargin: +$('healthyMargin').value,
@@ -34,8 +52,11 @@ const verdictCfg = () => ({
 // ---------- model ----------
 $('load').onclick = async () => {
   $('load').disabled = true;
+  $('model').disabled = true;
+  modelCfg = MODELS[$('model').value];
   run.device = $('device').value;
   run.dtype = $('dtype').value;
+  for (const [k, v] of Object.entries(modelCfg.verdict ?? {})) $(k).value = v;
   const files = {};
   const onProgress = (p) => {
     if (p.status === 'progress' && p.total) {
@@ -45,16 +66,17 @@ $('load').onclick = async () => {
     }
   };
   try {
-    clip = await loadClip({ modelId: config.model.id, device: run.device, dtype: run.dtype, onProgress });
+    clip = await modelCfg.load({ modelId: modelCfg.id, revision: modelCfg.revision, device: run.device, dtype: run.dtype, onProgress });
     $('loadStatus').textContent =
-      `Loaded ${config.model.id} on ${run.device}/${run.dtype} in ${(clip.loadMs / 1000).toFixed(1)} s ` +
-      `(includes download the first time; reload the page to measure the cached load time).`;
+      `Loaded ${modelCfg.id} on ${run.device}/${run.dtype} in ${(clip.loadMs / 1000).toFixed(1)} s ` +
+      `(includes download the first time; reload the page to measure the cached load time or to switch models).`;
     for (const id of ['single', 'singleGallery', 'batch', 'sample']) $(id).disabled = false;
     document.querySelectorAll('.filebtn.off').forEach((el) => el.classList.remove('off'));
     document.querySelectorAll('.needs-model').forEach((el) => el.remove());
   } catch (e) {
     $('loadStatus').textContent = `Failed: ${e.message}`;
     $('load').disabled = false;
+    $('model').disabled = false;
     console.error(e);
   }
 };
@@ -70,18 +92,29 @@ async function promptsFor(species) {
 
 async function check(input, name, species, label = '') {
   await promptsFor(species);
-  const { emb, ms } = await clip.embedImage(input);
-  return { name, species, label, emb, ms };
+  const image = input instanceof Blob ? await RawImage.fromBlob(input) : await RawImage.read(input);
+  const quality = measureQuality(image);
+  const { emb, ms } = await clip.embedImage(image);
+  return { name, species, label, emb, ms, quality };
 }
 
+// Same order as the app: photo-quality check first, then the model's verdict.
+// The model scores are still shown for rejected photos, to help set thresholds.
 function evaluate(row) {
   const cfg = verdictCfg();
   const { groupProbs, promptScores } = scoreImage(row.emb, promptCache[row.species], {
-    logitScale: config.model.logitScale,
+    logitScale: modelCfg.logitScale,
+    logitBias: modelCfg.logitBias,
+    scoring: modelCfg.scoring,
     groupMethod: cfg.groupMethod,
   });
-  return { ...groupProbs, ...decide(groupProbs, cfg), promptScores };
+  const q = checkQuality(row.quality, $('qualityOn').checked ? config.quality : { enabled: false });
+  const d = decide(groupProbs, cfg);
+  return { ...groupProbs, ...(q.ok ? d : { verdict: 'unsure', reason: q.reason, gap: d.gap }), promptScores };
 }
+
+const r1 = (x) => Math.round(x * 10) / 10;
+const qualityText = (q) => `${q.width}×${q.height}, dark 10% ${q.darkTenth}, bright 10% ${q.brightTenth}, sharpness ${r1(q.sharpness)}`;
 
 // ---------- single photo ----------
 // "Take a photo" opens the camera directly (capture attribute); "Pick from
@@ -113,7 +146,8 @@ function renderSingle() {
       <tr><th>stressed</th><td>${pct(r.stressed)}</td><td>${bar(r.stressed)}</td></tr>
       <tr><th>not a leaf</th><td>${pct(r.not_leaf)}</td><td>${bar(r.not_leaf)}</td></tr>
       <tr><th>gap</th><td colspan="2">${r.gap.toFixed(2)} (healthy if gap >= ${$('healthyMargin').value}, stressed if gap <= -${$('stressedMargin').value})</td></tr>
-      <tr><th>time</th><td colspan="2">${Math.round(lastSingle.ms)} ms</td></tr>
+      <tr><th>photo</th><td colspan="2">${qualityText(lastSingle.quality)}</td></tr>
+      <tr><th>time</th><td colspan="2">${Math.round(lastSingle.ms)} ms (${modelCfg.id})</td></tr>
     </table>
     <p class="muted">Best-matching prompts:</p>
     <table>${r.promptScores.slice(0, 5).map((p) => `<tr><td>${p.group}</td><td>${p.text}</td><td>${p.logit.toFixed(1)}</td></tr>`).join('')}</table>`;
@@ -179,9 +213,10 @@ function renderBatch() {
   }
   const times = rows.map((r) => r.ms).sort((a, b) => a - b);
   $('timing').textContent = times.length ? `Median time per photo: ${Math.round(times[times.length >> 1])} ms (${times.length} photos)` : '';
-  $('batchOut').innerHTML = `<table><tr><th>photo</th><th>species</th><th>label</th><th>verdict</th><th>gap</th><th>ms</th></tr>
+  $('batchOut').innerHTML = `<table><tr><th>photo</th><th>species</th><th>label</th><th>verdict</th><th>gap</th><th>ms</th><th>photo quality</th></tr>
     ${evaluated.map((r) => `<tr><td>${r.name}</td><td>${r.species}</td><td>${r.label}</td>
-      <td class="${r.verdict}">${r.verdict}${r.reason ? ` (${r.reason})` : ''}</td><td>${r.gap.toFixed(2)}</td><td>${Math.round(r.ms)}</td></tr>`).join('')}</table>`;
+      <td class="${r.verdict}">${r.verdict}${r.reason ? ` (${r.reason})` : ''}</td><td>${r.gap.toFixed(2)}</td><td>${Math.round(r.ms)}</td>
+      <td>${qualityText(r.quality)}</td></tr>`).join('')}</table>`;
 }
 
 function rerender() {
@@ -194,14 +229,16 @@ function rerender() {
 $('csv').onclick = () => {
   const cfg = verdictCfg();
   const device = `${run.device}/${run.dtype}; webgpu=${hasWebGPU}; cores=${navigator.hardwareConcurrency}; ram=${navigator.deviceMemory ?? '?'}; ${navigator.userAgent}`;
-  const head = ['file', 'species', 'label', 'verdict', 'reason', 'gap', 'healthy', 'stressed', 'not_leaf', 'top_prompt', 'ms', 'settings', 'device'];
+  const head = ['file', 'species', 'label', 'verdict', 'reason', 'gap', 'healthy', 'stressed', 'not_leaf', 'top_prompt', 'ms',
+    'width', 'height', 'dark_tenth', 'bright_tenth', 'sharpness', 'model', 'settings', 'device'];
   const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
   const body = rows.map((r) => {
     const e = evaluate(r);
     return [r.name, r.species, r.label, e.verdict, e.reason ?? '', e.gap.toFixed(3), e.healthy.toFixed(3), e.stressed.toFixed(3),
-      e.not_leaf.toFixed(3), e.promptScores[0].text, Math.round(r.ms), JSON.stringify(cfg), device].map(q).join(',');
+      e.not_leaf.toFixed(3), e.promptScores[0].text, Math.round(r.ms), r.quality.width, r.quality.height, r.quality.darkTenth,
+      r.quality.brightTenth, r1(r.quality.sharpness), modelCfg.id, JSON.stringify({ ...cfg, quality: $('qualityOn').checked }), device].map(q).join(',');
   });
   const blob = new Blob([[head.join(','), ...body].join('\n')], { type: 'text/csv' });
-  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `clip-test-${Date.now()}.csv` });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${$('model').value}-test-${Date.now()}.csv` });
   a.click();
 };
