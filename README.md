@@ -122,6 +122,8 @@ Results on the 1,544 coffee photos (14 Dec 2026, laptop):
 | A "damaged" answer is right | 87% | 80% |
 | Separation score (AUC, 0.5 = guessing) | 0.79 | 0.85 |
 
+**Pass conditions and model decision (D-19).** `config/evaluation.json` holds the provisional pass conditions: damaged called healthy ≤ 5%, can't tell ≤ 40%, healthy called damaged ≤ 20%. It also holds the SigLIP switch rule. On these photos CLIP **fails** (can't tell 74%). SigLIP **meets** the conditions, but two only just (can't tell 38.8%, healthy called damaged 19.4%). The 95% range of SigLIP's AUC advantage over CLIP is 0.029 to 0.083, so it is clearly better at separating leaves. The switch rule is **pending phone timing** (see "Timing on phones").
+
 In short: CLIP is safe but mostly says "can't tell". SigLIP catches 4 in 5 damaged leaves, but confirms only 1 in 5 healthy leaves, and calls 1 in 5 healthy leaves damaged. Neither model can reliably tell staff that a coffee leaf is healthy. See the full report for 95% ranges, rust vs mites, and coffee-tuned margins.
 
 **Browser check.** The laptop script and a browser can disagree on photos that score close to a margin. To check this on a phone:
@@ -178,6 +180,8 @@ How to read these numbers:
 ### Timing on phones
 
 Open the test page on the phone, pick the model in step 1, tap "Load model", then "Run sample set" or pick photos. It shows the median time per photo, and **Download CSV** saves the results, including the device and the photo measurements.
+
+**Feeding the SigLIP switch rule.** Time both models on the slowest phone staff actually use. Then put the median seconds per check, the phone model and the date under `phoneTiming` in `config/evaluation.json`, and run `npm run eval-coffee`. Until then the switch rule says "pending phone timing" (D-19). This file only affects the evaluation; no `npm run build` is needed.
 
 ### Gemini baseline (team task, not part of the app)
 

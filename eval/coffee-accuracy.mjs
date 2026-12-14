@@ -21,6 +21,7 @@ import { loadSiglip } from '../src/siglip.js';
 import { buildPrompts, scoreImage, decide } from '../src/verdict.js';
 import { measureQuality, checkQuality } from '../src/quality.js';
 import { parseCsv, csvCell } from './csv.mjs';
+import { auc, blockResamples, range95, judge, switchDecision } from './stats.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, dflt) => {
@@ -32,6 +33,9 @@ const photoDir = path.join(path.dirname(labelsPath), 'photos');
 const CACHE = path.join(ROOT, 'results', 'cache');
 const REPORT = path.join(ROOT, 'docs', 'results', 'coffee-accuracy.md');
 const config = JSON.parse(await readFile(path.join(ROOT, 'config', 'prompts.json'), 'utf8'));
+// Pass conditions, switch rule and bootstrap settings (decide-coffee-model).
+const evalConfig = JSON.parse(await readFile(path.join(ROOT, 'config', 'evaluation.json'), 'utf8'));
+const BLOCK = evalConfig.bootstrap.blockSize;
 
 const MODELS = {
   clip: { ...config.model, name: 'CLIP', role: 'in the app', verdict: config.verdict, load: loadClip },
@@ -144,21 +148,7 @@ function wilson(k, n) {
   return { k, n, p, lo: Math.max(0, mid - half), hi: Math.min(1, mid + half) };
 }
 
-// AUC of the gap (healthy positive): chance that a random healthy leaf scores
-// higher than a random damaged one. Ties count half.
-export function auc(pos, neg) {
-  if (!pos.length || !neg.length) return null;
-  const all = [...pos.map((v) => [v, 1]), ...neg.map((v) => [v, 0])].sort((a, b) => a[0] - b[0]);
-  let rankSum = 0;
-  for (let i = 0; i < all.length; ) {
-    let j = i;
-    while (j < all.length && all[j][0] === all[i][0]) j++;
-    const avgRank = (i + 1 + j) / 2;
-    for (let t = i; t < j; t++) if (all[t][1]) rankSum += avgRank;
-    i = j;
-  }
-  return (rankSum - (pos.length * (pos.length + 1)) / 2) / (pos.length * neg.length);
-}
+// AUC of the gap (healthy positive) is auc() in eval/stats.mjs.
 
 function metrics(rows) {
   const healthy = rows.filter((r) => r.label === 'healthy');
@@ -195,10 +185,12 @@ function metrics(rows) {
 }
 
 // ---------- coffee-tuned margins (information only) ----------
-// Blocks of 20 consecutive rows within each class; even blocks tune, odd blocks test.
+// Blocks of BLOCK (20) consecutive rows within each class; even blocks tune,
+// odd blocks test. The bootstrap below uses the same blocks.
 const classStart = {};
 for (const p of photos) classStart[p.source_class] = Math.min(classStart[p.source_class] ?? Infinity, p.row);
-for (const p of photos) p.part = Math.floor((p.row - classStart[p.source_class]) / 20) % 2 === 0 ? 'tune' : 'test';
+for (const p of photos) p.block = Math.floor((p.row - classStart[p.source_class]) / BLOCK);
+for (const p of photos) p.part = p.block % 2 === 0 ? 'tune' : 'test';
 
 function tune(rows, base) {
   const w = config.tuning.cost;
@@ -221,11 +213,13 @@ function tune(rows, base) {
 
 // ---------- run ----------
 const out = {};
+const appRows = {};
 await mkdir(path.join(ROOT, 'results'), { recursive: true });
 for (const k of modelKeys) {
   const m = MODELS[k];
   const scored = score(k);
   const app = apply(scored, m.verdict);
+  appRows[k] = app;
   const tuned = tune(scored.filter((r) => r.part === 'tune'), m.verdict);
   const testPart = scored.filter((r) => r.part === 'test');
   out[k] = {
@@ -239,6 +233,77 @@ for (const k of modelKeys) {
   );
 }
 const tuneN = photos.filter((p) => p.part === 'tune').length;
+
+// ---------- pass conditions and switch rule (decide-coffee-model) ----------
+// Paired, class-stratified block bootstrap: every resample draws whole blocks
+// of neighbouring rows (likely the same plant), and the same draw is used for
+// every model.
+const PASS = evalConfig.passConditions;
+const CONDITIONS = [
+  { key: 'damagedCalledHealthy', limit: PASS.damagedCalledHealthyMax, label: 'Damaged called healthy' },
+  { key: 'cantTell', limit: PASS.cantTellMax, label: "Can't tell (all photos)" },
+  { key: 'healthyCalledDamaged', limit: PASS.healthyCalledDamagedMax, label: 'Healthy called damaged' },
+];
+function rates(rows) {
+  let dmg = 0, hl = 0, dmgHealthy = 0, hlDamaged = 0, hlHealthy = 0, unsure = 0;
+  const pos = [], neg = [];
+  for (const r of rows) {
+    if (r.verdict === 'unsure') unsure++;
+    if (r.label === 'stressed') {
+      dmg++;
+      if (r.verdict === 'healthy') dmgHealthy++;
+      if (r.quality.ok) neg.push(r.gap);
+    } else {
+      hl++;
+      if (r.verdict === 'stressed') hlDamaged++;
+      if (r.verdict === 'healthy') hlHealthy++;
+      if (r.quality.ok) pos.push(r.gap);
+    }
+  }
+  return {
+    damagedCalledHealthy: dmgHealthy / dmg,
+    cantTell: unsure / rows.length,
+    healthyCalledDamaged: hlDamaged / hl,
+    healthyCalledHealthy: hlHealthy / hl,
+    auc: auc(pos, neg),
+  };
+}
+const t0 = Date.now();
+const draws = blockResamples(photos, {
+  stratumOf: (p) => p.source_class,
+  blockOf: (p) => p.block,
+  resamples: evalConfig.bootstrap.resamples,
+  seed: evalConfig.bootstrap.seed,
+});
+const boot = {};
+for (const k of modelKeys) boot[k] = draws.map((idx) => rates(idx.map((i) => appRows[k][i])));
+const nBlocks = new Set(photos.map((p) => `${p.source_class}/${p.block}`)).size;
+
+const decision = {};
+for (const k of modelKeys) {
+  const est = rates(appRows[k]);
+  const conditions = CONDITIONS.map((c) => {
+    const r = range95(boot[k].map((b) => b[c.key]));
+    return { ...c, estimate: est[c.key], ...r, result: judge(est[c.key], r.hi, c.limit) };
+  });
+  decision[k] = {
+    conditions,
+    healthyCalledHealthy: { estimate: est.healthyCalledHealthy, ...range95(boot[k].map((b) => b.healthyCalledHealthy)) },
+    auc: { estimate: est.auc, ...range95(boot[k].map((b) => b.auc)) },
+    passes: conditions.every((c) => c.result !== 'fail'),
+  };
+}
+let aucDiff = null, recommendation = null;
+if (decision.clip && decision.siglip) {
+  aucDiff = { estimate: decision.siglip.auc.estimate - decision.clip.auc.estimate, ...range95(draws.map((_, i) => boot.siglip[i].auc - boot.clip[i].auc)) };
+  recommendation = switchDecision({
+    aucDiffLo: aucDiff.lo,
+    candidatePasses: decision.siglip.passes,
+    phoneSeconds: evalConfig.phoneTiming.siglip?.medianSeconds ?? null,
+    rule: evalConfig.switchRule,
+  });
+}
+console.log(`Bootstrap: ${draws.length} resamples of ${nBlocks} blocks in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 
 // ---------- console summary ----------
 const pc = (x) => (x == null ? 'n/a' : `${(100 * x.p).toFixed(1)}%`);
@@ -257,6 +322,11 @@ console.table(
     ]),
   ),
 );
+
+for (const k of modelKeys)
+  console.log(`${MODELS[k].name}: ${decision[k].conditions.map((c) => `${c.key} ${c.result}`).join(', ')} → ${decision[k].passes ? 'meets' : 'does not meet'} the pass conditions`);
+if (recommendation)
+  console.log(`SigLIP − CLIP AUC ${aucDiff.estimate.toFixed(3)} (95% ${aucDiff.lo.toFixed(3)} to ${aucDiff.hi.toFixed(3)}); switch rule: ${recommendation.recommendation}${recommendation.because ? ` (${recommendation.because})` : ''}`);
 
 // ---------- report ----------
 const browser = existsSync(path.join(ROOT, 'results', 'browser-agreement.json'))
@@ -320,6 +390,51 @@ for (const k of modelKeys) {
 | Damage type | Photos | Called healthy | Called damaged | Can't tell |
 |---|---|---|---|---|
 ${Object.entries(a.byType).map(([t, v]) => `| ${t} | ${v.n} | ${v.healthy} | ${v.damaged} | ${v.unsure} |`).join('\n')}
+
+`;
+}
+
+// ---------- report: pass conditions and model decision ----------
+const pct1 = (x) => (x == null ? '–' : `${(100 * x).toFixed(1)}%`);
+const rangePct = (x) => `${pct1(x.estimate)} (${pct1(x.lo)}–${pct1(x.hi)})`;
+const RESULT = { pass: 'pass', borderline: '**borderline**', fail: '**fail**' };
+const phone = (k) => evalConfig.phoneTiming[k]?.medianSeconds;
+const phoneText = (k) =>
+  phone(k) == null ? 'not measured' : `${phone(k)} s on ${evalConfig.phoneTiming[k].device ?? 'unnamed phone'} (${evalConfig.phoneTiming[k].date ?? 'no date'})`;
+const WHY = {
+  auc: `the 95% range of the AUC difference does not lie above ${evalConfig.switchRule.aucDiffLowerBoundAbove}, so SigLIP is not clearly better at separating healthy from damaged leaves`,
+  pass: `SigLIP fails a pass condition at its margins (${decision.siglip?.conditions.filter((c) => c.result === 'fail').map((c) => c.label.toLowerCase()).join(', ')})`,
+  phone: 'the AUC and pass checks hold, but no phone timing has been recorded in `config/evaluation.json`',
+  slow: `SigLIP takes ${phone('siglip')} s per check on the phone, over the ${evalConfig.switchRule.maxPhoneSeconds} s limit`,
+};
+md += `## Pass conditions and model decision
+
+OpenSpec change \`decide-coffee-model\` (capability \`model-selection\`). Rules in \`config/evaluation.json\`.
+
+- ${PASS.provisional ? '**The limits are provisional.** They were set on 14 Dec 2026, after the results above were known, and the farm owner has not confirmed them yet.' : 'The limits were confirmed by the farm owner.'}
+- Ranges here come from a **block bootstrap**: ${draws.length} resamples of ${nBlocks} blocks of ${BLOCK} neighbouring photos (likely the same plant), drawn within each class, with the same draw for both models (seed ${evalConfig.bootstrap.seed}). They are wider than the per-photo ranges above, which treat every photo as independent.
+- A condition is *pass* when the estimate and the upper end of its range are within the limit, **borderline** when only the estimate is, and **fail** otherwise.
+- "Healthy called healthy" is shown but is not a condition: the tool is used as a "possible damage" flag (D-18).
+
+| Condition (limit) | ${modelKeys.map((k) => `${MODELS[k].name}: estimate (95% range)`).join(' | ')} | ${modelKeys.map((k) => `${MODELS[k].name}: result`).join(' | ')} |
+|---|${[...modelKeys, ...modelKeys].map(() => '---').join('|')}|
+${CONDITIONS.map((c, i) => `| ${c.label} (≤ ${pct1(c.limit)}) | ${modelKeys.map((k) => rangePct(decision[k].conditions[i])).join(' | ')} | ${modelKeys.map((k) => RESULT[decision[k].conditions[i].result]).join(' | ')} |`).join('\n')}
+| Healthy called healthy (not a condition) | ${modelKeys.map((k) => rangePct(decision[k].healthyCalledHealthy)).join(' | ')} | ${modelKeys.map(() => '–').join(' | ')} |
+| AUC | ${modelKeys.map((k) => `${decision[k].auc.estimate?.toFixed(3)} (${decision[k].auc.lo?.toFixed(3)}–${decision[k].auc.hi?.toFixed(3)})`).join(' | ')} | ${modelKeys.map(() => '–').join(' | ')} |
+| **Meets the pass conditions** | ${modelKeys.map(() => '').join(' | ')} | ${modelKeys.map((k) => (decision[k].passes ? (decision[k].conditions.some((c) => c.result === 'borderline') ? 'yes, with borderline' : 'yes') : '**no**')).join(' | ')} |
+
+`;
+if (recommendation) {
+  const rec = { switch: '**Switch to SigLIP.**', keep: '**Keep CLIP.**', pending: '**Pending phone timing.**' }[recommendation.recommendation];
+  md += `### SigLIP switch rule
+
+| Check | Needed | Result |
+|---|---|---|
+| SigLIP AUC − CLIP AUC, 95% range | lower end > ${evalConfig.switchRule.aucDiffLowerBoundAbove} | ${aucDiff.estimate.toFixed(3)} (${aucDiff.lo.toFixed(3)} to ${aucDiff.hi.toFixed(3)}): ${aucDiff.lo > evalConfig.switchRule.aucDiffLowerBoundAbove ? 'holds' : '**does not hold**'} |
+| SigLIP meets the pass conditions at its margins (${MODELS.siglip.verdict.healthyMargin} / ${MODELS.siglip.verdict.stressedMargin}) | yes | ${decision.siglip.passes ? 'yes' : '**no**'} |
+| SigLIP median time per check, low-end staff phone | ≤ ${evalConfig.switchRule.maxPhoneSeconds} s | ${phoneText('siglip')} |
+
+**Recommendation:** ${rec} ${recommendation.because ? `Because ${WHY[recommendation.because]}.` : 'All three checks hold.'} The app is not changed by this report; switching is a separate change the team makes on purpose.
 
 `;
 }

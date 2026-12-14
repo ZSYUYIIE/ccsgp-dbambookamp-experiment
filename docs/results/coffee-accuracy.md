@@ -64,6 +64,34 @@ OpenSpec change: `evaluate-coffee-accuracy` (capability `model-evaluation`).
 | red spider mite | 163 | 12 | 119 | 32 |
 | rust | 598 | 12 | 495 | 91 |
 
+## Pass conditions and model decision
+
+OpenSpec change `decide-coffee-model` (capability `model-selection`). Rules in `config/evaluation.json`.
+
+- **The limits are provisional.** They were set on 14 Dec 2026, after the results above were known, and the farm owner has not confirmed them yet.
+- Ranges here come from a **block bootstrap**: 2000 resamples of 80 blocks of 20 neighbouring photos (likely the same plant), drawn within each class, with the same draw for both models (seed 1). They are wider than the per-photo ranges above, which treat every photo as independent.
+- A condition is *pass* when the estimate and the upper end of its range are within the limit, **borderline** when only the estimate is, and **fail** otherwise.
+- "Healthy called healthy" is shown but is not a condition: the tool is used as a "possible damage" flag (D-18).
+
+| Condition (limit) | CLIP: estimate (95% range) | SigLIP: estimate (95% range) | CLIP: result | SigLIP: result |
+|---|---|---|---|---|
+| Damaged called healthy (≤ 5.0%) | 0.9% (0.3%–1.7%) | 3.2% (1.8%–4.6%) | pass | pass |
+| Can't tell (all photos) (≤ 40.0%) | 74.2% (71.9%–76.6%) | 38.8% (36.2%–41.5%) | **fail** | **borderline** |
+| Healthy called damaged (≤ 20.0%) | 5.7% (4.0%–7.6%) | 19.4% (16.2%–22.6%) | pass | **borderline** |
+| Healthy called healthy (not a condition) | 4.5% (2.7%–6.4%) | 19.8% (15.9%–23.7%) | – | – |
+| AUC | 0.794 (0.760–0.827) | 0.850 (0.822–0.877) | – | – |
+| **Meets the pass conditions** |  |  | **no** | yes, with borderline |
+
+### SigLIP switch rule
+
+| Check | Needed | Result |
+|---|---|---|
+| SigLIP AUC − CLIP AUC, 95% range | lower end > 0 | 0.056 (0.029 to 0.083): holds |
+| SigLIP meets the pass conditions at its margins (0.1 / 0) | yes | yes |
+| SigLIP median time per check, low-end staff phone | ≤ 3 s | not measured |
+
+**Recommendation:** **Pending phone timing.** Because the AUC and pass checks hold, but no phone timing has been recorded in `config/evaluation.json`. The app is not changed by this report; switching is a separate change the team makes on purpose.
+
 ## Coffee-tuned margins (information only, not applied to the app)
 
 Margins tuned on 783 photos (blocks of 20 consecutive rows within each class; even blocks) with the cost weights in `config/prompts.json` (`tuning`), then measured on the other 761 photos. This shows what coffee-specific margins could reach. The blocks keep neighbouring rows, which often show the same plant, on one side, but some overlap between the parts may remain, so treat this as optimistic.
