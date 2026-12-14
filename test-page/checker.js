@@ -264,7 +264,7 @@ function render() {
     if (r.scores) {
       const format = new Intl.NumberFormat(t('en', 'id'), { style: 'percent', maximumFractionDigits: 1 });
       for (const group of GROUPS) {
-        if (r.key === 'clip' && (group === 'healthy' || group === 'not_leaf')) {
+        if (group === 'healthy' || group === 'not_leaf') {
           const heading = document.createElement('p');
           heading.className = 'score-heading';
           heading.textContent = group === 'healthy' ? t('Leaf condition', 'Kondisi daun') : t('Photo match', 'Kecocokan foto');

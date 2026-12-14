@@ -1,7 +1,7 @@
-const CACHE = 'cek-daun-trained-shell-v2';
+const CACHE = 'cek-daun-trained-shell-v3';
 const ROOT = new URL('./', self.location);
 const SHELL = [
-  'index.html', 'style.css?v=trained-v2', 'checker.js?v=trained-v2',
+  'index.html', 'style.css?v=trained-v3', 'checker.js?v=trained-v3',
   'trained-heads.json', 'trained-score.js',
   'manifest.webmanifest', 'coffee.jpg', 'tomato.jpg', 'chili.jpg',
   '../src/clip.js', '../src/siglip.js', '../src/verdict.js',
