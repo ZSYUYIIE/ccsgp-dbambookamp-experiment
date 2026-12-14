@@ -1,7 +1,8 @@
-const CACHE = 'cek-daun-shell-20261214-5';
+const CACHE = 'cek-daun-trained-shell-v2';
 const ROOT = new URL('./', self.location);
 const SHELL = [
-  './', 'index.html', 'style.css?v=20261214-3', 'checker.js?v=20261214-3',
+  'index.html', 'style.css?v=trained-v2', 'checker.js?v=trained-v2',
+  'trained-heads.json', 'trained-score.js',
   'manifest.webmanifest', 'coffee.jpg', 'tomato.jpg', 'chili.jpg',
   '../src/clip.js', '../src/siglip.js', '../src/verdict.js',
   '../src/quality.js', '../src/texts-id.js', '../config/prompts.json',
@@ -14,7 +15,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     for (const key of await caches.keys()) {
-      if (key.startsWith('cek-daun-shell-') && key !== CACHE) await caches.delete(key);
+      if (key.startsWith('cek-daun-trained-shell-') && key !== CACHE) await caches.delete(key);
     }
     await self.clients.claim();
   })());

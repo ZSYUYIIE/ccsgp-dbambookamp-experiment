@@ -1,8 +1,8 @@
 {
   "id": "./",
   "name": "Cek Daun · D’Bamboo Kamp",
-  "short_name": "Cek Daun",
-  "start_url": "./",
+  "short_name": "Cek Daun Test",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#faf8ef",

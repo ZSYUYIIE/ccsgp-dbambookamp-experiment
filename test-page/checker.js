@@ -1,6 +1,7 @@
 import { buildPrompts, scoreImage, GROUPS } from '../src/verdict.js';
 import { measureQuality, checkQuality } from '../src/quality.js';
 import { REASON_TEXT_ID } from '../src/texts-id.js';
+import { trainedScores } from './trained-score.js';
 
 const $ = id => document.getElementById(id);
 const plants = [...document.querySelectorAll('[name=plant]')];
@@ -36,11 +37,11 @@ function translate() {
   render();
 }
 $('lang').onclick = () => { id = !id; translate(); showState(state); };
-$('tips').onclick = () => document.querySelector('dialog').showModal();
+$('tips').onclick = () => $('tipsDialog').showModal();
 plants.forEach(p => p.onchange = showPlant);
 translate();
 
-let active, config, RawImage, state;
+let active, config, RawImage, state, trained;
 const offlineShell = (async () => {
   if (!('serviceWorker' in navigator)) return;
   await navigator.serviceWorker.register('./sw.js');
@@ -104,7 +105,11 @@ async function setup(download = false) {
     await offlineShell;
     if (download) await navigator.storage?.persist?.().catch(() => false);
     config ??= await (await fetch('../config/prompts.json')).json();
+    trained ??= await (await fetch('./trained-heads.json')).json();
     const cfg = settingsFor(key);
+    if (key === 'clip' && (trained.model.id !== cfg.id || trained.model.revision !== cfg.revision || trained.model.dtype !== cfg.dtype)) {
+      throw new Error('Trained weights do not match the configured model');
+    }
     if (!download && !await cached(cfg).catch(() => false)) return showState('download');
     showState('loading');
     const library = await import('@huggingface/transformers');
@@ -165,9 +170,9 @@ async function check(files, key, species) {
         $('status').textContent = progress;
         const { emb } = await active.model.embedImage(image);
         const { groupProbs } = scoreImage(emb, active.prompts[species], { ...cfg, groupMethod: settings.groupMethod });
-        scores = groupProbs;
+        scores = key === 'clip' ? { ...groupProbs, ...trainedScores(emb, trained.heads[species]) } : groupProbs;
       }
-      rows.unshift({ name:file.name, url:URL.createObjectURL(file), species, key, scores, reason: q.reason });
+      rows.unshift({ name:file.name, url:URL.createObjectURL(file), species, key, scores, reason: q.reason, scoring:key === 'clip' ? 'trained-clip-v1' : 'siglip-prompts' });
     }
     $('status').textContent = unreadable ? t('Unreadable photos', 'Foto tidak terbaca') + ' (' + unreadable + ')' : '';
   } catch (error) {
@@ -183,7 +188,52 @@ async function check(files, key, species) {
   }
 }
 
-for (const [button, input] of [['camera','capture'], ['gallery','files'], ['batch','multiple']]) {
+let cameraStream;
+const cameraDialog = $('cameraDialog');
+function stopCamera() {
+  cameraStream?.getTracks().forEach(track => track.stop());
+  cameraStream = null;
+  $('cameraVideo').srcObject = null;
+  $('captureFrame').disabled = true;
+}
+cameraDialog.addEventListener('close', stopCamera);
+$('closeCamera').onclick = () => cameraDialog.close();
+$('camera').onclick = async () => {
+  if (!navigator.mediaDevices?.getUserMedia) return $('capture').click();
+  cameraDialog.showModal();
+  $('cameraStatus').textContent = t('Opening camera…', 'Membuka kamera…');
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    if (!cameraDialog.open) { stream.getTracks().forEach(track => track.stop()); return; }
+    cameraStream = stream;
+    const video = $('cameraVideo');
+    video.srcObject = stream;
+    await video.play();
+    if (!cameraDialog.open) return stopCamera();
+    $('captureFrame').disabled = false;
+    $('cameraStatus').textContent = '';
+  } catch (error) {
+    stopCamera();
+    $('cameraStatus').textContent = t('Camera unavailable. Allow camera access, or use Choose photo.', 'Kamera tidak tersedia. Izinkan akses kamera, atau pilih foto.');
+  }
+};
+$('captureFrame').onclick = async () => {
+  $('captureFrame').disabled = true;
+  const video = $('cameraVideo');
+  if (!video.videoWidth || !video.videoHeight) {
+    $('captureFrame').disabled = false;
+    return;
+  }
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .95));
+  cameraDialog.close();
+  if (blob) check([new File([blob], 'camera-' + Date.now() + '.jpg', { type: 'image/jpeg' })], $('mode').value, plants.find(p => p.checked).value);
+};
+
+for (const [button, input] of [['gallery','files'], ['batch','multiple']]) {
   $(button).onclick = () => $(input).click();
   $(input).onchange = e => {
     const files = [...e.target.files];
@@ -191,6 +241,11 @@ for (const [button, input] of [['camera','capture'], ['gallery','files'], ['batc
     if (files.length) check(files, $('mode').value, plants.find(p => p.checked).value);
   };
 }
+$('capture').onchange = e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (file) check([file], $('mode').value, plants.find(p => p.checked).value);
+};
 
 function render() {
   $('results').hidden = !rows.length;
@@ -204,11 +259,17 @@ function render() {
     const meta = document.createElement('span');
     const plant = plants.find(p => p.value === r.species).nextElementSibling.textContent;
     const mode = [...$('mode').options].find(o => o.value === r.key).textContent;
-    meta.textContent = [plant, mode, r.name].join(' · ');
+    meta.textContent = [plant, mode, r.key === 'clip' ? t('Trained', 'Terlatih') : '', r.name].filter(Boolean).join(' · ');
     text.append(meta);
     if (r.scores) {
       const format = new Intl.NumberFormat(t('en', 'id'), { style: 'percent', maximumFractionDigits: 1 });
       for (const group of GROUPS) {
+        if (r.key === 'clip' && (group === 'healthy' || group === 'not_leaf')) {
+          const heading = document.createElement('p');
+          heading.className = 'score-heading';
+          heading.textContent = group === 'healthy' ? t('Leaf condition', 'Kondisi daun') : t('Photo match', 'Kecocokan foto');
+          text.append(heading);
+        }
         const line = document.createElement('div');
         line.className = 'score';
         const value = document.createElement('b');
@@ -233,8 +294,8 @@ function render() {
 
 $('export').onclick = () => {
   const quote = v => '"' + String(v ?? '').replace(/^[=+@\-\t\r]/, "'$&").replaceAll('"','""') + '"';
-  const lines = rows.map(r => [r.name,r.species,r.key,...GROUPS.map(group => r.scores?.[group]),r.reason].map(quote).join(','));
-  const blob = new Blob([['file,species,model,healthy,stressed,not_leaf,photo_issue', ...lines].join('\r\n')], { type:'text/csv' });
+  const lines = rows.map(r => [r.name,r.species,r.key,r.scoring,...GROUPS.map(group => r.scores?.[group]),r.reason,r.key === 'clip' ? 'healthy/stressed conditional on leaf; not_leaf separate' : 'independent prompt scores'].map(quote).join(','));
+  const blob = new Blob([['file,species,model,scoring,healthy,stressed,not_leaf,photo_issue,score_scope', ...lines].join('\r\n')], { type:'text/csv' });
   const link = Object.assign(document.createElement('a'), { href:URL.createObjectURL(blob), download:'cek-daun.csv' });
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);

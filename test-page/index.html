@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="../app/icons/icon-192.png">
-  <title>Cek Daun · D’Bamboo Kamp</title>
+  <title>Cek Daun · Trained preview</title>
   <link rel="icon" href="../app/icons/icon-192.png">
-  <link rel="stylesheet" href="style.css?v=20261214-3">
+  <link rel="stylesheet" href="style.css?v=trained-v2">
   <script type="importmap">
     { "imports": { "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js" } }
   </script>
@@ -26,6 +26,7 @@
   <main>
     <section>
       <h1 data-id="Periksa daun">Check leaves</h1>
+      <span class="preview-label" data-id="Pratinjau model terlatih · Cek cepat">Trained preview · Quick check</span>
       <p data-id="Satu daun per foto. Pilih satu jenis tanaman untuk setiap kelompok foto.">Use one leaf per photo and one plant type per batch.</p>
       <fieldset id="choices">
         <legend data-id="Tanaman">Plant</legend>
@@ -64,8 +65,17 @@
     <div id="list"></div>
     <button id="export" data-id="Unduh CSV">Download CSV</button>
   </section>
-  <footer>D’Bamboo Kamp <button id="install" hidden data-id="Pasang aplikasi">Install app</button></footer>
-  <dialog aria-labelledby="tipTitle">
+  <footer>D’Bamboo Kamp <a href="https://zsyuyiie.github.io/ccsgp-dbambookamp-experiment/test-page/" data-id="Buka versi asli">Open original version</a><button id="install" hidden data-id="Pasang aplikasi">Install app</button></footer>
+  <dialog id="cameraDialog" aria-labelledby="cameraTitle">
+    <h2 id="cameraTitle" data-id="Foto daun">Photograph a leaf</h2>
+    <video id="cameraVideo" autoplay muted playsinline></video>
+    <p role="status" id="cameraStatus"></p>
+    <div class="actions">
+      <button id="captureFrame" disabled data-id="Ambil foto">Capture photo</button>
+      <button id="closeCamera" data-id="Batal">Cancel</button>
+    </div>
+  </dialog>
+  <dialog id="tipsDialog" aria-labelledby="tipTitle">
     <h2 id="tipTitle" data-id="Tips foto">Photo tips</h2>
     <ul>
       <li data-id="Foto bagian atas satu daun dari jarak 15–30 cm.">Photograph one leaf from above, about 15–30 cm away.</li>
@@ -74,7 +84,7 @@
     </ul>
     <form method="dialog"><button data-id="Tutup">Close</button></form>
   </dialog>
-  <script type="module" src="checker.js?v=20261214-3"></script>
+  <script type="module" src="checker.js?v=trained-v2"></script>
 </body>
 </html>
 

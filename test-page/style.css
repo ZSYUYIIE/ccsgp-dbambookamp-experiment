@@ -1,4 +1,11 @@
 * { box-sizing:border-box }
+footer a { color:inherit; font:14px/1.5 system-ui; text-underline-offset:3px }
+#cameraDialog { width:min(90vw,600px); max-width:600px }
+#cameraVideo { display:block; width:100%; max-height:55vh; background:#173e2e; margin-top:20px; border-radius:10px; object-fit:contain }
+#cameraStatus { width:100%; margin:12px 0; font-size:15px }
+#captureFrame { background:var(--ink); color:white }
+.score-heading { width:auto; margin:18px 0 4px; font:600 13px/1.4 system-ui; letter-spacing:.04em; color:var(--muted) }
+.preview-label { display:block; font-size:14px; color:var(--muted); margin-top:10px }
 :root { --ink:#173e2e; --line:#c9cdbd; --muted:#56675b; background:#faf8ef; color:var(--ink); font:16px/1.5 "Segoe UI",system-ui,sans-serif }
 body { width:min(1120px,90%); margin:auto; min-height:100svh; display:flex; flex-direction:column }
 header,footer,.brand,button,figcaption,article { display:flex; align-items:center; gap:10px }
