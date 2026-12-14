@@ -1,0 +1,228 @@
+{
+ "clip": {
+  "laptop": {
+   "damagedCalledHealthy": 0,
+   "damagedCalledDamaged": 22,
+   "healthyCalledHealthy": 1,
+   "healthyCalledDamaged": 5,
+   "cantTell": 72,
+   "damaged": 50,
+   "healthy": 50
+  },
+  "inBrowser": {
+   "damagedCalledHealthy": 0,
+   "damagedCalledDamaged": 25,
+   "healthyCalledHealthy": 3,
+   "healthyCalledDamaged": 8,
+   "cantTell": 64,
+   "damaged": 50,
+   "healthy": 50
+  },
+  "date": "2026-12-14",
+  "model": "clip",
+  "browser": "headless Chrome on a laptop",
+  "n": 100,
+  "same": 88,
+  "missing": 0,
+  "different": [
+   {
+    "file": "coffee-healthy-0023.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-healthy-0403.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-healthy-0418.jpg",
+    "node": "unsure",
+    "browser": "healthy"
+   },
+   {
+    "file": "coffee-healthy-0498.jpg",
+    "node": "stressed",
+    "browser": "unsure"
+   },
+   {
+    "file": "coffee-healthy-0546.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-healthy-0656.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-healthy-0735.jpg",
+    "node": "unsure",
+    "browser": "healthy"
+   },
+   {
+    "file": "coffee-red-spider-mite-0827.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-red-spider-mite-0834.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-red-spider-mite-0934.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-rust-1379.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-rust-1524.jpg",
+    "node": "stressed",
+    "browser": "unsure"
+   }
+  ]
+ },
+ "siglip": {
+  "laptop": {
+   "damagedCalledHealthy": 5,
+   "damagedCalledDamaged": 35,
+   "healthyCalledHealthy": 6,
+   "healthyCalledDamaged": 12,
+   "cantTell": 42,
+   "damaged": 50,
+   "healthy": 50
+  },
+  "inBrowser": {
+   "damagedCalledHealthy": 2,
+   "damagedCalledDamaged": 37,
+   "healthyCalledHealthy": 10,
+   "healthyCalledDamaged": 10,
+   "cantTell": 41,
+   "damaged": 50,
+   "healthy": 50
+  },
+  "date": "2026-12-14",
+  "model": "siglip",
+  "browser": "headless Chrome on a laptop",
+  "n": 100,
+  "same": 78,
+  "missing": 0,
+  "different": [
+   {
+    "file": "coffee-healthy-0039.jpg",
+    "node": "stressed",
+    "browser": "healthy"
+   },
+   {
+    "file": "coffee-healthy-0134.jpg",
+    "node": "stressed",
+    "browser": "unsure"
+   },
+   {
+    "file": "coffee-healthy-0197.jpg",
+    "node": "stressed",
+    "browser": "unsure"
+   },
+   {
+    "file": "coffee-healthy-0277.jpg",
+    "node": "unsure",
+    "browser": "healthy"
+   },
+   {
+    "file": "coffee-healthy-0308.jpg",
+    "node": "unsure",
+    "browser": "healthy"
+   },
+   {
+    "file": "coffee-healthy-0339.jpg",
+    "node": "unsure",
+    "browser": "healthy"
+   },
+   {
+    "file": "coffee-healthy-0498.jpg",
+    "node": "stressed",
+    "browser": "unsure"
+   },
+   {
+    "file": "coffee-healthy-0529.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-healthy-0546.jpg",
+    "node": "stressed",
+    "browser": "unsure"
+   },
+   {
+    "file": "coffee-healthy-0561.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-healthy-0624.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-healthy-0640.jpg",
+    "node": "unsure",
+    "browser": "healthy"
+   },
+   {
+    "file": "coffee-healthy-0735.jpg",
+    "node": "healthy",
+    "browser": "unsure"
+   },
+   {
+    "file": "coffee-red-spider-mite-0794.jpg",
+    "node": "stressed",
+    "browser": "unsure"
+   },
+   {
+    "file": "coffee-red-spider-mite-0821.jpg",
+    "node": "healthy",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-red-spider-mite-0867.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-red-spider-mite-0874.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-red-spider-mite-0908.jpg",
+    "node": "healthy",
+    "browser": "unsure"
+   },
+   {
+    "file": "coffee-red-spider-mite-0948.jpg",
+    "node": "stressed",
+    "browser": "unsure"
+   },
+   {
+    "file": "coffee-rust-1403.jpg",
+    "node": "healthy",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-rust-1451.jpg",
+    "node": "unsure",
+    "browser": "stressed"
+   },
+   {
+    "file": "coffee-rust-1548.jpg",
+    "node": "stressed",
+    "browser": "unsure"
+   }
+  ]
+ }
+}

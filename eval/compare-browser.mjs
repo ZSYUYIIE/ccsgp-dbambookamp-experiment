@@ -9,8 +9,9 @@
 //    then tap "Download CSV".
 // 3. npm run compare-browser -- --csv <downloaded file> [--model clip] [--browser "Chrome on Redmi 9A"]
 //      compares with results/coffee-<model>.csv (from npm run eval-coffee) and
-//      writes results/browser-agreement.json; re-run npm run eval-coffee to put
-//      the result in docs/results/coffee-accuracy.md.
+//      writes docs/results/browser-agreement.json (committed, so the report
+//      keeps its browser check on any checkout); re-run npm run eval-coffee to
+//      put the result in docs/results/coffee-accuracy.md.
 
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -70,10 +71,10 @@ if (has('sample')) {
     different,
   };
   // One entry per model, so CLIP and SigLIP can both be checked.
-  const file = path.join(ROOT, 'results', 'browser-agreement.json');
+  const file = path.join(ROOT, 'docs', 'results', 'browser-agreement.json');
   const all = existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : {};
   all[model] = result;
-  await writeFile(file, JSON.stringify(all, null, 1));
+  await writeFile(file, JSON.stringify(all, null, 1) + '\n');
   console.log(`${result.same}/${result.n} same verdict (${result.missing} sample photos missing from the CSV). Now re-run: npm run eval-coffee`);
 } else {
   console.log('Usage: npm run compare-browser -- --sample   |   npm run compare-browser -- --csv <test-page CSV> [--model clip] [--browser "<name>"]');

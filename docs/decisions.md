@@ -196,6 +196,37 @@ CLIP was trained on English captions, so prompts stay English (`config/prompts.j
   Treat a "switch" result as "switch, then re-check on farm photos", not as proof.
 - **The app is unchanged.** Switching is a separate change: see D-14 for what it involves.
 
+### D-20 · Trained layer on the image embeddings (measured 14 Dec; information only, app unchanged)
+- **Caveat first:** the layer learned from public Robusta photos from Ecuador (RoCoLe) and was tested on other RoCoLe photos. It may have learned their backgrounds, light or camera rather than the leaves: models trained on PlantVillage fell from 99% to 31% on outside photos (D-03). A split within RoCoLe can't detect this. **It must be re-checked on farm photos before it could go into the app.**
+- **What:** OpenSpec change `evaluate-trained-layer`. A logistic regression on each model's cached image embedding (CLIP 512 numbers, SigLIP 768 per photo), healthy vs damaged. The model and its download stay the same; the layer would ship as a JSON file of 3.6 KB (CLIP) or 5.2 KB (SigLIP). It runs inside `npm run eval-coffee` (about 8 s extra), and the report section is "Trained layer" in `docs/results/coffee-accuracy.md`.
+- **Kept apart from its test photos:**
+  - The 20-row blocks are split in order into 5 folds per class. Each fold is scored by a layer fitted on the others, minus 1 block on each side.
+  - "Can't tell" cut-offs come from inner folds on the training blocks only. They allow at most 2.5% of damaged training photos to be called healthy and 10% of healthy ones to be called damaged (half the D-19 limits).
+  - Settings (`config/evaluation.json`, `trainedLayer`) and the farm-check rule were committed before the results were seen. The regularisation is fixed, not tuned.
+  - Photos that fail the quality check or that the prompts call "not a leaf" get "can't tell", as in the app. The benchmark has no non-leaf photos, so that part is untested.
+- **Starter overlap (raised earlier, not handled in D-18/D-19):** the 16 starter photos helped tune the prompt margins, and 304 benchmark photos sit in the same 16 blocks. This comparison leaves those blocks out for every method, so it uses 1,240 photos. D-18 and D-19 still include them; the report now states the overlap.
+- **Results on the 1,240 photos** (paired block bootstrap and pass conditions as in D-19):
+
+  | Condition (limit) | CLIP prompts (app) | CLIP + layer | SigLIP prompts | SigLIP + layer |
+  |---|---|---|---|---|
+  | Damaged called healthy (≤ 5%) | 0.7% (0.0–1.5%), pass | 1.8% (0.8–3.1%), pass | 2.6% (1.3–4.0%), pass | 2.3% (0.7–4.6%), pass |
+  | Can't tell (≤ 40%) | 73.8% (71.0–76.6%), **fail** | 35.0% (31.3–39.0%), pass | 38.9% (36.0–41.7%), **borderline** | 34.4% (29.9–39.0%), pass |
+  | Healthy called damaged (≤ 20%) | 6.3% (4.4–8.5%), pass | 8.6% (6.3–10.9%), pass | 18.9% (15.3–22.0%), **borderline** | 7.9% (5.8–10.5%), pass |
+  | Healthy called healthy (not a condition) | 4.8% | 32.6% | 20.0% | 33.4% |
+  | AUC | 0.801 | 0.947 | 0.859 | 0.955 |
+  | Meets the pass conditions | **no** | yes | yes, two borderline | yes |
+
+  - AUC gain, layer − prompts: CLIP **+0.147 (95% range 0.116 to 0.179)**, SigLIP +0.096 (0.073 to 0.119).
+  - Most of the gain needs no fitting. Comparing each photo with the average healthy and the average damaged training photo already gives CLIP +0.122. The fitting adds +0.024 (0.012 to 0.038).
+- **Reading it:**
+  - On RoCoLe, the image embeddings separate healthy from damaged leaves much better than the text prompts do. The prompts are the weak part.
+  - With the layer, CLIP meets all three provisional pass conditions and calls 1 in 3 healthy leaves healthy, while calling 1.8% of damaged leaves healthy.
+  - With a layer, CLIP and SigLIP score about the same (AUC 0.947 vs 0.955). Their difference was not tested.
+  - The ranges cover which blocks were sampled, not refitting the layer, so they are somewhat too narrow.
+- **Farm-check rule** (fixed in advance: meets the pass conditions, and the lower end of the AUC gain's range is above 0): **yes for both models.** This means "worth testing on labelled farm photos", not "ready for the app".
+- **The app is unchanged** (`app/`, `config/prompts.json`). Using a layer would need its own change, after a farm-photo check and after the owner answers the question below.
+- **Question for the owner (not decided here):** does a trained layer count as "training a model"? D-03 chose zero-shot CLIP because there was no time to train a model. The layer leaves CLIP untouched, is fitted in seconds on a laptop and ships as a few KB. But it is learned from labelled photos, it would need re-fitting when the photos change, and it carries the risk above.
+
 ---
 
 ## Open questions (waiting on the owner or on tests)
@@ -209,7 +240,9 @@ CLIP was trained on English captions, so prompts stay English (`config/prompts.j
 | Approval of the Indonesian wording, including the new photo-quality messages (`REASON_TEXT_ID`) and "Ambil foto ulang" | Release | Owner |
 | May farm photos be public? | D-12 | Owner |
 | Does SigLIP replace CLIP? The switch rule (D-19) says **pending phone timing**: SigLIP is clearly better at separating leaves (AUC +0.056, 95% range 0.029 to 0.083) and meets the provisional pass conditions, two of them only just. Time it on the slowest staff phone and put the result in `config/evaluation.json`; then check on farm photos | D-03, D-14, D-18, D-19 | Team, D6 |
-| Is a "possible damage" flag useful to the owner, given that neither model reliably confirms a healthy coffee leaf (D-18)? | Scope of the tool | Owner |
+| Is a "possible damage" flag useful to the owner, given that neither model reliably confirms a healthy coffee leaf with text prompts (D-18)? A trained layer calls 1 in 3 healthy RoCoLe leaves healthy (D-20), but is unproven on farm photos | Scope of the tool | Owner |
+| Does a trained layer (a few-KB classifier on CLIP's image embedding, D-20) count as "training a model" under the original no-training choice (D-03)? | Whether a layer may go into the app | Owner |
+| Does the trained layer hold up on farm photos? It meets the pass conditions on RoCoLe, but may have learned RoCoLe's backgrounds or camera. Needs labelled farm photos, scored with the layer fitted on RoCoLe | Any app change based on D-20 | Team, after farm photos |
 | Margin values on farm photos (now 0.7 / 0.05 for CLIP, tuned on 21 public photos) | D-06, D-16 | Team, after farm photos |
 | Photo-quality thresholds on real phone photos (now set on public photos) | D-15 | Team, D6 |
 | Testing on real phones: speed, camera, offline, weak signal | D-10, D-11, D-15 | Team, D6 |
