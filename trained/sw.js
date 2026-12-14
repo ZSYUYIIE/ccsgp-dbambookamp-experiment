@@ -1,7 +1,7 @@
-const CACHE = 'cek-daun-trained-pages-v1';
+const CACHE = 'cek-daun-trained-pages-v2';
 const ROOT = new URL('./', self.location);
 const SHELL = [
-  'index.html', 'style.css?v=trained-v3', 'checker.js?v=trained-v3',
+  'index.html', 'style.css?v=trained-v3', 'checker.js?v=labels-20261214-1',
   'trained-heads.json', 'trained-score.js',
   'manifest.webmanifest', 'coffee.jpg', 'tomato.jpg', 'chili.jpg',
   '../src/clip.js', '../src/siglip.js', '../src/verdict.js',
@@ -30,7 +30,17 @@ self.addEventListener('fetch', event => {
   if (!allowed) return;
   event.respondWith((async () => {
     const shell = await caches.open(CACHE);
-    if (req.mode === 'navigate') return shell.match(new URL('index.html', ROOT));
+    if (req.mode === 'navigate') {
+      const index = new URL('index.html', ROOT);
+      try {
+        const response = await fetch(new Request(index, { cache: 'no-cache', signal: AbortSignal.timeout(4000) }));
+        if (response.ok) {
+          await shell.put(index, response.clone());
+          return response;
+        }
+      } catch { /* Reopen the saved app without a connection. */ }
+      return (await shell.match(index)) || Response.error();
+    }
     // The tokenizer loader probes main even when a revision is provided.
     // Answer that probe using the same pinned config as the selected model.
     if (url.hostname === 'huggingface.co' && url.pathname.endsWith('/resolve/main/tokenizer_config.json')) {
