@@ -41,6 +41,28 @@ plants.forEach(p => p.onchange = showPlant);
 translate();
 
 let active, config, RawImage, state;
+const offlineShell = (async () => {
+  if (!('serviceWorker' in navigator)) return;
+  await navigator.serviceWorker.register('./sw.js');
+  await navigator.serviceWorker.ready;
+  if (!navigator.serviceWorker.controller) {
+    await new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
+  }
+})();
+// Attach a handler immediately while setup awaits the same promise.
+offlineShell.catch(console.error);
+let installPrompt;
+addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+  $('install').hidden = false;
+});
+$('install').onclick = async () => {
+  await installPrompt?.prompt();
+  installPrompt = null;
+  $('install').hidden = true;
+};
+addEventListener('appinstalled', () => { $('install').hidden = true; });
 const size = { clip: 156, siglip: 213 };
 const settingsFor = key => key === 'clip' ? config.model : config.compareModels[key];
 
@@ -79,6 +101,8 @@ async function setup(download = false) {
   if (active?.key === key) return showState('ready');
   showState('opening');
   try {
+    await offlineShell;
+    if (download) await navigator.storage?.persist?.().catch(() => false);
     config ??= await (await fetch('../config/prompts.json')).json();
     const cfg = settingsFor(key);
     if (!download && !await cached(cfg).catch(() => false)) return showState('download');

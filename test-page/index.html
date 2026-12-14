@@ -3,11 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../app/icons/icon-192.png">
   <title>Cek Daun · D’Bamboo Kamp</title>
   <link rel="icon" href="../app/icons/icon-192.png">
-  <link rel="stylesheet" href="style.css?v=20261214-2">
+  <link rel="stylesheet" href="style.css?v=20261214-3">
   <script type="importmap">
-    { "imports": { "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2" } }
+    { "imports": { "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js" } }
   </script>
 </head>
 <body>
@@ -60,7 +64,7 @@
     <div id="list"></div>
     <button id="export" data-id="Unduh CSV">Download CSV</button>
   </section>
-  <footer>D’Bamboo Kamp</footer>
+  <footer>D’Bamboo Kamp <button id="install" hidden data-id="Pasang aplikasi">Install app</button></footer>
   <dialog aria-labelledby="tipTitle">
     <h2 id="tipTitle" data-id="Tips foto">Photo tips</h2>
     <ul>
@@ -70,7 +74,7 @@
     </ul>
     <form method="dialog"><button data-id="Tutup">Close</button></form>
   </dialog>
-  <script type="module" src="checker.js?v=20261214-2"></script>
+  <script type="module" src="checker.js?v=20261214-3"></script>
 </body>
 </html>
 
