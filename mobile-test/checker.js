@@ -22,6 +22,9 @@ const advice = {
 
 function showPlant() {
   const index = plants.findIndex(p => p.checked);
+  const other = plants[index].value === 'other';
+  $('otherNote').hidden = !other;
+  $('mode').querySelector('[value=mobile]').disabled = other;
   $('plant').src = index < 3 ? '../trained/' + plants[index].value + '.jpg' : '../app/icons/icon-192.png';
   $('number').textContent = t('Fig. ', 'Gbr. ') + String(index + 1).padStart(2, '0');
   $('caption').textContent = plants[index].nextElementSibling.textContent;
@@ -38,7 +41,13 @@ function translate() {
 }
 $('lang').onclick = () => { id = !id; translate(); showState(state); };
 $('tips').onclick = () => $('tipsDialog').showModal();
-plants.forEach(p => p.onchange = showPlant);
+plants.forEach(p => p.onchange = () => {
+  showPlant();
+  if (p.value === 'other' && $('mode').value !== 'siglip') {
+    $('mode').value = 'siglip';
+    setup();
+  }
+});
 translate();
 
 let active, config, RawImage, state, trained;
@@ -105,7 +114,7 @@ async function setup(download = false) {
     await offlineShell;
     if (download) await navigator.storage?.persist?.().catch(() => false);
     config ??= await (await fetch('./prompts.json')).json();
-    trained ??= await (await fetch('./trained-heads.json')).json();
+    trained ??= await (await fetch('./trained-heads.json?v=other-plants-1')).json();
     const cfg = settingsFor(key);
     const weights = trained[key];
     if (weights.model.id !== cfg.id || weights.model.revision !== cfg.revision || weights.model.dtype !== cfg.dtype) {
@@ -143,6 +152,7 @@ $('setup').onclick = () => setup(true);
 setup();
 
 async function check(files, key, species) {
+  if (species === 'other' && key !== 'siglip') throw new Error('Other plants requires Detailed check');
   $('choices').disabled = $('lang').disabled = true;
   $('status').classList.remove('ready');
   let unreadable = 0;
@@ -166,7 +176,7 @@ async function check(files, key, species) {
         const leaf = trainedScores(emb, active.weights.leaf).healthy;
         scores = { ...condition, not_leaf: 1 - leaf };
       }
-      rows.unshift({ name:file.name, url:URL.createObjectURL(file), species, key, scores, reason: q.reason, scoring:key + '-crop-leaf-v1' });
+      rows.unshift({ name:file.name, url:URL.createObjectURL(file), species, key, scores, reason: q.reason, scoring:species === 'other' ? 'siglip-other-v1' : key + '-crop-leaf-v1' });
     }
     $('status').textContent = unreadable ? t('Unreadable photos', 'Foto tidak terbaca') + ' (' + unreadable + ')' : '';
   } catch (error) {

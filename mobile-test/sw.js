@@ -1,8 +1,8 @@
-const CACHE = 'cek-daun-mobile-test-v2';
+const CACHE = 'cek-daun-mobile-test-other-1';
 const ROOT = new URL('./', self.location);
 const SHELL = [
-  'index.html', 'style.css?v=conservative-1', 'checker.js?v=conservative-1',
-  'trained-heads.json', 'trained-score.js',
+  'index.html', 'style.css?v=other-plants-1', 'checker.js?v=other-plants-1',
+  'trained-heads.json?v=other-plants-1', 'trained-score.js',
   'manifest.webmanifest', '../trained/coffee.jpg', '../trained/tomato.jpg', '../trained/chili.jpg',
   './vision.js', './mobile.js', '../src/verdict.js',
   '../src/quality.js', '../src/texts-id.js', './prompts.json',

@@ -26,6 +26,9 @@ fieldset,legend,figure { padding:0; margin:0; border:0; min-width:0 }
 legend,label[for] { display:block; font-weight:650; margin-bottom:10px }
 .plants,.actions { display:grid; gap:12px; grid-template-columns:repeat(3,1fr); margin-bottom:24px }
 .plants label { display:flex; align-items:center; gap:9px; position:relative; padding:0 6px }
+.plants .other-plant { grid-column:1/-1 }
+#otherNote { margin:-8px 0 18px; font-size:14px }
+#otherNote[hidden] { display:none }
 input[type=radio] { appearance:none; width:16px; height:16px; border-radius:50%; border:1px solid #919f90; margin:0 }
 input:checked { background:#21583a; box-shadow:inset 0 0 0 3px #edf3dd; border-color:#21583a }
 .plants label:has(:checked) { background:#e6eed7; border-color:#316044; box-shadow:inset 0 0 0 .5px #316044 }

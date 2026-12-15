@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="../app/icons/icon-192.png">
-  <title>Cek Daun · Six-crop test</title>
+  <title>Cek Daun · Leaf check</title>
   <link rel="icon" href="../app/icons/icon-192.png">
-  <link rel="stylesheet" href="style.css?v=conservative-1">
+  <link rel="stylesheet" href="style.css?v=other-plants-1">
   <script type="importmap">
     { "imports": { "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js" } }
   </script>
@@ -26,7 +26,7 @@
   <main>
     <section>
       <h1 data-id="Periksa daun">Check leaves</h1>
-      <span class="preview-label" data-id="Enam tanaman">Six-crop test</span>
+      <span class="preview-label" data-id="Pemeriksaan daun">Leaf checks</span>
       <p data-id="Satu daun per foto. Pilih satu jenis tanaman untuk setiap kelompok foto.">Use one leaf per photo and one plant type per batch.</p>
       <fieldset id="choices">
         <legend data-id="Tanaman">Plant</legend>
@@ -37,7 +37,9 @@
           <label><input type="radio" name="plant" value="mango"><span data-id="Mangga">Mango</span></label>
           <label><input type="radio" name="plant" value="guava"><span data-id="Jambu biji">Guava</span></label>
           <label><input type="radio" name="plant" value="citrus"><span data-id="Jeruk">Citrus</span></label>
+          <label class="other-plant"><input type="radio" name="plant" value="other"><span data-id="Tanaman lain">Other plants</span></label>
         </div>
+        <div id="otherNote" class="preview-label" hidden data-id="Eksperimental · Cek mendalam">Experimental · Detailed check</div>
         <label for="mode" data-id="Jenis pemeriksaan">Check type</label>
         <select id="mode">
           <option value="mobile" data-id="Cek cepat">Quick check</option>
@@ -68,7 +70,7 @@
     <div id="list"></div>
     <button id="export" data-id="Unduh CSV">Download CSV</button>
   </section>
-  <footer>D’Bamboo Kamp <a href="../trained/" data-id="Buka versi cadangan">Open backup version</a><button id="install" hidden data-id="Pasang aplikasi">Install app</button></footer>
+  <footer>D’Bamboo Kamp <a href="../mobile-backup/" data-id="Buka versi cadangan">Open backup version</a><button id="install" hidden data-id="Pasang aplikasi">Install app</button></footer>
   <dialog id="cameraDialog" aria-labelledby="cameraTitle">
     <h2 id="cameraTitle" data-id="Foto daun">Photograph a leaf</h2>
     <video id="cameraVideo" autoplay muted playsinline></video>
@@ -87,7 +89,7 @@
     </ul>
     <form method="dialog"><button data-id="Tutup">Close</button></form>
   </dialog>
-  <script type="module" src="checker.js?v=conservative-1"></script>
+  <script type="module" src="checker.js?v=other-plants-1"></script>
 </body>
 </html>
 
