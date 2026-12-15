@@ -1,0 +1,55 @@
+{
+  "_readme": "Rules for OpenSpec change add-banana-papaya-heads. Fixed before any new scoring; eval/bp2-*.mjs hash this file and stop if it changes after locking. Used by evaluation scripts only, never by the app.",
+  "gate": {
+    "_readme": "Per crop and model, on untouched confirmation photos. Provisional until the owner confirms (set 15 Dec 2026, before any confirmation photo was chosen).",
+    "provisional": true,
+    "aucLowerBoundMin": 0.8,
+    "brierDiffVsOtherUpperBoundBelow": 0,
+    "damagedAtHighHealthyMax": 0.05,
+    "highHealthy": 0.8
+  },
+  "confirmation": {
+    "_readme": "Minimum untouched confirmation photos per crop, natural backgrounds only.",
+    "minHealthy": 30,
+    "minDamaged": 30
+  },
+  "diagnostic": {
+    "_readme": "Background test on the earlier fresh collections (BLADE banana, Agri-Vision4 papaya). Information only: never used to fit, calibrate or select heads. Scenario 'background' if MobileNetV2 papaya AUC with natural backgrounds >= recovered while the original is < failing (same photos); otherwise 'features'.",
+    "recoveredAuc": 0.75,
+    "failingAuc": 0.6,
+    "baselineHeads": {
+      "sig": "mobile-test/trained-heads.json#siglip.heads.other (published Detailed check)",
+      "v2": "results/banana-papaya/backup/results__general-v2__v2-raw.json#heads.other (offline expanded raw MobileNetV2)"
+    },
+    "variants": {
+      "original": "the photo as the models already saw it; transparent papaya pixels become black when alpha is dropped",
+      "natural": "leaf composited over a blurred photo of another crop (Bintan regression cassava, cucumber, pineapple, chili, guava, mango), chosen by hash; blur sigma 8",
+      "crop": "the original cropped to the leaf's bounding box plus 10% margin",
+      "white": "secondary, papaya only: transparent pixels flattened to white",
+      "black": "secondary, banana only: background outside the u2 mask set to black, mimicking the papaya collection"
+    },
+    "masks": {
+      "_readme": "Papaya photos carry an alpha channel, which is the exact leaf mask. Banana photos have none, so the u2 salient-object model gives the mask; as in general-v2-background.mjs, a banana photo is used only when its foreground covers 15-85% of the frame.",
+      "alphaThreshold": 128,
+      "u2Foreground": 0.5,
+      "u2MinForeground": 0.15,
+      "u2MaxForeground": 0.85
+    },
+    "blurSigma": 8,
+    "cropMargin": 0.1
+  },
+  "selection": {
+    "_readme": "Leave-one-source-out over development sources; choose the setting with the lowest worst-source Brier, then fit temperature on out-of-fold predictions and refit on all sources. Source ids are checked against the photo manifests in task 3.1.",
+    "l2": [0.01, 0.1, 1, 10],
+    "weighting": ["perPhoto", "perSource"],
+    "sources": {
+      "banana": ["Project-AgML/BananaLSD_leaf_disease_classification", "Project-AgML/banana_disease_classification_tanzania", "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation", "Project-AgML/banana_leaf_disease_classification"],
+      "papaya": ["papaya-orchard-bangladesh", "Project-AgML/papaya_leaf_disease_detection", "atkiyamaisha/multi-crop-leaf-disease-dataset", "Project-AgML/papaya_leaf_disease_classification_bangladesh"]
+    }
+  },
+  "bootstrap": {
+    "_readme": "Paired, class-stratified block bootstrap (eval/stats.mjs). Blocks group photos likely from one plant or original photo.",
+    "resamples": 2000,
+    "seed": 1
+  }
+}
