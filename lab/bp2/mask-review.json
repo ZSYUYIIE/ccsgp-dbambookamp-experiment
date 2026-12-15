@@ -1,0 +1,6 @@
+{
+  "reviewedBeforeScoring": true,
+  "sheet": "results/bp2/variants-review.png",
+  "papaya": "Kept. Masks come from the photos' own alpha channel; composites, crops and white versions keep the whole leaf.",
+  "banana": "Excluded. BLADE photos are full-frame leaf close-ups: 147 of 160 fall outside the 15-85% foreground rule, and in the 13 that remain the u2 mask often keeps background or loses the leaf (the natural composite shows mostly the plate). A banana background test needs photos with visible background; this is recorded as a limitation, not a result."
+}

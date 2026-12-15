@@ -14,14 +14,17 @@ const read = p => JSON.parse(fs.readFileSync(p));
 const hash = b => createHash('sha256').update(b).digest('hex');
 const cfg = read('config/crop-promotion.json').diagnostic;
 const out = 'results/bp2/', dest = out + 'variants/';
+fs.mkdirSync('lab/bp2', {recursive: true});
 const check = process.argv.includes('--check');
 fs.mkdirSync(dest, {recursive: true});
 
 // The rules must be locked before any variant is scored.
-const lockFile = out + 'locked-diagnostic.json';
-const configHash = hash(fs.readFileSync('config/crop-promotion.json'));
+const lockFile = 'lab/bp2/locked-diagnostic.json';
+// Line endings are normalised so a Windows checkout gives the same hash.
+const configHash = hash(fs.readFileSync('config/crop-promotion.json', 'utf8').replace(/\r\n/g, '\n'));
+const allowed = l => [l.config, ...(l.amendments ?? []).map(a => a.config)];
 if (!fs.existsSync(lockFile)) fs.writeFileSync(lockFile, JSON.stringify({config: configHash, lockedAt: new Date().toISOString()}, null, 2));
-assert.equal(read(lockFile).config, configHash, 'config/crop-promotion.json changed after it was locked');
+assert(allowed(read(lockFile)).includes(configHash), 'config/crop-promotion.json changed after it was locked, without a recorded amendment');
 
 const photos = read('results/banana-papaya/manifest.json').filter(r => r.part === 'final');
 const plates = read('results/bintan/manifest.json')

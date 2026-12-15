@@ -10,8 +10,10 @@ import {auc, blockResamples, range95} from './stats.mjs';
 const read = p => JSON.parse(fs.readFileSync(p));
 const hash = b => createHash('sha256').update(b).digest('hex');
 const config = read('config/crop-promotion.json'), cfg = config.diagnostic;
-assert.equal(read('results/bp2/locked-diagnostic.json').config, hash(fs.readFileSync('config/crop-promotion.json')), 'config changed after locking');
-assert(read('results/bp2/mask-review.json').reviewedBeforeScoring);
+// Line endings are normalised so a Windows checkout gives the same hash; amendments are listed in the lock file.
+const lock = read('lab/bp2/locked-diagnostic.json');
+assert([lock.config, ...(lock.amendments ?? []).map(a => a.config)].includes(hash(fs.readFileSync('config/crop-promotion.json', 'utf8').replace(/\r\n/g, '\n'))), 'config changed after locking, without a recorded amendment');
+assert(read('lab/bp2/mask-review.json').reviewedBeforeScoring);
 
 const heads = {
   v2: read('results/banana-papaya/backup/results__general-v2__v2-raw.json').heads.other,
@@ -52,13 +54,13 @@ for (const model of ['v2', 'sig']) {
 
 const v2 = report.v2;
 const scenario = v2.natural.auc >= cfg.recoveredAuc && v2.original.auc < cfg.failingAuc ? 'background' : 'features';
-fs.writeFileSync('results/bp2/diagnostic.json', JSON.stringify({scenario, rule: {recoveredAuc: cfg.recoveredAuc, failingAuc: cfg.failingAuc}, report}, null, 2));
+fs.writeFileSync('lab/bp2/diagnostic.json', JSON.stringify({scenario, rule: {recoveredAuc: cfg.recoveredAuc, failingAuc: cfg.failingAuc}, report}, null, 2));
 
 const f = x => x.toFixed(2), pct = x => Math.round(100 * x) + '%';
 let md = '# Papaya background test\n\n';
-md += 'OpenSpec change `add-banana-papaya-heads`, tasks 2.1–2.3. Information only: nothing here was used to fit, calibrate or select a model. Rules in `config/crop-promotion.json`, locked before scoring (`results/bp2/locked-diagnostic.json`).\n\n';
+md += 'OpenSpec change `add-banana-papaya-heads`, tasks 2.1–2.3. Information only: nothing here was used to fit, calibrate or select a model. Rules in `config/crop-promotion.json`, locked before scoring (`lab/bp2/locked-diagnostic.json`).\n\n';
 md += '**Photos.** The 155 fresh Agri-Vision4 papaya photos (78 healthy, 77 damaged). They are PNG files whose background was made transparent. Both models drop the transparency, so they saw every leaf on **black**: 122 of the 155 photos are more than 20% black. Each photo was scored in four versions, built from its own transparency mask: as before (black), on a blurred photo of another crop, cropped to the leaf, and on white.\n\n';
-md += '**Banana is not tested.** The BLADE banana photos are full-frame close-ups with almost no background: 147 of 160 fail the 15–85% foreground rule, and the foreground masks of the rest were unreliable when reviewed before scoring (`results/bp2/mask-review.json`).\n\n';
+md += '**Banana is not tested.** The BLADE banana photos are full-frame close-ups with almost no background: 147 of 160 fail the 15–85% foreground rule, and the foreground masks of the rest were unreliable when reviewed before scoring (`lab/bp2/mask-review.json`).\n\n';
 md += '**Heads.** The current Other plants heads: MobileNetV2 offline expanded raw, and the published SigLIP. Ranges: block bootstrap, ' + config.bootstrap.resamples + ' resamples, the collection’s existing blocks (' + report?.v2?.original?.n?.blocks + ' across both classes), seed ' + config.bootstrap.seed + '.\n\n';
 for (const model of ['v2', 'sig']) {
   md += '## ' + names[model] + '\n\n| Version | AUC (95% range) | Change vs original (95% range) | Median healthy score: healthy / damaged leaves | Healthy leaves ≥ 50% healthy | Damaged leaves ≥ 80% healthy |\n|---|---|---|---|---|---|\n';

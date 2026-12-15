@@ -1,0 +1,3 @@
+lab/bp2/*.f32 binary
+lab/bp2/dev-rows.json -text
+lab/bp2/known-thumbs.json -text

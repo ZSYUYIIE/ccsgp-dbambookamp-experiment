@@ -1,10 +1,10 @@
 # Papaya background test
 
-OpenSpec change `add-banana-papaya-heads`, tasks 2.1–2.3. Information only: nothing here was used to fit, calibrate or select a model. Rules in `config/crop-promotion.json`, locked before scoring (`results/bp2/locked-diagnostic.json`).
+OpenSpec change `add-banana-papaya-heads`, tasks 2.1–2.3. Information only: nothing here was used to fit, calibrate or select a model. Rules in `config/crop-promotion.json`, locked before scoring (`lab/bp2/locked-diagnostic.json`).
 
 **Photos.** The 155 fresh Agri-Vision4 papaya photos (78 healthy, 77 damaged). They are PNG files whose background was made transparent. Both models drop the transparency, so they saw every leaf on **black**: 122 of the 155 photos are more than 20% black. Each photo was scored in four versions, built from its own transparency mask: as before (black), on a blurred photo of another crop, cropped to the leaf, and on white.
 
-**Banana is not tested.** The BLADE banana photos are full-frame close-ups with almost no background: 147 of 160 fail the 15–85% foreground rule, and the foreground masks of the rest were unreliable when reviewed before scoring (`results/bp2/mask-review.json`).
+**Banana is not tested.** The BLADE banana photos are full-frame close-ups with almost no background: 147 of 160 fail the 15–85% foreground rule, and the foreground masks of the rest were unreliable when reviewed before scoring (`lab/bp2/mask-review.json`).
 
 **Heads.** The current Other plants heads: MobileNetV2 offline expanded raw, and the published SigLIP. Ranges: block bootstrap, 2000 resamples, the collection’s existing blocks (80 across both classes), seed 1.
 

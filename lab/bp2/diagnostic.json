@@ -1,0 +1,185 @@
+{
+  "scenario": "features",
+  "rule": {
+    "recoveredAuc": 0.75,
+    "failingAuc": 0.6
+  },
+  "report": {
+    "v2": {
+      "original": {
+        "auc": 0.5071595071595072,
+        "aucRange": {
+          "lo": 0.3868614156571095,
+          "hi": 0.6154303223559373
+        },
+        "diffVsOriginal": null,
+        "medianHealthy": 0.1374319102521969,
+        "medianDamaged": 0.16594922265405979,
+        "healthyAtLeastHalf": 0.11538461538461539,
+        "damagedAtHigh": 0.012987012987012988,
+        "n": {
+          "healthy": 78,
+          "damaged": 77,
+          "blocks": 80
+        }
+      },
+      "natural": {
+        "auc": 0.7352647352647352,
+        "aucRange": {
+          "lo": 0.6361845758880726,
+          "hi": 0.8240040669856459
+        },
+        "diffVsOriginal": {
+          "estimate": 0.22810522810522804,
+          "range": {
+            "lo": 0.13153195761494807,
+            "hi": 0.3306569213682586
+          }
+        },
+        "medianHealthy": 0.2747033579540839,
+        "medianDamaged": 0.09718706136130568,
+        "healthyAtLeastHalf": 0.2564102564102564,
+        "damagedAtHigh": 0,
+        "n": {
+          "healthy": 78,
+          "damaged": 77,
+          "blocks": 80
+        }
+      },
+      "crop": {
+        "auc": 0.6137196137196137,
+        "aucRange": {
+          "lo": 0.5102201946245373,
+          "hi": 0.7127121868212443
+        },
+        "diffVsOriginal": {
+          "estimate": 0.1065601065601065,
+          "range": {
+            "lo": 0.03890841381465375,
+            "hi": 0.1787408566483165
+          }
+        },
+        "medianHealthy": 0.23327022016784593,
+        "medianDamaged": 0.18389488762593423,
+        "healthyAtLeastHalf": 0.1794871794871795,
+        "damagedAtHigh": 0.012987012987012988,
+        "n": {
+          "healthy": 78,
+          "damaged": 77,
+          "blocks": 80
+        }
+      },
+      "white": {
+        "auc": 0.8101898101898102,
+        "aucRange": {
+          "lo": 0.7269481077463006,
+          "hi": 0.883052644120787
+        },
+        "diffVsOriginal": {
+          "estimate": 0.303030303030303,
+          "range": {
+            "lo": 0.1995427886395352,
+            "hi": 0.4166293870271142
+          }
+        },
+        "medianHealthy": 0.43730359470674124,
+        "medianDamaged": 0.14219300964704912,
+        "healthyAtLeastHalf": 0.38461538461538464,
+        "damagedAtHigh": 0,
+        "n": {
+          "healthy": 78,
+          "damaged": 77,
+          "blocks": 80
+        }
+      }
+    },
+    "sig": {
+      "original": {
+        "auc": 0.8777888777888778,
+        "aucRange": {
+          "lo": 0.8112996136283808,
+          "hi": 0.9362323369565217
+        },
+        "diffVsOriginal": null,
+        "medianHealthy": 0.7249608767684134,
+        "medianDamaged": 0.07753210094600466,
+        "healthyAtLeastHalf": 0.7307692307692307,
+        "damagedAtHigh": 0.06493506493506493,
+        "n": {
+          "healthy": 78,
+          "damaged": 77,
+          "blocks": 80
+        }
+      },
+      "natural": {
+        "auc": 0.8687978687978688,
+        "aucRange": {
+          "lo": 0.8056721191453288,
+          "hi": 0.9243123876319896
+        },
+        "diffVsOriginal": {
+          "estimate": -0.00899100899100902,
+          "range": {
+            "lo": -0.036754537719795796,
+            "hi": 0.0206692454268292
+          }
+        },
+        "medianHealthy": 0.6751270054646346,
+        "medianDamaged": 0.08473339613046096,
+        "healthyAtLeastHalf": 0.7435897435897436,
+        "damagedAtHigh": 0.05194805194805195,
+        "n": {
+          "healthy": 78,
+          "damaged": 77,
+          "blocks": 80
+        }
+      },
+      "crop": {
+        "auc": 0.8747918747918748,
+        "aucRange": {
+          "lo": 0.8063522727313588,
+          "hi": 0.9331093527738265
+        },
+        "diffVsOriginal": {
+          "estimate": -0.0029970029970030065,
+          "range": {
+            "lo": -0.015999269717624182,
+            "hi": 0.010540478543195913
+          }
+        },
+        "medianHealthy": 0.7230114547924321,
+        "medianDamaged": 0.08233150354913382,
+        "healthyAtLeastHalf": 0.7564102564102564,
+        "damagedAtHigh": 0.06493506493506493,
+        "n": {
+          "healthy": 78,
+          "damaged": 77,
+          "blocks": 80
+        }
+      },
+      "white": {
+        "auc": 0.873959373959374,
+        "aucRange": {
+          "lo": 0.8019378549949883,
+          "hi": 0.9337131721560219
+        },
+        "diffVsOriginal": {
+          "estimate": -0.0038295038295038664,
+          "range": {
+            "lo": -0.03020698681163792,
+            "hi": 0.023047780353004026
+          }
+        },
+        "medianHealthy": 0.855918119008581,
+        "medianDamaged": 0.1565282334541576,
+        "healthyAtLeastHalf": 0.8589743589743589,
+        "damagedAtHigh": 0.07792207792207792,
+        "n": {
+          "healthy": 78,
+          "damaged": 77,
+          "blocks": 80
+        }
+      }
+    }
+  }
+}

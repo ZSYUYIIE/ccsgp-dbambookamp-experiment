@@ -1,0 +1,47 @@
+{
+  "_readme": "Handoff pack for add-banana-papaya-heads. Load with eval/bp2-pack-load.mjs. Features are frozen image embeddings (already L2-normalised), not photos. MobileNetV2 = results/v2-features.onnx pooled features (key v2); SigLIP = Xenova/siglip-base-patch16-224 rev 4649052661e53c7000355844105f8a1792088239 q8 pooler_output (key sig).",
+  "builtFrom": [
+    "results/banana-papaya/manifest.json",
+    "results/general-v2/manifest.json (banana, papaya rows)",
+    "results/bintan/manifest.json (banana, papaya rows)"
+  ],
+  "counts": {
+    "banana | raajshekhar/blade-banana-leaf-agricultural-disease-evaluation | healthy": 80,
+    "banana | raajshekhar/blade-banana-leaf-agricultural-disease-evaluation | stressed": 80,
+    "papaya | atkiyamaisha/multi-crop-leaf-disease-dataset | healthy": 78,
+    "papaya | atkiyamaisha/multi-crop-leaf-disease-dataset | stressed": 77,
+    "banana | Project-AgML/BananaLSD_leaf_disease_classification | healthy": 88,
+    "banana | Project-AgML/BananaLSD_leaf_disease_classification | stressed": 120,
+    "banana | Project-AgML/banana_disease_classification_tanzania | healthy": 120,
+    "banana | Project-AgML/banana_disease_classification_tanzania | stressed": 120,
+    "papaya | Project-AgML/papaya_leaf_disease_detection | healthy": 93,
+    "papaya | Project-AgML/papaya_leaf_disease_detection | stressed": 120,
+    "banana | Project-AgML/banana_leaf_disease_classification | healthy": 65,
+    "banana | Project-AgML/banana_leaf_disease_classification | stressed": 65,
+    "papaya | Project-AgML/papaya_leaf_disease_classification_bangladesh | healthy": 46,
+    "papaya | Project-AgML/papaya_leaf_disease_classification_bangladesh | stressed": 64
+  },
+  "files": {
+    "features-v2.f32": {
+      "sha256": "360ff16449ff889ee878aa7a96b17e84297d0f9a094857d2681de49b1189339e",
+      "rows": 1216,
+      "dim": 1280,
+      "dtype": "float32 little-endian, row-major, rows in dev-rows.json order"
+    },
+    "features-sig.f32": {
+      "sha256": "bf35429f61a2efc1af48c52765ab5e8c07847012fd1caef77cdc44b3a322f9af",
+      "rows": 1216,
+      "dim": 768,
+      "dtype": "float32 little-endian, row-major, rows in dev-rows.json order"
+    },
+    "dev-rows.json": {
+      "sha256": "571117de02322b12467e08c20b895d8f886a740514c135ed64f8c897815de0b8",
+      "rows": 1216
+    },
+    "known-thumbs.json": {
+      "sha256": "03d48a89da9f63860d6342426891ca72e5d0d7caf26d1577bacf071bfe11630d",
+      "rows": 10031,
+      "format": "[sha256, species, dataset, base64 of the raw 9x8 greyscale thumbnail used by eval/bp-screen.mjs]"
+    }
+  }
+}

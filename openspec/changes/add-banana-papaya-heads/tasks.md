@@ -25,6 +25,8 @@
 
 ## 3. Development data and source-held-out fitting
 
+> Handoff pack (15 Dec): `lab/bp2/` holds the development rows, their frozen MobileNetV2 and SigLIP features and the screening thumbnails of every earlier photo (no photos). Load it with `eval/bp2-pack-load.mjs`; `node eval/bp2-pack.mjs --check` confirms it matches the local cache. Write the outputs of tasks 3.x and 4.1 to `lab/bp2/`.
+
 - [ ] 3.1 Build the development table:
   - banana: AgML, BananaLSD, Tanzania, BLADE, Bintan banana;
   - papaya: orchard, BDPapayaLeaf, Agri-Vision4, Bintan papaya;
