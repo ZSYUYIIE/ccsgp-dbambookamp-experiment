@@ -58,6 +58,20 @@ const enc = await openEncoders(scored);
 for (const p of photos) { const f = await enc.embed(p.path); for (const m of scored) p[m] = f[m]; }
 await enc.release();
 
+// Information only: how close each confirmation photo is to its nearest development
+// photo (SigLIP cosine), next to the same measure between development banana sources.
+const {loadDevPack} = await import('./bp2-pack-load.mjs');
+const {cosine} = await import('./bp2-features.mjs');
+const dev = loadDevPack().rows;
+const nearest = {};
+if (scored.includes('sig')) {
+  const med = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
+  const conf = photos.map(p => Math.max(...dev.map(r => cosine(p.sig, r.sig))));
+  const devBanana = dev.filter(r => r.species === 'banana').map(a => Math.max(...dev.filter(r => r.dataset !== a.dataset).map(r => cosine(a.sig, r.sig))));
+  nearest.confirmation = {median: med(conf), max: Math.max(...conf), atLeast095: conf.filter(c => c >= 0.95).length};
+  nearest.devBananaOtherSource = {median: med(devBanana), max: Math.max(...devBanana), atLeast095: devBanana.filter(c => c >= 0.95).length, of: devBanana.length};
+}
+
 const heads = {};
 for (const m of scored) {
   heads[m] = {candidate: read('lab/bp2/candidates/' + m + '-banana.json'), other: page[models[m].pageKey]?.heads?.other ?? null};
@@ -113,7 +127,7 @@ fs.writeFileSync('results/bp2/confirm-scores.json', JSON.stringify({
   _readme: 'Per-photo healthy probabilities on the reviewed banana confirmation photos (eval/bp2-confirm.mjs). Local only (results/ is gitignored).',
   photos: photos.map(p => Object.fromEntries(Object.entries(p).filter(([k]) => !['v2', 'sig'].includes(k)))),
 }, null, 1));
-fs.writeFileSync('results/bp2/confirm-summary.json', JSON.stringify({counts, results, lock}, null, 2));
+fs.writeFileSync('results/bp2/confirm-summary.json', JSON.stringify({counts, results, nearest, lock}, null, 2));
 
 // Report.
 const f3 = x => x.toFixed(3), pc = x => (100 * x).toFixed(1) + '%';
@@ -171,7 +185,7 @@ Also measured (not conditions):
 if (results.v2?.offline) {
   const o = results.v2.offline;
   md += `
-**MobileNetV2, offline Other plants head (information only, not the gate).** design.md (decision 4) names the offline expanded raw MobileNetV2 \`other\` head (\`${offlineFile}\`, SHA-256 \`${offlineSha}\`) as the MobileNetV2 baseline. It is not on the page, so this run's gate treats the MobileNetV2 Brier condition as not testable. Against that offline head: Brier ${f3(o.brier)}, AUC ${f3(o.auc)}; banana head minus offline head ${(o.brierDiff.estimate >= 0 ? '+' : '') + f3(o.brierDiff.estimate)} (${f3(o.brierDiff.lo)} to ${f3(o.brierDiff.hi)}). Which baseline the gate should use for MobileNetV2 is for decision 5.2.
+**MobileNetV2, offline Other plants head (information only, not the gate).** design.md (decision 4) names the offline expanded raw MobileNetV2 \`other\` head (\`${offlineFile}\`, SHA-256 \`${offlineSha}\`) as the MobileNetV2 baseline. It is not on the page, so this run's gate treats the MobileNetV2 Brier condition as not testable. Against that offline head: Brier ${f3(o.brier)}, AUC ${f3(o.auc)}; banana head minus offline head ${(o.brierDiff.estimate >= 0 ? '+' : '') + f3(o.brierDiff.estimate)} (${f3(o.brierDiff.lo)} to ${f3(o.brierDiff.hi)}). With that baseline the condition would not pass either, because its range includes 0. Which baseline the gate should use for MobileNetV2 is for decision 5.2.
 `;
 }
 md += `
@@ -182,7 +196,8 @@ md += `
 ## Reading this
 
 - A pass here means the banana head may be offered for that mode (task 6.x); the limits are provisional.
-- The confirmation photos come from one phone in one district of Bangladesh over three days, and BananaLSD (a development source) is also Bangladeshi with the same disease classes. The result says how the heads transfer to that collection, not to the farm.
+- **This collection is easy.** Both banana heads${results.sig?.aucOther != null ? ' and the published SigLIP Other plants head (AUC ' + f3(results.sig.aucOther) + ')' : ''} separate it almost perfectly: the healthy leaves are clean and the damaged ones are heavily spotted. So the AUC and damaged-at-80% conditions say little here. The Brier difference is the condition that tells the heads apart, and it rests on calibration on easy photos. This was not adjusted for; it is reported as it came out.
+${nearest.confirmation ? '- No sign of copied development photos in feature space: the nearest development photo has SigLIP cosine median ' + f3(nearest.confirmation.median) + ', highest ' + f3(nearest.confirmation.max) + ' (' + nearest.confirmation.atLeast095 + ' photos ≥ 0.95). Between development banana sources the same measure is median ' + f3(nearest.devBananaOtherSource.median) + ', highest ' + f3(nearest.devBananaOtherSource.max) + ' (' + nearest.devBananaOtherSource.atLeast095 + ' of ' + nearest.devBananaOtherSource.of + ' ≥ 0.95).\n' : ''}- The confirmation photos come from one phone in three districts of Chittagong division, Bangladesh, over three days (17, 22 and 25 Oct 2023), and BananaLSD (a development source) is also Bangladeshi with the same disease classes. The result says how the heads transfer to that collection, not to the farm.
 - Blocks group photos taken less than a minute apart. Leaves photographed again on another day can't be detected, so the ranges may still be somewhat too narrow.
 - Per-photo scores are in \`results/bp2/confirm-scores.json\` (local, not committed).
 `;

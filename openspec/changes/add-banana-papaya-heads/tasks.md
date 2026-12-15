@@ -69,8 +69,20 @@
 
 ## 5. Confirmation and decision
 
-- [ ] 5.1 Add `eval/bp2-confirm.mjs`. It scores the locked heads and the Other plants baselines on the confirmation photos and applies the gate per crop and model. Write `docs/results/banana-papaya-heads.md` and a method page. Verify the report shows the locked hashes, every condition with its range, and pass or fail per crop and model.
+- [x] 5.1 Add `eval/bp2-confirm.mjs`. It scores the locked heads and the Other plants baselines on the confirmation photos and applies the gate per crop and model. Write `docs/results/banana-papaya-heads.md` and a method page. Verify the report shows the locked hashes, every condition with its range, and pass or fail per crop and model.
+
+> Done 15 Dec. Report: `docs/results/banana-papaya-heads.md`; method: `docs/results/banana-papaya-heads-method.md`. The script was committed before its first run, and nothing was changed after the scores were seen.
+> - **Banana, SigLIP: pass.** AUC 1.000 (1.000–1.000); Brier difference against the published Other plants head −0.011 (−0.021 to −0.002); 0 of 250 damaged leaves at ≥ 80% healthy.
+> - **Banana, MobileNetV2: fail, because the Brier condition is not testable.** The page has no MobileNetV2 `other` head. AUC 1.000 (1.000–1.000); 1 of 250 damaged leaves (0.4%) at ≥ 80% healthy. Against the offline `other` head named in design.md (information only), the difference is −0.008 (−0.024 to +0.009), so it would not pass with that baseline either.
+> - **Papaya: confirmation missing; not testable.**
+> - **Changes from the plan:**
+>   - The baseline is the page's `other` head per model (the run brief), not design.md's offline MobileNetV2 head. That head is reported beside the gate.
+>   - Ties at exactly 80% healthy count as "80% or more". The 5% limit is judged on the estimate, as in the spec scenario, and its range is shown.
+> - **Worth knowing:** the collection is easy. The published SigLIP Other plants head also reaches AUC 1.000 on it, so only the Brier condition separates the heads. SigLIP nearest-development-photo cosines (median 0.915, highest 0.965) are like those between development sources (0.902, 0.964), so there is no sign of copied photos.
+> - **Checks:** `node eval/bp2-confirm.mjs --check` (all 21 required report items; a one-byte change to the config, each candidate, the label review or the blocks makes the script exit with "refusing to run").
 - [ ] 5.2 Record decision D-20 in `docs/decisions.md` with the results, and update the open questions (labels, provisional limits, papaya coverage). Verify the numbers match the report.
+
+> Note (15 Dec, before 5.2): `docs/decisions.md` on `main` already has a D-20 (the trained layer). 5.2 should use the next free number (D-21 at the time of writing), not D-20. 5.2 should also settle the MobileNetV2 baseline question above (page `other` vs the offline head in design.md).
 
 ## 6. App, only for passing crop/model pairs
 
