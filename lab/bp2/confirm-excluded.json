@@ -1,0 +1,585 @@
+{
+  "_readme": "Label review of the banana confirmation collection (Mendeley wfzpdmc5vx), written by eval/bp2-label-review.mjs from the contact sheets of eval/bp2-review-sheets.mjs, before any confirmation photo was scored. Its SHA-256 is locked in lab/bp2/locked.json (confirmation); eval/bp2-confirm.mjs refuses to run if it changes. Reasons: duplicate = removed by the 4.1 screen; noCameraExif = no Xiaomi M2006C3MG EXIF with a capture time (web images, some with burnt-in text or ID numbers, and cropped/mirrored/rotated copies of other photos in the collection; confirmed examples in detail); ambiguousHealthy = healthy photo with visible brown or necrotic tissue, omitted rather than relabelled.",
+  "collection": "mendeley:wfzpdmc5vx",
+  "reviewed": 424,
+  "kept": {
+    "healthy": 104,
+    "damaged": 250,
+    "bySourceLabel": {
+      "cordana": 49,
+      "fresh": 104,
+      "pestalotiopsis": 114,
+      "sigatoka": 87
+    }
+  },
+  "excludedCounts": {
+    "noCameraExif | cordana": 49,
+    "duplicate | cordana": 2,
+    "ambiguousHealthy | fresh": 3,
+    "noCameraExif | pestalotiopsis": 3,
+    "noCameraExif | sigatoka": 12,
+    "duplicate | sigatoka": 1
+  },
+  "excluded": [
+    {
+      "file": "cordana100.jpg",
+      "sha256": "79a503541bd8e5810615827907b33135aca1ca00686d9f3e7ac0b87a0323f9b1",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana1.jpg",
+      "sha256": "04f539ff7d4e1e2753a14b66137cc69e7014367548de688b3a3a1c9b560b25a5",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana32.jpeg",
+      "sha256": "f71e6744ee3c35f1446d3a11ec33b91221db51dc1e24599d395b32da075cac93",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "web image (427x223, no camera EXIF)"
+    },
+    {
+      "file": "cordana36.jpeg",
+      "sha256": "076d1d5980409aad91c292351c931bdd6ca4265df4738cb845416ca0a7829135",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "burnt-in text \"Cordana leaf spot\"; web image"
+    },
+    {
+      "file": "cordana35.jpeg",
+      "sha256": "c663939b71dd8fdd71f1870d5f788fc82ea664b0c030825f988caf1a3bf6a318",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "web image (427x319, no camera EXIF)"
+    },
+    {
+      "file": "cordana37.jpeg",
+      "sha256": "43c84106cd3c5aa5a213e83ffe641df42f04ba2cfb2c7a6a82474bc3820aadb3",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "burnt-in image-library ID number; web image"
+    },
+    {
+      "file": "cordana38.jpeg",
+      "sha256": "c02f71c94f3ea831e66317a4f31aabd5b64ea2d0c048f7be89e17c63ba715d8d",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "duplicate",
+      "detail": "4.1 screen: same photo as cordana32.jpeg"
+    },
+    {
+      "file": "cordana44.jpeg",
+      "sha256": "2e597a44eca38ff0c7e3a37dc315a5050459d64044dc694abd7bfeb5f9ba17d1",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "web image (427x285, no camera EXIF)"
+    },
+    {
+      "file": "cordana34.jpeg",
+      "sha256": "ab28be85b870dd1416f30c5624aad1dd9f4edddbc71bc6ac0044da9e1fcb5cd1",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "web image (427x293, no camera EXIF)"
+    },
+    {
+      "file": "cordana6.jpg",
+      "sha256": "992417818211020a8db75dc4c1f3177919e34abd448ac883bd8fce1d330e0e19",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana61.jpg",
+      "sha256": "c17aa005ae5a1a0da3fb6c201b1fbb9ab698bdf725725cbda5dee36110882353",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "cropped copy of cordana22.jpg"
+    },
+    {
+      "file": "cordana60.jpg",
+      "sha256": "4de7a7d8a6cd5a88ebd7208410ae7550185578b661353a622236633d2bb9e1c9",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana63.jpg",
+      "sha256": "42a87a7ca37457f467df3d4015a5ade80b49eb2897ba325060c614fec536a830",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana62.jpg",
+      "sha256": "b0236ef683d29a4cdefc552d0203d0447bda177d1bf89a939192a6ab1979e420",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "mirrored copy of cordana11.jpg"
+    },
+    {
+      "file": "cordana65.jpg",
+      "sha256": "1c7d835a297a3e2a29838cfe66acd5b86d1bc1f6770c275e0c391cd1b280270c",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana66.jpg",
+      "sha256": "db78115f0142e19e4680fc38bb7f201d302b9d063b4a90a53e5de8b2355eeaf0",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana67.jpg",
+      "sha256": "5200a2978858559da310ae62e9eeb70990500675b87b2ac366be11da78efffb8",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana68.jpg",
+      "sha256": "194b8aa7765b96e4eb141022eb3f9ad1afc7a63eae2a7005ac210e18111187f7",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "cropped copy of cordana18.jpg"
+    },
+    {
+      "file": "cordana70.jpg",
+      "sha256": "6f39d29be015187a42a3be676d7443cea67e6a6a0156ec5a2ce4aa91edeabf17",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "mirrored crop of cordana19.jpg"
+    },
+    {
+      "file": "cordana7.jpg",
+      "sha256": "7a2ef7ed523c71555d25ce323bfbd38f7d162be75e8474756fe4daa4f80fa72b",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "duplicate",
+      "detail": "4.1 screen: same photo as cordana35.jpeg"
+    },
+    {
+      "file": "cordana69.jpg",
+      "sha256": "136ecdd5e8ff2a6199195b50040242e8be8029eb236d9eb81a795b522c71eca5",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana71.jpg",
+      "sha256": "91e979b57005fccb2b6cd96048b7a0fa22b172245bdd41fddc6688740037ecc7",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana72.jpg",
+      "sha256": "1b2c48fbcde5be9dda303833b19c09de526ef05acf5d230d2b861454ca90c888",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana74.jpg",
+      "sha256": "dc8150c73a99c3eb14fffea7b87fb005c818de9d8bae9f9c4dfec32673718031",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "cropped copy of cordana23.jpg"
+    },
+    {
+      "file": "cordana75.jpg",
+      "sha256": "aeb5dce748b1868b68c67d582115a5d427183c4124524aa705833f30356a61cb",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "cropped copy of cordana17.jpg"
+    },
+    {
+      "file": "cordana73.jpg",
+      "sha256": "3267ead4aeb5aa70017a62367d1a4e6a8069b429300fe67f5076e9d33f730855",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "cropped copy of cordana21.jpg"
+    },
+    {
+      "file": "cordana78.jpg",
+      "sha256": "111523cc84e061d4509473f331f0d4a1482364575501901d27a133b15afad980",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana77.jpg",
+      "sha256": "288ec2b96781c600ae25e407f937f95b0b825dd33482dbed1cd80e436611aded",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana76.jpg",
+      "sha256": "222444b96410a27197c50b96a4cc952a9c49e7f774e384320e25577f88cf1922",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana64.jpg",
+      "sha256": "f44d8b997163420b04a5572539f9a391a537415ee3ce19ab7bed61aaa1986993",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "mirrored copy of cordana24.jpg"
+    },
+    {
+      "file": "cordana79.jpg",
+      "sha256": "ab2b400603ddab731fb114cf0aea875f2aa15b6de06da396feefeff40a245b71",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana80.jpg",
+      "sha256": "e099505aedf89ba8769b9612f78f6c278d673848e735847628b62b5454ec12b1",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana81.jpg",
+      "sha256": "c524c9a3ac4ade65ca065da7baa4a95b42b20fe95bbea7128f01b8ce3b88cefb",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana82.jpg",
+      "sha256": "78a4470fcde62e3a067de01c2cd9800af8500b8e9c2a3034647620b5bfe23da3",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "crop of cordana70.jpg"
+    },
+    {
+      "file": "cordana83.jpg",
+      "sha256": "031b4c76b346105622391d22dd22ef45c586637d173b1b9b1a71c5fd54b9cfa4",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana84.jpg",
+      "sha256": "cd791446aa7d9403e588c5778d42049b87a95bd645d1e802f8527f4453680970",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana88.jpg",
+      "sha256": "f94d73f93e2593227c0096ddc60b3c52e5763f0cbe9a4a16e715cf1e264362ec",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "cropped copy of cordana35.jpeg"
+    },
+    {
+      "file": "cordana86.jpg",
+      "sha256": "69bb3282a0881e5d3c9f82cc52eb5a4a50d148cc3f6df0f65b694b7f530bcf17",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana89.jpg",
+      "sha256": "dfd69e41802bdebc0dfd96d1b20492208a65e0e7c22b8529ef1c8e53a380aa42",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "mirrored copy of cordana36.jpeg (mirrored burnt-in text)"
+    },
+    {
+      "file": "cordana85.jpg",
+      "sha256": "64e75c8b195c1a299ed4b0e73d2a0da759454374f5e2bcbeb00810854977728b",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "copy of cordana32.jpeg"
+    },
+    {
+      "file": "cordana91.jpg",
+      "sha256": "f926f83a8a2e5996454f57aa5111f8d8531273cd8eca18f3147038b601a5d25e",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "cropped copy of cordana32.jpeg"
+    },
+    {
+      "file": "cordana92.jpg",
+      "sha256": "0aa797eecacbee9fe82c61257d3a6cdf9be16f65fb61faa92f649629f1e5de4c",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana87.jpg",
+      "sha256": "4f9e8f21fb57e9fa7b341fd9d1ea7bfb09f90a50980500f0de232782eaddbc8f",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "copy of cordana34.jpeg"
+    },
+    {
+      "file": "cordana93.jpg",
+      "sha256": "14a5a58dfcbd522e1daf2d17dc71156f27c16b89825181585773ee37b05894fa",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana90.jpg",
+      "sha256": "ffcde7818ea518e5db139ba78a3c48bfa87ac1ecd94fe0dd356cebe63f56269e",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "copy of cordana37.jpeg with its ID number"
+    },
+    {
+      "file": "cordana94.jpg",
+      "sha256": "134cf558f8d816690c095e8d1cb1c4e2a61616e6d4aa596695b3746e92658e69",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana95.jpg",
+      "sha256": "eb205b86bf2ced1e77fd5c0f7a60024ec88903519a4cc9e9b98b4e28be2fada0",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "crop of cordana77.jpg"
+    },
+    {
+      "file": "cordana96.jpg",
+      "sha256": "d442fd441db0f6d2f3774330f18dc7d3bc0ee44b76579d4045df24f898d0be14",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "cordana98.jpg",
+      "sha256": "b4affbf72b3e45717d3e0f51da509354f1f042bcef2fdca4bc12375c4eb9f269",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "copy of cordana44.jpeg"
+    },
+    {
+      "file": "cordana97.jpg",
+      "sha256": "75d5dbed2bd354abe3891042f21180193bf625c430631cdc53ce39444e246a8e",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "rotated crop of cordana67.jpg"
+    },
+    {
+      "file": "cordana99.jpg",
+      "sha256": "b62bcb1ff753eb75d2314eecf5be1c45ee6848da7e8c092602363a62083fb35c",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "fresh26.jpg",
+      "sha256": "e9c2f83464df8bc03fe769e729e12bd8adbae81ef1eeaa828d85dca4921fde59",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "reason": "ambiguousHealthy",
+      "detail": "red-brown discoloured patch on the right margin near the tip"
+    },
+    {
+      "file": "fresh50.jpg",
+      "sha256": "9c41e8a431059d832815b6198a5f32a3d4cedfb50f11f4748397aff81c9f1da8",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "reason": "ambiguousHealthy",
+      "detail": "small brown lesion with a hole in the blade"
+    },
+    {
+      "file": "fresh89.jpg",
+      "sha256": "a471ad50aa944580b58386a0bc7967081614def496e1a7efddcaccd35055bc28",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "reason": "ambiguousHealthy",
+      "detail": "brown spot near the leaf tip"
+    },
+    {
+      "file": "pestalotiopsis40.jpg",
+      "sha256": "5b3113a5125df1848358b2ef58b572d0c742f485534e58765484525cdfd2a38d",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "pestalotiopsis39.jpg",
+      "sha256": "9bf2b842fc5e8e216421cb87bae9b52bfde8c4bd2c699a4e8d6ce6c7e8b8ff9c",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "burnt-in white text marks on the leaf; web image"
+    },
+    {
+      "file": "pestalotiopsis53.jpg",
+      "sha256": "0f6cd6480316d440bab57f8ba20ff841718dc5f4440e6d98e1c59cb1beba1189",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "sigatoka100.jpg",
+      "sha256": "ecf99a4b52f8878995f7d20793e3fb2b10294e8a1bf278ec6cdf71b0088af6d7",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "sigatoka2.jpg",
+      "sha256": "7de084b98439ab776cf40d7d9fecdefcf449e679ef50cda47b159e223fe3747a",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "duplicate",
+      "detail": "4.1 screen: same photo as sigatoka1.jpg"
+    },
+    {
+      "file": "sigatoka89.jpg",
+      "sha256": "f807313a7e74aa95a170938bf6a8a2a8bde09d362ec9338bc800d6672e53c89a",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "burnt-in image-library ID number; web image"
+    },
+    {
+      "file": "sigatoka90.jpg",
+      "sha256": "92944f02a849170cd88f32ece11dbf2f5dd70c534fd650b5ce28582d44e589ce",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "sigatoka91.jpg",
+      "sha256": "0e682a22916616bb3504d1478a8a3f7401e4900852a95be7e7d05af5e7f184da",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "sigatoka93.jpg",
+      "sha256": "040b26c3f27c626eb017bfb3d21211354f95d3d4ff2f39a7dfc5553600afc4db",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "sigatoka92.jpg",
+      "sha256": "dd631ca9dd2d5245506f4446db5f9ee852d2e586647bb097754497dbf14655e6",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "sigatoka95.jpg",
+      "sha256": "424357e5a185b17f06ea945f4d85178108f0dd26b00048b871f275b844051362",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "sigatoka94.jpg",
+      "sha256": "4bfb32afc88d86851d0a0d2da479815d38f11600bd511834862ea88a5cbff442",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "sigatoka96.jpg",
+      "sha256": "33f40f169782625db880a60c9a4cd45d7b057e7407f1b04c366722259187cc4e",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "sigatoka98.jpg",
+      "sha256": "eeec39a5181c97922b8012268935a36fdfce621d74c19cc6c402198bcdc63db0",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    },
+    {
+      "file": "sigatoka99.jpg",
+      "sha256": "bb0d921159b60a6f5f02064f6dad830ffc76a64166248bbe050421ca18129c42",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "burnt-in image-library ID number; web image"
+    },
+    {
+      "file": "sigatoka97.jpg",
+      "sha256": "07fc516cc7e265f082d7fbe46e0f15bba9c67726d23d9bd09972ee28fd8349fa",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "reason": "noCameraExif",
+      "detail": "no camera EXIF; web image or edited copy (crop, mirror or rotation) of another photo"
+    }
+  ]
+}

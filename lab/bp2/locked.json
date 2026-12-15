@@ -7,5 +7,13 @@
     "lab/bp2/candidates/v2-papaya.json": "db615bbd86b33bb263271e3b9bbb6324efca3a2101fd2581c6d396d6d1fbc858",
     "lab/bp2/candidates/sig-banana.json": "e132612d1c9374a9a9075e880c9d893c0c3c0784a5e1cfaff93f698f43060fcb",
     "lab/bp2/candidates/sig-papaya.json": "02c42ddc17b00561699c8728843e6d68768f824eb1ae3358a38ada8aff2c28fc"
-  }
+  },
+  "confirmation": [
+    {
+      "file": "lab/bp2/confirm-excluded.json",
+      "sha256": "efa8eb783517d1832e043dcf230e5cd3f2dafac8ccb665978d9dc3323c1a5827",
+      "lockedAt": "2026-12-15T07:47:59.670Z",
+      "note": "fixed before any confirmation photo was scored"
+    }
+  ]
 }
