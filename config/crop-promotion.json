@@ -39,12 +39,18 @@
     "cropMargin": 0.1
   },
   "selection": {
-    "_readme": "Leave-one-source-out over development sources; choose the setting with the lowest worst-source Brier, then fit temperature on out-of-fold predictions and refit on all sources. Source ids are checked against the photo manifests in task 3.1.",
+    "_readme": "Leave-one-source-out over development sources; choose the setting with the lowest worst-source Brier, then fit temperature on out-of-fold predictions and refit on all sources. Source ids are checked against the photo manifests in task 3.1. Amended 15 Dec 2026 before any fit (lab/bp2/locked-diagnostic.json amendments): 'papaya-orchard-bangladesh' was the same collection as Project-AgML/papaya_leaf_disease_classification_bangladesh and is removed; reportOnly folds are held out and reported but do not drive the choice or the temperature.",
     "l2": [0.01, 0.1, 1, 10],
     "weighting": ["perPhoto", "perSource"],
+    "_weighting": "Plain logistic regression on the frozen features (standardised with the training mean and spread; loss = weighted mean log-loss + l2/2 * |w|^2, bias not penalised). perPhoto: every training photo weighs the same. perSource: every source in that fit's training set (the sources left after removing the held-out one) has the same total weight, shared equally by its photos.",
+    "_scoring": "Held-out Brier and AUC per left-out source, at temperature 1, over that source's photos (each photo counts once). The chosen setting has the lowest maximum Brier over the folds not listed in reportOnly. Temperature: one positive scalar minimising log-loss of the chosen setting's pooled out-of-fold logits from those same folds; then the head is refitted on every development source, reportOnly ones included, with photos as they are (never the diagnostic composites).",
+    "reportOnly": {
+      "_readme": "Agri-Vision4 papaya photos are cut-outs that both models saw on black, which is not phone-like (docs/results/banana-papaya-background.md). Its fold is reported for information only.",
+      "papaya": ["atkiyamaisha/multi-crop-leaf-disease-dataset"]
+    },
     "sources": {
       "banana": ["Project-AgML/BananaLSD_leaf_disease_classification", "Project-AgML/banana_disease_classification_tanzania", "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation", "Project-AgML/banana_leaf_disease_classification"],
-      "papaya": ["papaya-orchard-bangladesh", "Project-AgML/papaya_leaf_disease_detection", "atkiyamaisha/multi-crop-leaf-disease-dataset", "Project-AgML/papaya_leaf_disease_classification_bangladesh"]
+      "papaya": ["Project-AgML/papaya_leaf_disease_detection", "atkiyamaisha/multi-crop-leaf-disease-dataset", "Project-AgML/papaya_leaf_disease_classification_bangladesh"]
     }
   },
   "bootstrap": {

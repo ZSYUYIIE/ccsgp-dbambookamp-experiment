@@ -50,7 +50,7 @@
    - A new head must beat that baseline (Brier) and separate leaves on its own (AUC, healthy calls on damaged leaves).
 5. **Lock, then score.**
    - `config/crop-promotion.json` holds the gate, the diagnostic rule, the sources and the bootstrap settings.
-   - `results/bp2/locked.json` stores the SHA-256 of that config and of each candidate head.
+   - `lab/bp2/locked.json` stores the SHA-256 of that config and of each candidate head.
    - The confirmation script refuses to run if either hash differs.
 6. **The diagnostic uses existing masks.**
    - Natural-background composites: paste the u2 foreground onto background regions cut from other-crop development photos (where mask < 0.08), chosen deterministically by hash.

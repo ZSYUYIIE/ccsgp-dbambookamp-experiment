@@ -17,7 +17,7 @@
 - [x] 2.2 Score the original, composite and crop versions with the current MobileNetV2 and SigLIP Other plants heads. Report AUC per crop, model and version with block-bootstrap ranges. Apply the fixed rule and verify the report states which scenario applied.
 - [x] 2.3 If leaf crops recover MobileNetV2 papaya, record it as a proposed follow-up change for all crops; nothing changes here. Verify the note is in the report.
 
-> Done 15 Dec. Report: `docs/results/banana-papaya-background.md`. Changes from the plan, decided before scoring and recorded in `config/crop-promotion.json` and `results/bp2/mask-review.json`:
+> Done 15 Dec. Report: `docs/results/banana-papaya-background.md`. Changes from the plan, decided before scoring and recorded in `config/crop-promotion.json` and `lab/bp2/mask-review.json`:
 > - Papaya masks come from each photo's own transparency, which turned out to be black to both models.
 > - Banana was excluded because BLADE close-ups have no usable background.
 > - Natural backgrounds are blurred whole photos of other crops, because irregular background cut-outs can't fill a frame.
@@ -27,19 +27,28 @@
 
 > Handoff pack (15 Dec): `lab/bp2/` holds the development rows, their frozen MobileNetV2 and SigLIP features and the screening thumbnails of every earlier photo (no photos). Load it with `eval/bp2-pack-load.mjs`; `node eval/bp2-pack.mjs --check` confirms it matches the local cache. Write the outputs of tasks 3.x and 4.1 to `lab/bp2/`.
 
-- [ ] 3.1 Build the development table:
+- [x] 3.1 Build the development table:
   - banana: AgML, BananaLSD, Tanzania, BLADE, Bintan banana;
   - papaya: orchard, BDPapayaLeaf, Agri-Vision4, Bintan papaya;
   - reuse the cached embeddings and the earlier visual-review exclusions.
 
   Verify the counts per crop, source and label, and that no image hash appears in two sources.
-- [ ] 3.2 Add `eval/bp2-fit.mjs`:
+- [x] 3.2 Add `eval/bp2-fit.mjs`:
   - leave-one-source-out over the grid; choose by worst held-out Brier;
   - fit temperature on the out-of-fold predictions, then refit on all development sources;
   - output banana and papaya heads per model in the existing `{w, b, temperature}` form.
 
-  Verify on a toy example with two sources that the minimax choice differs from the pooled choice, and that the chosen setting is the one printed in `results/bp2/fit.json`.
-- [ ] 3.3 Lock the candidates. Write `results/bp2/locked.json` with the SHA-256 of the config and each candidate head. Verify the confirmation script refuses to run after a deliberate one-byte change.
+  Verify on a toy example with two sources that the minimax choice differs from the pooled choice, and that the chosen setting is the one printed in `lab/bp2/fit.json`.
+- [x] 3.3 Lock the candidates. Write `lab/bp2/locked.json` with the SHA-256 of the config and each candidate head. Verify the confirmation script refuses to run after a deliberate one-byte change.
+
+> Done 15 Dec (3.1–3.3). Results: `docs/results/banana-papaya-heads-fit.md`. Changes from the plan:
+> - **Pack, not the local cache.** Features come from the handoff pack (`eval/bp2-pack-load.mjs` checks its hashes). `node eval/bp2-pack.mjs --check` needs the local `results/` cache, so it was not run in the sandbox where this was fitted.
+> - **Output paths.** `dev.json`, `fit.json`, `candidates/`, `locked.json` and `confirmation-candidates.md` are in `lab/bp2/`, not `results/bp2/` (gitignored).
+> - **Sources.** "Orchard" and "Bintan papaya" are the same collection (Project-AgML/papaya_leaf_disease_classification_bangladesh), so papaya has 3 sources and banana 4 (Bintan banana is AgML banana), not 5 and 4 as in design.md. The placeholder was removed from `config/crop-promotion.json` before fitting. The amendment, with its new hash, is in `lab/bp2/locked-diagnostic.json`; `eval/bp2-diagnostic.mjs` accepts it.
+> - **Exclusions.** Every sha256 in `lab/banana-papaya/excluded.json` is dropped (41 rows), including the kept first copy of 38 within-source exact duplicates, plus 3 BDPapayaLeaf healthy photos whose duplicate the blinded visual review flagged: BananaLSD healthy 88 → 56, BDPapayaLeaf healthy 93 → 86, Agri-Vision4 healthy 78 → 76. 1,175 rows remain.
+> - **Agri-Vision4** (papaya) gets its own fold, but only reports: the papaya choice and temperature use the other two papaya folds, because its photos were seen on black. Its photos are trained on as they are; no background-test composite is used.
+> - **Definitions** (written into the config before fitting): perSource gives each source left in a fold's training set the same total weight; held-out Brier is per photo, at temperature 1; temperature minimises log-loss on the chosen cell's pooled out-of-fold logits from the deciding folds. The weighted fit is `eval/bp2-heads.mjs`, because `eval/trained-layer.mjs` `fitLogistic` ignores sample weights.
+> - **Checks.** 3.1: `node eval/bp2-data.mjs`. 3.2: `node eval/bp2-fit-check.mjs` (toy case, chosen cell, byte-identical refit, finite `trainedScores`). 3.3: `node eval/bp2-lock.mjs --check`. Task 5.1 must call `verifyLocked()` from `eval/bp2-lock.mjs` before it reads any confirmation photo.
 
 ## 4. Confirmation collection
 

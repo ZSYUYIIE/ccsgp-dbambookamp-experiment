@@ -1,0 +1,11 @@
+{
+  "_readme": "SHA-256 (line endings normalised to LF) of the promotion rules and the four candidate heads, written before any confirmation photo was chosen or scored. eval/bp2-lock.mjs verifyLocked() refuses to run if any differ.",
+  "lockedAt": "2026-12-15T06:43:52.336Z",
+  "config": "c3b1c9209413800b7e94bc2a97ae80a54ac268c9e8a290338039871804224002",
+  "candidates": {
+    "lab/bp2/candidates/v2-banana.json": "e1b0a1c6627245b71659d0264b84389b5e8342b07523a00412e03998120af579",
+    "lab/bp2/candidates/v2-papaya.json": "db615bbd86b33bb263271e3b9bbb6324efca3a2101fd2581c6d396d6d1fbc858",
+    "lab/bp2/candidates/sig-banana.json": "e132612d1c9374a9a9075e880c9d893c0c3c0784a5e1cfaff93f698f43060fcb",
+    "lab/bp2/candidates/sig-papaya.json": "02c42ddc17b00561699c8728843e6d68768f824eb1ae3358a38ada8aff2c28fc"
+  }
+}
