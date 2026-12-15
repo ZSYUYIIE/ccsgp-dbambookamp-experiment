@@ -1,0 +1,335 @@
+{
+  "_readme": "Feature parity (eval/bp2-parity.mjs): photos in data/bp2-confirm/ byte-identical to development rows, re-encoded with eval/bp2-features.mjs and compared with the pack features. A model is scored on confirmation photos only if every cosine >= minCosine. Cosine only; no head was applied.",
+  "minCosine": 0.999,
+  "photos": 19,
+  "models": {
+    "v2": {
+      "encoder": "mobile-test/models/mobilenet-v2.onnx",
+      "encoderSha256": "0539c2fd247eac3377ac254994bce96fd1320ea919b5b464d4521f80d2782f63",
+      "packEncoder": "results/v2-features.onnx (user machine only)",
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "maxAbsDiff": 0,
+      "pass": true,
+      "perPhoto": [
+        {
+          "sha256": "ab6aaf6fe738346a69ca139ab453fd19553259ce26d8308259a754787547d9bc",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "8522eed0d958c7d6139e0d3be19713a02f4e9dee0d7891afe9e3310f6afba5ec",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "cd373ca5e319e5ae6f6a0c2b187b213ffc9c7e9bd02f3618e96f3a6164b16ede",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "e76ce70905ac7b59330864fc2d1419fd7a9ff4fe950beef34eecc556311e6b33",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "1c639c184e0ec786bd68c435a11eaf3df8feca1dfe2615289990485cd199fff6",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "7a6b09debebfdf549cb50d7a015cd306641292b237350ef2ae5fe2e79e536c50",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "1ba96ec1737c189fb6d958cf11fe23aa3932f617ce636c6537d0ca643b55eb67",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "18b008631494d9dc35ac8187764f665460f7b0edcc68639486cd4d1ce62b394c",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "c962076043ef853b7c702c8470065c1d9e7bb55dd406ba0f1f28470112ed5201",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "ccd77d434985a295ad7982180053849729343e7efe9c18dd70064ae52e546cd7",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "49b147b9fb984a3418134e4d3866f50ba09227d1565ff961ad94aa0dba0f4a8e",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "6700879f0271505ce0e34755f41685cc52f016e6d19bb89bdc6256d64a6c3383",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "48f01ce1a63dddd3940d4465105dabf9fc38f7c4599ed417f18bd4dae46570f4",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "0fe74f20fcbb5fa12bb2266f19244b946d070ff3ea9bb31e5c45eea45495cb41",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "c5e74373696e3d27174463537a11b222ef134270114509796001262fc938d435",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "c548278ecb6a2a16aa74d5b0cbb1b80053baacc973d167c98446cb0f05bef0bf",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "27f5bdc053fd06631d418ddc47cce1135e7eb7639907eb25796ab207f3035817",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "ab3b53c8c7fc75eb2f2f2605355761aea3f1dcb7dc7803c26c9015bb61ee73ec",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "85cadfce58ea16d187da65e1e317256d8848e0947b013d8a37a75b3f431507a0",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        }
+      ]
+    },
+    "sig": {
+      "encoder": "node_modules/@huggingface/transformers/.cache/Xenova/siglip-base-patch16-224/4649052661e53c7000355844105f8a1792088239/onnx/vision_model_quantized.onnx",
+      "encoderSha256": "ef14a954f3d57e1806666432bd9785004c1dc27100aa260eee0cb0f10a5de058",
+      "packEncoder": "node_modules/@huggingface/transformers/.cache/Xenova/siglip-base-patch16-224/4649052661e53c7000355844105f8a1792088239/onnx/vision_model_quantized.onnx",
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "maxAbsDiff": 0,
+      "pass": true,
+      "perPhoto": [
+        {
+          "sha256": "ab6aaf6fe738346a69ca139ab453fd19553259ce26d8308259a754787547d9bc",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "8522eed0d958c7d6139e0d3be19713a02f4e9dee0d7891afe9e3310f6afba5ec",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "cd373ca5e319e5ae6f6a0c2b187b213ffc9c7e9bd02f3618e96f3a6164b16ede",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "e76ce70905ac7b59330864fc2d1419fd7a9ff4fe950beef34eecc556311e6b33",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "1c639c184e0ec786bd68c435a11eaf3df8feca1dfe2615289990485cd199fff6",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "7a6b09debebfdf549cb50d7a015cd306641292b237350ef2ae5fe2e79e536c50",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "1ba96ec1737c189fb6d958cf11fe23aa3932f617ce636c6537d0ca643b55eb67",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "18b008631494d9dc35ac8187764f665460f7b0edcc68639486cd4d1ce62b394c",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "c962076043ef853b7c702c8470065c1d9e7bb55dd406ba0f1f28470112ed5201",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "ccd77d434985a295ad7982180053849729343e7efe9c18dd70064ae52e546cd7",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "49b147b9fb984a3418134e4d3866f50ba09227d1565ff961ad94aa0dba0f4a8e",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "6700879f0271505ce0e34755f41685cc52f016e6d19bb89bdc6256d64a6c3383",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "48f01ce1a63dddd3940d4465105dabf9fc38f7c4599ed417f18bd4dae46570f4",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "0fe74f20fcbb5fa12bb2266f19244b946d070ff3ea9bb31e5c45eea45495cb41",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "c5e74373696e3d27174463537a11b222ef134270114509796001262fc938d435",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "c548278ecb6a2a16aa74d5b0cbb1b80053baacc973d167c98446cb0f05bef0bf",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "27f5bdc053fd06631d418ddc47cce1135e7eb7639907eb25796ab207f3035817",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "ab3b53c8c7fc75eb2f2f2605355761aea3f1dcb7dc7803c26c9015bb61ee73ec",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        },
+        {
+          "sha256": "85cadfce58ea16d187da65e1e317256d8848e0947b013d8a37a75b3f431507a0",
+          "dataset": "Project-AgML/papaya_leaf_disease_detection",
+          "label": "healthy",
+          "from": "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)",
+          "cosine": 1,
+          "maxAbsDiff": 0
+        }
+      ]
+    }
+  }
+}
