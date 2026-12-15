@@ -33,6 +33,7 @@ function build() {
   for(const f of ['trained-heads.json','trained-score.js','checker.js','style.css','vision.js','mobile.js','updates.js']) write(folder+f,read(src+f));
   for(const f of ['verdict.js','quality.js','texts-id.js']) write(folder+f,read('src/'+f));
   for(const f of ['coffee.jpg','tomato.jpg','chili.jpg']) fs.copyFileSync('trained/'+f,folder+f);
+  for(const f of ['mango.webp','guava.webp','citrus.webp']) fs.copyFileSync(src+f,folder+f);
   for(const f of ['icon-192.png','icon-512.png']) fs.copyFileSync('app/icons/'+f,folder+f);
   const files=fs.readdirSync(folder);
   const info={release:id,app,model,date:new Date().toISOString().slice(0,10),quick:config.model.sha256,detailed:config.compareModels.siglip.revision,heads:hash(read(folder+'trained-heads.json'))};
