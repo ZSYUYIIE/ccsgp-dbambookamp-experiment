@@ -20,7 +20,8 @@ import { loadClip } from '../src/clip.js';
 import { buildPrompts } from '../src/verdict.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const APP = path.join(ROOT, 'app');
+const APP = path.join(ROOT, 'legacy-preview');
+await import('node:fs').then(fs=>fs.cpSync(path.join(ROOT,'archive/legacy-clip'),APP,{recursive:true}));
 const NM = path.join(ROOT, 'node_modules');
 
 // 1. Vendor files

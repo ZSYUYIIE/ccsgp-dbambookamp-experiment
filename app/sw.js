@@ -1,67 +1,42 @@
-// Service worker: keeps the app working without internet.
-//
-// - SHELL files (small, ~1 MB) are cached when the app is first opened.
-// - The 27 MB ONNX Runtime .wasm is NOT cached here. app.js downloads it only
-//   when the user taps "Unduh sekarang" and keeps it in its own cache
-//   (phc-wasm-<version>), so opening the app on mobile data costs little.
-// - The CLIP model files come from Hugging Face. Transformers.js keeps them in
-//   its own cache ("transformers-cache"). This worker never deletes either.
-//
-// VERSION is rewritten by scripts/build-app.mjs whenever a cached file changes.
-const VERSION = 'a07d8b0490d0';
-const CACHE = `phc-shell-${VERSION}`;
-
-const SHELL = [
-  './',
-  'index.html',
-  'app.js',
-  'style.css',
-  'manifest.webmanifest',
-  'model-data.json',
-  'lib/verdict.js',
-  'lib/quality.js',
-  'lib/texts-id.js',
-  'vendor/transformers.min.js',
-  'vendor/ort-wasm-simd-threaded.asyncify.mjs',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE)
-      .then((c) => c.addAll(SHELL))
-      .then(() => self.skipWaiting()),
-  );
+const release = "v1", files = ["index.html","manifest.webmanifest","https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js","../archive/v1/checker.js","../archive/v1/chili.jpg","../archive/v1/coffee.jpg","../archive/v1/icon-192.png","../archive/v1/icon-512.png","../archive/v1/mobile.js","../archive/v1/prompts.json","../archive/v1/quality.js","../archive/v1/style.css","../archive/v1/texts-id.js","../archive/v1/tomato.jpg","../archive/v1/trained-heads.json","../archive/v1/trained-score.js","../archive/v1/updates.js","../archive/v1/verdict.js","../archive/v1/vision.js"];
+const root = new URL('./', self.location);
+const prefix = 'cek-field:' + root.pathname + ':';
+const cacheName = prefix + release;
+const index = new URL('index.html',root).href;
+const urls = new Set(files.map(file => new URL(file, root).href));
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(cacheName);
+  await cache.addAll([...urls].map(url => new Request(url,{cache:'reload'})));
+  const page = await cache.match(index);
+  if (!(await page.text()).includes('data-release="' + release + '"')) throw Error('Release mismatch');
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  await self.clients.claim();
+  for (const key of await caches.keys()) {
+    if (key.startsWith(prefix) && key !== cacheName) await caches.delete(key);
+  }
+})()));
+self.addEventListener('message', event => {
+  if (event.data === 'version') event.source?.postMessage({release});
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    (async () => {
-      for (const name of await caches.keys()) {
-        if (name.startsWith('phc-shell-') && name !== CACHE) await caches.delete(name);
-      }
-      await self.clients.claim();
-    })(),
-  );
-});
-
-self.addEventListener('fetch', (event) => {
+self.addEventListener('fetch', event => {
   const req = event.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return; // Hugging Face goes straight through
-
-  event.respondWith(
-    (async () => {
-      // Looks in every cache: the shell cache and the app's .wasm cache.
-      const cached = await caches.match(req, { ignoreSearch: true });
-      if (cached) return cached;
-      try {
-        return await fetch(req);
-      } catch (err) {
-        if (req.mode === 'navigate') return (await caches.match('index.html')) ?? Response.error();
-        throw err;
-      }
-    })(),
-  );
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const page = req.mode === 'navigate' && [root.pathname,root.pathname+'index.html'].includes(url.pathname);
+  const runtime = url.hostname === 'cdn.jsdelivr.net' && url.pathname.startsWith('/npm/') && url.pathname.includes('@');
+  if (!page && !runtime && !urls.has(req.url)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(runtime ? 'cek-pinned-runtime-v1' : cacheName);
+    const hit = await cache.match(page ? index : req);
+    if (hit) return hit;
+    if (runtime) {
+      const saved = await caches.match(req);
+      if (saved) return saved;
+    }
+    const response = await fetch(req);
+    if (runtime && response.ok) await cache.put(req,response.clone());
+    return response;
+  })());
 });

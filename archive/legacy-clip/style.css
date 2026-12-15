@@ -1,0 +1,48 @@
+:root {
+  --green: #2f6b2f;
+  --green-light: #e7f0e2;
+  --orange: #b35900;
+  --grey: #5b6b5b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 18px;
+  color: #1d2a1d;
+  background: #f6f8f3;
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 560px; min-height: 100vh; display: flex; flex-direction: column; }
+header { background: var(--green); color: #fff; padding: 14px 16px; }
+header h1 { margin: 0; font-size: 1.35rem; }
+header p { margin: 2px 0 0; opacity: 0.9; font-size: 0.9rem; }
+main { flex: 1; padding: 16px; }
+footer { padding: 8px 16px 16px; color: var(--grey); font-size: 0.8rem; text-align: center; }
+h2 { font-size: 1.15rem; margin: 0 0 12px; }
+.muted { color: var(--grey); font-size: 0.9rem; }
+.center { text-align: center; }
+.error { color: #a00; }
+
+button, .filebtn {
+  display: block; width: 100%; min-height: 56px; margin: 10px 0; padding: 14px;
+  font: inherit; font-weight: 600; text-align: center; border-radius: 12px; border: 0; cursor: pointer;
+}
+.primary { background: var(--green); color: #fff; }
+.secondary { background: var(--green-light); color: var(--green); }
+.link { background: none; color: var(--green); min-height: 44px; font-weight: 500; text-decoration: underline; }
+button:disabled { opacity: 0.5; cursor: default; }
+.filebtn input { display: none; }
+
+.species { display: grid; gap: 12px; }
+.species button { background: #fff; color: #1d2a1d; border: 2px solid var(--green); font-size: 1.15rem; margin: 0; }
+
+.tips { padding-left: 20px; line-height: 1.6; }
+
+.progress { height: 14px; background: var(--green-light); border-radius: 7px; overflow: hidden; margin-top: 12px; }
+#progressBar { height: 100%; width: 0; background: var(--green); transition: width 0.2s; }
+
+.photo { display: block; width: 100%; max-height: 45vh; object-fit: contain; border-radius: 12px; background: #000; }
+.verdict { font-size: 1.6rem; font-weight: 800; margin: 14px 0 4px; }
+.verdict.healthy { color: var(--green); }
+.verdict.stressed { color: var(--orange); }
+.verdict.unsure { color: var(--grey); }
+
+details { margin-top: 18px; font-size: 0.8rem; color: var(--grey); }
+pre { white-space: pre-wrap; }

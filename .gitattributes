@@ -1,0 +1,6 @@
+archive/v*/**/*.js text eol=lf
+archive/v*/**/*.json text eol=lf
+archive/v*/**/*.html text eol=lf
+archive/v*/**/*.css text eol=lf
+archive/v*/**/*.webmanifest text eol=lf
+*.onnx binary

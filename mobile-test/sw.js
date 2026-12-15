@@ -1,55 +1,42 @@
-const CACHE = 'cek-daun-mobile-test-other-1';
-const ROOT = new URL('./', self.location);
-const SHELL = [
-  'index.html', 'style.css?v=other-plants-1', 'checker.js?v=other-plants-1',
-  'trained-heads.json?v=other-plants-1', 'trained-score.js',
-  'manifest.webmanifest', '../trained/coffee.jpg', '../trained/tomato.jpg', '../trained/chili.jpg',
-  './vision.js', './mobile.js', '../src/verdict.js',
-  '../src/quality.js', '../src/texts-id.js', './prompts.json',
-  '../app/icons/icon-192.png', '../app/icons/icon-512.png',
-  'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js',
-];
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
-});
-self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    for (const key of await caches.keys()) {
-      if (key.startsWith('cek-daun-mobile-test-') && key !== CACHE) await caches.delete(key);
-    }
-    await self.clients.claim();
-  })());
+const release = "v1", files = ["index.html","manifest.webmanifest","https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js","../archive/v1/checker.js","../archive/v1/chili.jpg","../archive/v1/coffee.jpg","../archive/v1/icon-192.png","../archive/v1/icon-512.png","../archive/v1/mobile.js","../archive/v1/prompts.json","../archive/v1/quality.js","../archive/v1/style.css","../archive/v1/texts-id.js","../archive/v1/tomato.jpg","../archive/v1/trained-heads.json","../archive/v1/trained-score.js","../archive/v1/updates.js","../archive/v1/verdict.js","../archive/v1/vision.js"];
+const root = new URL('./', self.location);
+const prefix = 'cek-field:' + root.pathname + ':';
+const cacheName = prefix + release;
+const index = new URL('index.html',root).href;
+const urls = new Set(files.map(file => new URL(file, root).href));
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(cacheName);
+  await cache.addAll([...urls].map(url => new Request(url,{cache:'reload'})));
+  const page = await cache.match(index);
+  if (!(await page.text()).includes('data-release="' + release + '"')) throw Error('Release mismatch');
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  await self.clients.claim();
+  for (const key of await caches.keys()) {
+    if (key.startsWith(prefix) && key !== cacheName) await caches.delete(key);
+  }
+})()));
+self.addEventListener('message', event => {
+  if (event.data === 'version') event.source?.postMessage({release});
 });
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  const allowed = url.origin === ROOT.origin ||
-    ['cdn.jsdelivr.net', 'huggingface.co'].includes(url.hostname) ||
-    url.hostname.endsWith('.hf.co') || url.hostname.endsWith('.huggingface.co');
-  if (!allowed) return;
+  const page = req.mode === 'navigate' && [root.pathname,root.pathname+'index.html'].includes(url.pathname);
+  const runtime = url.hostname === 'cdn.jsdelivr.net' && url.pathname.startsWith('/npm/') && url.pathname.includes('@');
+  if (!page && !runtime && !urls.has(req.url)) return;
   event.respondWith((async () => {
-    const shell = await caches.open(CACHE);
-    if (req.mode === 'navigate') {
-      const index = new URL('index.html', ROOT);
-      try {
-        const response = await fetch(new Request(index, { cache: 'no-cache', signal: AbortSignal.timeout(4000) }));
-        if (response.ok) {
-          await shell.put(index, response.clone());
-          return response;
-        }
-      } catch { /* Reopen the saved app without a connection. */ }
-      return (await shell.match(index)) || Response.error();
-    }
-    const hit = await shell.match(req) || await caches.match(req);
+    const cache = await caches.open(runtime ? 'cek-pinned-runtime-v1' : cacheName);
+    const hit = await cache.match(page ? index : req);
     if (hit) return hit;
-    const response = await fetch(req);
-    // Model weights are stored by Transformers.js. Keep runtime dependencies here.
-    if (response.ok && (url.origin === ROOT.origin || url.hostname === 'cdn.jsdelivr.net')) {
-      await shell.put(req, response.clone());
+    if (runtime) {
+      const saved = await caches.match(req);
+      if (saved) return saved;
     }
+    const response = await fetch(req);
+    if (runtime && response.ok) await cache.put(req,response.clone());
     return response;
   })());
 });
-
-

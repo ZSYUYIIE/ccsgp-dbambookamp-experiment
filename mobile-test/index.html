@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-release="v1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173e2e">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="../app/icons/icon-192.png">
-  <title>Cek Daun · Leaf check</title>
-  <link rel="icon" href="../app/icons/icon-192.png">
-  <link rel="stylesheet" href="style.css?v=other-plants-1">
+  <link rel="apple-touch-icon" href="../archive/v1/icon-192.png">
+  <title>Cek Daun Test</title>
+  <link rel="icon" href="../archive/v1/icon-192.png">
+  <link rel="stylesheet" href="../archive/v1/style.css">
   <script type="importmap">
     { "imports": { "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js" } }
   </script>
@@ -18,11 +18,14 @@
   <header>
     <div class="brand">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" stroke="none" d="M19 34Q0 32 2 12Q18 13 19 28L8 18L19 34M21 33Q16 7 39 3Q42 26 24 31L34 10Z"/></svg>
-      Cek Daun
+      Cek Daun Test
     </div>
     <button id="tips"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01"/></svg><span data-id="Tips foto">Photo tips</span></button>
     <button id="lang" aria-label="Language / Bahasa"><b>EN</b> / ID</button>
   </header>
+  <aside id="notice" hidden role="status"><span id="updateMessage"></span>
+    <button id="apply" hidden data-id="Muat ulang">Reload</button>
+  </aside>
   <main>
     <section>
       <h1 data-id="Periksa daun">Check leaves</h1>
@@ -61,7 +64,7 @@
       </fieldset>
     </section>
     <figure>
-      <img id="plant" src="../trained/coffee.jpg" alt="">
+      <img id="plant" src="../archive/v1/coffee.jpg" alt="">
       <figcaption><span id="number">Fig. 01</span><i id="caption">Coffee</i></figcaption>
     </figure>
   </main>
@@ -70,7 +73,13 @@
     <div id="list"></div>
     <button id="export" data-id="Unduh CSV">Download CSV</button>
   </section>
-  <footer>D’Bamboo Kamp <a href="../mobile-backup/" data-id="Buka versi cadangan">Open backup version</a><button id="install" hidden data-id="Pasang aplikasi">Install app</button></footer>
+  <footer>
+    <details><summary data-id="Versi dan pembaruan">Versions and updates</summary>
+      <p>Cek Daun Test · v1<br>App 1.0.0 · Model 1.0.0<br>2026-12-15</p>
+      <button id="updates" data-id="Periksa pembaruan">Check for updates</button>
+      <a href="../app/" data-id="Aplikasi utama">Stable app</a> · <a href="../archive/" data-id="Versi sebelumnya">Previous versions</a>
+    </details>
+    <button id="install" hidden data-id="Pasang aplikasi">Install app</button></footer>
   <dialog id="cameraDialog" aria-labelledby="cameraTitle">
     <h2 id="cameraTitle" data-id="Foto daun">Photograph a leaf</h2>
     <video id="cameraVideo" autoplay muted playsinline></video>
@@ -89,7 +98,8 @@
     </ul>
     <form method="dialog"><button data-id="Tutup">Close</button></form>
   </dialog>
-  <script type="module" src="checker.js?v=other-plants-1"></script>
+  <script type="module" src="../archive/v1/checker.js"></script>
+  <script type="module" src="../archive/v1/updates.js"></script>
 </body>
 </html>
 

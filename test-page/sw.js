@@ -1,4 +1,4 @@
-const CACHE = 'cek-daun-shell-20261214-6';
+const CACHE = 'cek-daun-shell-legacy-links-1';
 const ROOT = new URL('./', self.location);
 const SHELL = [
   './', 'index.html', 'style.css?v=20261214-3', 'checker.js?v=labels-20261214-1',

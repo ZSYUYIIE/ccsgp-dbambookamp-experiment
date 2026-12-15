@@ -1,5 +1,11 @@
 # Cek Daun: AI plant health checker for D'Bamboo Kamp
 
+**Current releases** · [Stable app](https://zsyuyiie.github.io/ccsgp-dbambookamp-experiment/app/) · [Beta](https://zsyuyiie.github.io/ccsgp-dbambookamp-experiment/beta/) · [Archive](https://zsyuyiie.github.io/ccsgp-dbambookamp-experiment/archive/) · [Build, promote and roll back](docs/releases.md)
+
+The stable app uses trained Quick and Detailed checks. The original CLIP experiment and its historical build notes follow below. Its build now writes to `legacy-preview/`.
+
+## Original experiment
+
 A phone app that gives a **first look** at whether a leaf looks healthy, from one photo. It is solution #2 of the student project. The experiment management website (solution #1) is a separate tool and is not linked to this one.
 
 - **App for staff:** https://zsyuyiie.github.io/ccsgp-dbambookamp-experiment/app/

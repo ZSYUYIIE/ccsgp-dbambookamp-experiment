@@ -1,4 +1,5 @@
 node_modules/
+legacy-preview/
 data/photos/
 data/degraded/
 data/farm/
