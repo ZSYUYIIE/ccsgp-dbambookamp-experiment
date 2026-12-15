@@ -27,8 +27,8 @@ function showPlant() {
   $('otherNote').hidden = !other;
   $('mode').querySelector('[value=mobile]').disabled = other;
   const species = plants[index].value;
-  const extension = ['mango', 'guava', 'citrus'].includes(species) ? '.webp' : '.jpg';
-  $('plant').src = asset(other ? 'icon-192.png' : species + extension);
+  const extension = ['coffee', 'tomato', 'chili'].includes(species) ? '.jpg' : '.webp';
+  $('plant').src = asset(species + extension);
   $('number').textContent = t('Fig. ', 'Gbr. ') + String(index + 1).padStart(2, '0');
   $('caption').textContent = plants[index].nextElementSibling.textContent;
 }

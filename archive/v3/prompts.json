@@ -1,0 +1,197 @@
+{
+  "_readme": "Prompts are English on purpose: CLIP was trained on English captions. The app shows Indonesian text written in advance; the model never writes Indonesian. Each species has three groups. Keep the healthy and stressed groups roughly the same size. {leaf} is replaced by the species' leafName.",
+  "model": {
+    "id": "mobilenet-v2-pooled-q8",
+    "revision": "0539c2fd247eac3377ac254994bce96fd1320ea919b5b464d4521f80d2782f63",
+    "dtype": "q8",
+    "url": "../../encoders/0539c2fd247eac3377ac254994bce96fd1320ea919b5b464d4521f80d2782f63.onnx",
+    "sha256": "0539c2fd247eac3377ac254994bce96fd1320ea919b5b464d4521f80d2782f63"
+  },
+  "compareModels": {
+    "_readme": "Models the evaluation (eval/run-eval.mjs) and the test page can also run, next to the app's model above. Not used by the app. SigLIP scores each prompt with its own sigmoid; logitScale and logitBias are the learned values from google/siglip-base-patch16-224 (exp(4.7650) and -12.9324), which Xenova's ONNX files were converted from.",
+    "siglip": {
+      "id": "Xenova/siglip-base-patch16-224",
+      "revision": "4649052661e53c7000355844105f8a1792088239",
+      "dtype": "q8",
+      "scoring": "sigmoid",
+      "logitScale": 117.3308,
+      "logitBias": -12.9324,
+      "_verdict": "Margins tuned for SigLIP by eval/run-eval.mjs (provisional, 13 Dec 2026). The test page uses them when SigLIP is selected.",
+      "verdict": {
+        "healthyMargin": 0.1,
+        "stressedMargin": 0
+      }
+    }
+  },
+  "verdict": {
+    "_readme": "Margins for the app's model. PROVISIONAL (D3, 13 Dec 2026): tuned by eval/run-eval.mjs on half of the 41 public starter photos and checked on the other half; re-tune with farm photos and the owner's pass/fail target. See docs/decisions.md D-16. groupMethod: 'max' = best prompt in each group, 'mean' = average of the prompt embeddings in each group.",
+    "groupMethod": "max",
+    "healthyMargin": 0.7,
+    "stressedMargin": 0.05,
+    "notLeafMax": 0.5
+  },
+  "tuning": {
+    "_readme": "How eval/run-eval.mjs picks margins (D3). It tries every pair of margins on the tuning half of the labelled photos and keeps the pair with the lowest cost, then reports that pair on the other (held-out) half. Cost = the counts below times their weights. A damaged leaf called healthy is the worst mistake, so it weighs the most. Equal cost: fewer damaged-called-healthy, then fewer can't-tell, then the middle of the tied range. Provisional until the owner sets a pass/fail target. The stressed margin is never allowed above the healthy margin.",
+    "cost": {
+      "falseHealthy": 4,
+      "falseStressed": 1,
+      "cantTell": 0.5
+    },
+    "healthyMargins": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "stressedMargins": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5
+    ]
+  },
+  "quality": {
+    "_readme": "Photo-quality check (D5), run before the model. A photo that fails gets 'Tidak dapat dipastikan' with a reason. minShortSide: pixels on the short side. Grey levels go from 0 (black) to 255 (white). minBrightTenth: too dark if the brightest 10% of the photo is darker than this. maxDarkTenth: too bright (washed out) if the darkest 10% is brighter than this. minSharpness: blurry if the sharpest quarter of the photo has less edge strength than this. Provisional: set on public photos; check with eval/quality-check.mjs and with CSVs from the test page on real phones. enabled: false turns the check off.",
+    "enabled": true,
+    "minShortSide": 200,
+    "minBrightTenth": 70,
+    "maxDarkTenth": 165,
+    "minSharpness": 8
+  },
+  "sharedPrompts": {
+    "not_leaf": [
+      "a photo of soil or the ground",
+      "a photo of a person or a hand without a leaf",
+      "a blurry, dark photo where nothing is visible",
+      "a photo of a building, a wall or the sky",
+      "a photo of coffee beans, a fruit or a flower"
+    ]
+  },
+  "species": {
+    "coffee": {
+      "labelId": "Kopi",
+      "leafName": "coffee leaf",
+      "healthy": [
+        "a photo of a healthy green {leaf}",
+        "a close-up photo of a shiny, dark green {leaf} with no spots",
+        "a photo of a clean, undamaged {leaf} on the plant",
+        "a photo of a healthy {leaf} in sunlight",
+        "a photo of a healthy {leaf} in the shade"
+      ],
+      "stressed": [
+        "a photo of a {leaf} with yellow discoloration",
+        "a photo of a {leaf} with brown or orange spots",
+        "a photo of a {leaf} with orange powdery rust",
+        "a photo of a {leaf} with insect holes or chewed edges",
+        "a photo of a wilted, dry or curled {leaf}"
+      ]
+    },
+    "tomato": {
+      "labelId": "Tomat",
+      "leafName": "tomato leaf",
+      "healthy": [
+        "a photo of a healthy green {leaf}",
+        "a close-up photo of a fresh, evenly green {leaf} with no spots",
+        "a photo of a clean, undamaged {leaf} on the plant",
+        "a photo of a healthy {leaf} in sunlight",
+        "a photo of a healthy {leaf} in the shade"
+      ],
+      "stressed": [
+        "a photo of a {leaf} with yellow discoloration",
+        "a photo of a {leaf} with brown or black spots",
+        "a photo of a {leaf} with mottled light and dark green patches",
+        "a photo of a {leaf} with insect holes or chewed edges",
+        "a photo of a wilted, dry or curled {leaf}"
+      ]
+    },
+    "chili": {
+      "labelId": "Cabai",
+      "leafName": "chili pepper leaf",
+      "healthy": [
+        "a photo of a healthy green {leaf}",
+        "a close-up photo of a smooth, evenly green {leaf} with no spots",
+        "a photo of a clean, undamaged {leaf} on the plant",
+        "a photo of a healthy {leaf} in sunlight",
+        "a photo of a healthy {leaf} in the shade"
+      ],
+      "stressed": [
+        "a photo of a {leaf} with yellow discoloration",
+        "a photo of a {leaf} with brown spots",
+        "a photo of a {leaf} with mottled yellow and green patches",
+        "a photo of a curled, wrinkled or crinkled {leaf}",
+        "a photo of a {leaf} with insect holes or chewed edges"
+      ]
+    },
+    "mango": {
+      "labelId": "Mangga",
+      "leafName": "mango leaf",
+      "healthy": [
+        "a photo of a healthy green {leaf}",
+        "a close-up photo of a shiny, dark green {leaf} with no spots",
+        "a photo of a clean, undamaged {leaf} on the plant",
+        "a photo of a healthy {leaf} in sunlight",
+        "a photo of a healthy {leaf} in the shade"
+      ],
+      "stressed": [
+        "a photo of a {leaf} with yellow discoloration",
+        "a photo of a {leaf} with brown or orange spots",
+        "a photo of a {leaf} with dark lesions",
+        "a photo of a {leaf} with insect holes or chewed edges",
+        "a photo of a wilted, dry or curled {leaf}"
+      ]
+    },
+    "guava": {
+      "labelId": "Jambu biji",
+      "leafName": "guava leaf",
+      "healthy": [
+        "a photo of a healthy green {leaf}",
+        "a close-up photo of a shiny, dark green {leaf} with no spots",
+        "a photo of a clean, undamaged {leaf} on the plant",
+        "a photo of a healthy {leaf} in sunlight",
+        "a photo of a healthy {leaf} in the shade"
+      ],
+      "stressed": [
+        "a photo of a {leaf} with yellow discoloration",
+        "a photo of a {leaf} with brown or orange spots",
+        "a photo of a {leaf} with dark lesions",
+        "a photo of a {leaf} with insect holes or chewed edges",
+        "a photo of a wilted, dry or curled {leaf}"
+      ]
+    },
+    "citrus": {
+      "labelId": "Jeruk",
+      "leafName": "citrus leaf",
+      "healthy": [
+        "a photo of a healthy green {leaf}",
+        "a close-up photo of a shiny, dark green {leaf} with no spots",
+        "a photo of a clean, undamaged {leaf} on the plant",
+        "a photo of a healthy {leaf} in sunlight",
+        "a photo of a healthy {leaf} in the shade"
+      ],
+      "stressed": [
+        "a photo of a {leaf} with yellow discoloration",
+        "a photo of a {leaf} with brown or orange spots",
+        "a photo of a {leaf} with dark lesions",
+        "a photo of a {leaf} with insect holes or chewed edges",
+        "a photo of a wilted, dry or curled {leaf}"
+      ]
+    }
+  }
+}
