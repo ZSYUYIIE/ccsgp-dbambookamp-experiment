@@ -37,12 +37,15 @@ export const isMatch = d => d.hamming <= 6 && d.meanDiff < 14;
 /** Every photo of the collection in the local manifest, with its thumbnails under all eight transforms. */
 export async function collectionThumbs() {
   const rows = JSON.parse(fs.readFileSync(root + 'manifest.json')).filter(r => r.collection === collection);
-  for (const r of rows) {
-    const buf = fs.readFileSync(root + r.path);
-    r.t = {};
-    for (const op of ops) { const p = await thumb(buf, op); r.t[op] = {p, d: dhash(p)}; }
-  }
+  for (const r of rows) r.t = await thumbsOf(fs.readFileSync(root + r.path));
   return rows;
+}
+
+/** Thumbnails of one photo (a file buffer) under all eight transforms. */
+export async function thumbsOf(buf) {
+  const t = {};
+  for (const op of ops) { const p = await thumb(buf, op); t[op] = {p, d: dhash(p)}; }
+  return t;
 }
 
 /** Pairs [i, j, op, distance] where photo j under transform op matches photo i as it is. */

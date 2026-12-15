@@ -14,6 +14,12 @@
       "sha256": "efa8eb783517d1832e043dcf230e5cd3f2dafac8ccb665978d9dc3323c1a5827",
       "lockedAt": "2026-12-15T07:47:59.670Z",
       "note": "fixed before any confirmation photo was scored"
+    },
+    {
+      "file": "lab/bp2/confirm-blocks.json",
+      "sha256": "9dd375133c678073b7750dd0d2a4e16d24978dc8696f25cb25b262bfda6081e6",
+      "lockedAt": "2026-12-15T08:08:15.926Z",
+      "note": "fixed before any confirmation photo was scored"
     }
   ]
 }

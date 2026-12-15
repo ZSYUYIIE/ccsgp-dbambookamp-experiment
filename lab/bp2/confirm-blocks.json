@@ -1,0 +1,2986 @@
+{
+  "_readme": "Bootstrap blocks (task 4.2) for the reviewed banana confirmation photos (Mendeley wfzpdmc5vx, after lab/bp2/confirm-excluded.json), written by eval/bp2-blocks.mjs before any confirmation photo was scored. Locked in lab/bp2/locked.json (confirmation).",
+  "rule": "Sort the reviewed photos (one phone, Xiaomi M2006C3MG) by EXIF capture time across all classes; start a new block when the gap to the previous photo exceeds 60 s. Then merge any two photos that match under the screen measures (equal sha256, or 9x8 dHash Hamming <= 6 and mean thumbnail difference < 14) in any rotation or mirror, or whose 12x12 crop correlation is >= 0.95. Block id = bd/<capture time of its first photo>. The bootstrap is class-stratified, so a block holding healthy and damaged photos is resampled separately in each class.",
+  "why": "Repeat shots of one leaf are seconds apart on the contact sheets (median gap between consecutive photos 10 s, 90th percentile 42 s); a 60 s gap chains them, and usually the neighbouring plants of the same walk too, which errs towards larger blocks. The crop and mirror copies the label review found (17 confirmed) had no camera EXIF and were removed; on them the crop correlation scored 0.58-0.96, and unrelated photos reach 0.93, so the crop merge only catches clear crops. Same plants revisited on another day (17, 22 and 25 Oct 2023) cannot be detected.",
+  "gapSeconds": 60,
+  "cropMin": 0.95,
+  "check": {
+    "selfTest": {
+      "mirror": {
+        "copies": 12,
+        "inOriginalBlock": 12
+      },
+      "rotate180": {
+        "copies": 12,
+        "inOriginalBlock": 12
+      },
+      "crop90": {
+        "copies": 12,
+        "inOriginalBlock": 12
+      }
+    },
+    "screenPairs": 0,
+    "cropPairs": [
+      {
+        "a": "fresh11.jpg",
+        "b": "fresh12.jpg",
+        "score": 0.974,
+        "transform": "id",
+        "scale": 0.9
+      },
+      {
+        "a": "fresh54.jpg",
+        "b": "fresh55.jpg",
+        "score": 0.953,
+        "transform": "id",
+        "scale": 1
+      },
+      {
+        "a": "pestalotiopsis31.jpg",
+        "b": "pestalotiopsis28.jpg",
+        "score": 0.972,
+        "transform": "id",
+        "scale": 0.9
+      },
+      {
+        "a": "pestalotiopsis66.jpg",
+        "b": "pestalotiopsis55.jpg",
+        "score": 0.956,
+        "transform": "transpose",
+        "scale": 0.6
+      },
+      {
+        "a": "pestalotiopsis55.jpg",
+        "b": "pestalotiopsis76.jpg",
+        "score": 0.956,
+        "transform": "flip",
+        "scale": 0.6
+      },
+      {
+        "a": "pestalotiopsis37.jpg",
+        "b": "pestalotiopsis56.jpg",
+        "score": 0.967,
+        "transform": "id",
+        "scale": 1
+      }
+    ],
+    "pairsInDifferentBlocks": 0,
+    "mergesBeyondSessions": 0,
+    "looserPairsAcrossBlocks": [
+      {
+        "a": "pestalotiopsis23.jpg",
+        "b": "pestalotiopsis45.jpg",
+        "transform": "id",
+        "hamming": 9,
+        "meanDiff": 16.4,
+        "note": "looked at side by side: different leaves (different lesion pattern)"
+      }
+    ]
+  },
+  "sizes": {
+    "healthy": {
+      "photos": 104,
+      "blocks": 20,
+      "largest": 16,
+      "sizes": [
+        16,
+        15,
+        9,
+        9,
+        8,
+        6,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "histogram": {
+        "1": 3,
+        "2": 5,
+        "4": 2,
+        "5": 4,
+        "6": 1,
+        "8": 1,
+        "9": 2,
+        "15": 1,
+        "16": 1
+      }
+    },
+    "damaged": {
+      "photos": 250,
+      "blocks": 13,
+      "largest": 54,
+      "sizes": [
+        54,
+        42,
+        31,
+        31,
+        24,
+        21,
+        20,
+        7,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "histogram": {
+        "2": 1,
+        "3": 1,
+        "5": 3,
+        "7": 1,
+        "20": 1,
+        "21": 1,
+        "24": 1,
+        "31": 2,
+        "42": 1,
+        "54": 1
+      }
+    }
+  },
+  "photos": [
+    {
+      "file": "sigatoka1.jpg",
+      "sha256": "aeebfff921a246a3fe7de8010891b0459854cf9c679becb98016c717c75c4c98",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:35:28",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka3.jpg",
+      "sha256": "81d4de74829baa2ed86fd49dab9655b6e3623d2daefe66cceeb3effb435f6fa4",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:35:56",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis25.jpg",
+      "sha256": "3d1bd8bd164f8e846a791f61300a545be5f93867e78c82fb7c826c670b1f43a5",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:36:23",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis36.jpg",
+      "sha256": "6712b88575a0d2865adb569a96bd6bb1174a7cba72e8591a99f509ddc81472ad",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:36:35",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka4.jpg",
+      "sha256": "724f52100335178f48a99ba5de33b53ce3e5575385e606ab1c9c8ddfff17d98a",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:37:12",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka5.jpg",
+      "sha256": "20e9b81baac35cb9b85e18ea2bf8aeb1d39188717412a15c95ac8b816230428f",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:37:29",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka6.jpg",
+      "sha256": "b55df4ce3bf8fe9878b2a05922ddb44330e0d2b979fbad90d07bb09cb56ccd53",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:37:32",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis41.jpg",
+      "sha256": "f00efa6a8998e1891e1ea49df694f02229f0e96305a5407026c0f8901970c1e9",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:37:48",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis69.jpg",
+      "sha256": "5ea142782ae4187d70f393115e846edb807e607a7ff268e3a14ec5df2bdc72b9",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:38:08",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis78.jpg",
+      "sha256": "ee35fa3f6b8eec0fc357dc69380fc911d890cf12c6ecb32b7489c52e8156da03",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:38:17",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka7.jpg",
+      "sha256": "c71ff5e5d749b93d289ef3120c194561ef6ef37c208b5f88f25baeaea8dcbf4a",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:38:30",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka8.jpg",
+      "sha256": "f5e3c8c10dd9ec1198871ce7b356c7cc0fbb83a616f9432d4c2aeab011325d21",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:38:35",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka9.jpg",
+      "sha256": "0e7854c15751a9dd8710e1ae2236bd411bf8f7bd24c46b7e389e7ed1dff417fa",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:38:42",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka10.jpg",
+      "sha256": "1539d203fb37e2590ab0d664b1d25016bd3f1c0a5562826ff0fbc82b2d464e2e",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:38:50",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka11.jpg",
+      "sha256": "ee82722eae022be42a7f867de1f0782d9eea4ec1d1c42775b7ca578fe62c0045",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:39:05",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka12.jpg",
+      "sha256": "0031ae9d4a6f36dd6ab5b85c0db20b6598db9fcbe90cfaf0e2b835793e0c7db0",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:39:36",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka13.jpg",
+      "sha256": "78abdf56ee66969ddffbe1396ca787204ba9bb6e3d3feb412ae07187ded595b0",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:40:13",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "cordana8.jpg",
+      "sha256": "a88021c1118567271f7dc80d960f1470fd4daf9822f35ba38aef08e84e9f548c",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 11:41:01",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis81.jpg",
+      "sha256": "5fd97b9791b5bb21c579230f77da80bc666b20e7426dac4db3825ee0b76c1000",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:41:19",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis82.jpg",
+      "sha256": "4246b43809765407560140c011e09509f21ba81f39c6085beb8839b65d37561e",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:41:35",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis90.jpg",
+      "sha256": "453cc4245bfbc0921b4ab79848d15b58000e8ad69d24b942f65fcd921177f793",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:41:41",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis92.jpg",
+      "sha256": "fe8f10b2ab4ea5e4a1c213fa61b61ef184c4ebedbaa6855bd8153827d614a39b",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:41:48",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis96.jpg",
+      "sha256": "4f13bc2f98192e23463ec8d64dd5affdf5f86e6a2c51ef65080ebc18847a1aef",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:42:24",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis98.jpg",
+      "sha256": "68c5314d8589aaa263bcefd8954967afa1fca5ba97e04b7e42419538c1bf8d96",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:42:43",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis97.jpg",
+      "sha256": "8f96d0db7ce7bb82f9abdf5ebc7f9886b0c505109e470b04edca07393ab5dabb",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:42:50",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka14.jpg",
+      "sha256": "5f4c588c499b433a4447325fb849c01e1f955a4cb2ffb46f5b25e9d577266ad4",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:43:24",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka15.jpg",
+      "sha256": "68bf9287d9a627706ab7f47466c60a62833a2498c580d8f35d813e55b73ec3e2",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:43:33",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis93.jpg",
+      "sha256": "dc73f21fb1ef15db59ebd26a74b1cd2657118f462479f66a8ea486b6dc217841",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:43:53",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis100.jpg",
+      "sha256": "b3957c01ec3d7c23c6bc89ca1f6ed657a5a73663c0a435138f595845d789931e",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:43:56",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka16.jpg",
+      "sha256": "79262884e2fae6a59241a5820e423893e312b668e4674404e0c55c5cd1798bad",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:44:10",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "pestalotiopsis101.jpg",
+      "sha256": "845629ac92d608889200c2e226937af9c448acf8eab9d72df4146a33681babe0",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:44:19",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh1.jpg",
+      "sha256": "7c7b64278b2c248858b4419d7a027e6c5dbb3788d564a05b74e1c9942f764606",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:44:37",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh2.jpg",
+      "sha256": "a78d2b76bd4aca659883122167a2ad60680f4228582b0256f8da9e0a3b339bd8",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:44:48",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh3.jpg",
+      "sha256": "949deee860ecf2c573d0c183347e801ef7ffbcae817d666a010c6f3b2f382730",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:44:53",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh4.jpg",
+      "sha256": "e5532e77fbc9f0c3424d316c5f955897f4b7858b9574345697fbacb6f0a6a457",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:45:04",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh5.jpg",
+      "sha256": "6af55d43f365e025db3f49d5b13d5d62ddc1b7b1ce7a5cbc45b5339052fa4535",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:45:14",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh6.jpg",
+      "sha256": "6d32dd2fd19e2027d5baf8cf96503b83a187912df367791f7b9eb02595cf93c6",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:45:30",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh7.jpg",
+      "sha256": "bcfd195b1ce9b8099efd87f226ef5a8b4027f1e945b83f0ea6300bd5d8930ef8",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:45:37",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh8.jpg",
+      "sha256": "90de7d83d686b6bd6871a3531235bb1ee857f6441d9a51c22f7bf9b29411cfd3",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:45:52",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh9.jpg",
+      "sha256": "f25e1e9df3663ea75dc1521cf2f86682c127435b9c7065669f81ccaffb1a20f4",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:46:09",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh10.jpg",
+      "sha256": "867fc6e3b2a360285203d041d0d02300d49423b8f06885d3b615ee973641e7c1",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:46:13",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh11.jpg",
+      "sha256": "e568a8eb472294dab6fb2114fb2ee93e1ac3caa6eadabb018765af389213af0c",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:46:19",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh12.jpg",
+      "sha256": "ac559faf534c298368935b7014521ead395088d0feb3f417dbd6449569450585",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:46:22",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh13.jpg",
+      "sha256": "f8c2a1f15b80bf18c6c01bdadfafe3e5297b451a999b7a17b0a12f640d1abaa4",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:46:27",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh14.jpg",
+      "sha256": "301e0043de4ce56f5bff1c6a90b164296297d63c49eed6fd01496ec5f5cba781",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:46:30",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "fresh15.jpg",
+      "sha256": "c1fc4fb9284e7476e8386c14514110a8843f562659d813935cfd7006b8d58f93",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:46:35",
+      "block": "bd/2023-10-17T11:35:28"
+    },
+    {
+      "file": "sigatoka17.jpg",
+      "sha256": "8dd8cb5c9bc7cd55bddcbb6b772190ca409c8a09c3ff61c852ea60ea2557892a",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:53:09",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka18.jpg",
+      "sha256": "71e143cb655d9d0dcb105a836b94a3593fdd303cad2a47b5d635649ac9c1a074",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:53:12",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka19.jpg",
+      "sha256": "491aab8541671229f6481c1e3cabda5a66f676bbbc774bc9c5bcf59a35533662",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:53:20",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka20.jpg",
+      "sha256": "184e8e7d2249b9c981312147b4116501d6f542f51611ebfe58a625264cc2b5d1",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:53:56",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka21.jpg",
+      "sha256": "8fcc4c7a9e567956b480411612c3b1254ec6903650105da833d58b5416e3e937",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:54:03",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka22.jpg",
+      "sha256": "0372a17ae8ad30dd342bf750c5d935d7c836df45afb6a3770ce96fac91fd44f1",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:54:08",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka23.jpg",
+      "sha256": "b8d9c93e3e8fd9364db5192a83676b800ce3a02cf399c330e0b58557070c774e",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:54:16",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka24.jpg",
+      "sha256": "411109cffb3f294954338ba6dcebb032d8b19a15ae6ab8bed5d9f2fe2b9342c9",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:54:22",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka25.jpg",
+      "sha256": "2442ab4c3ff40a2b4a30454fc0882f4866ecc9f6597e17a053252e1c4532ea03",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:54:28",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka26.jpg",
+      "sha256": "87bd29a2077deadbfd12dc4bcce3812205648fa0bb6709125d3489eccba61fd2",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:54:34",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka27.jpg",
+      "sha256": "35f12263b95855376c882143e3a996f6ff259a610d402880359dde52c4c18bb0",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:54:45",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka28.jpg",
+      "sha256": "fcf6873f69ff510c97cf6999f7d37ebb0d328fa3b49efae7d59bc6bbc775a72b",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:55:01",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka29.jpg",
+      "sha256": "3ef43145c8b9d9ee6d2904222c40e0248b9ddd8ce66bdc7ff843c6fe43f57992",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:55:07",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka30.jpg",
+      "sha256": "cdfc15d0aa7f3993567d3fbfb2dee1f1029e0069410c091d422080e831b1405d",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:55:14",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka31.jpg",
+      "sha256": "d7911ecfe9aed2afc20bbe6db38d16daec0b8ca1883bc371d5b6a966682efe7b",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:55:22",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka32.jpg",
+      "sha256": "36c0b526ea1c6e3814241bd511a0487a7402fb6ab8635cd96e4e3462fd78e432",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:55:29",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka33.jpg",
+      "sha256": "d5199248b6fb36745a80d2e1207318ed195363f53813ce00223adf4c8f3c92bf",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:55:32",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka34.jpg",
+      "sha256": "48d6295ae8e5b07ad9c2c84b7feb31f37a812099b326e8794593508fbf281638",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:55:37",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka35.jpg",
+      "sha256": "4f93284bff472e7b80e85e6d4c1e15e23ed6d0c5811d20ed82b700c0e6e1932b",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:55:43",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka36.jpg",
+      "sha256": "94408be1531a78a6787dcff667c4f70fd5d707267dee77a901c334b361d599b2",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:55:48",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka37.jpg",
+      "sha256": "d45f64c9b46c3fa6106073f637f30553f6bd57155e997809f7d69f54c965778d",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:55:51",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "cordana9.jpg",
+      "sha256": "ba361501fbbc038a947cc1649fb1101f9ff1aa73408e214dcb432263c468a411",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 11:56:20",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "cordana16.jpg",
+      "sha256": "9ba029f43c96a689422a7c7be67fde8ac1de577ab39942385b0b9acbe5f0ede2",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 11:56:30",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "cordana43.jpg",
+      "sha256": "4e3879a118cf8d3c0423efbcac5f396a0cc3aa0d7dc1ad409511dfd72dfd59e9",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 11:56:32",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka38.jpg",
+      "sha256": "7ada51f46a9d373c3d9189a8a0890c0f96abc38a28ce6a47b738de47ea0cdad3",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:57:00",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka39.jpg",
+      "sha256": "879ecf979d28310b5c4da0c8351a54de6b0034060f9469ca24365ba064e6f51f",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:57:03",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka40.jpg",
+      "sha256": "2eceeb139b426a3c955d43c1f0a171d212a06a2e19aee853485e13189da15ad5",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:57:10",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka41.jpg",
+      "sha256": "ae17b6432f32b297f83ddd8414021b9969c81b40883983cfb555baaa994e0373",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:57:13",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka42.jpg",
+      "sha256": "92dc541b8adba6dc4b6c80b7621b9df4d5b069e5f453f086b7c4b11f4f7aefff",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:57:20",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "pestalotiopsis99.jpg",
+      "sha256": "40b1335df27083394a7220b18274266c179b2fafbc788ac53fd1679cee61891f",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 11:57:27",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "sigatoka43.jpg",
+      "sha256": "a581c8de08de4cf5324d7fd19c4667dc020da1474ebb8a4b7b3dc74f5fffe7bf",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 11:57:53",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "fresh16.jpg",
+      "sha256": "374bae2a393ef7adc8c3191242ddeafc0ac4676ff365691bf6b08324520e6aa1",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:58:05",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "fresh17.jpg",
+      "sha256": "0456601478ffda4c9dad6868d92a61730da38a0ce49af3861f4fdb26bb36551c",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:58:11",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "fresh18.jpg",
+      "sha256": "37a36106187107fa5103e9ed5a1ff8e0aed9de3c083c62cd2514e339caa35597",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:58:22",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "fresh19.jpg",
+      "sha256": "728b847b80bba8b989255f94a6b9419f1cc6f7c0c621201d2bf2345e629f8357",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:58:30",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "fresh20.jpg",
+      "sha256": "02324595437b34f6e943b5adbd398292f56d59e199ce7ea00f0f3499570271c1",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:58:35",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "fresh21.jpg",
+      "sha256": "5ed7a27b2d88082a51c2e7052abfb5d27f0466229d244fbd806efb20d0621a61",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 11:58:43",
+      "block": "bd/2023-10-17T11:53:09"
+    },
+    {
+      "file": "fresh22.jpg",
+      "sha256": "861849707858c81b33a96772e5f755d48b9e0446e1bc411b4e9e21065afe7f45",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:06:00",
+      "block": "bd/2023-10-17T12:06:00"
+    },
+    {
+      "file": "fresh23.jpg",
+      "sha256": "34360a98441282038349554814e52714ef836a50f82c3cf2519977df847679b0",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:06:04",
+      "block": "bd/2023-10-17T12:06:00"
+    },
+    {
+      "file": "fresh24.jpg",
+      "sha256": "c092431033462580d8a1657f3941c7566f74fc0ea4d03d9dfcf3ba71d201f886",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:06:13",
+      "block": "bd/2023-10-17T12:06:00"
+    },
+    {
+      "file": "fresh25.jpg",
+      "sha256": "b5b6a8455c68568fd0e37f4092651d9d3122dae5190bfed8ad66b2b2aabadff3",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:06:19",
+      "block": "bd/2023-10-17T12:06:00"
+    },
+    {
+      "file": "fresh27.jpg",
+      "sha256": "c66a5a55faea1bc1419c15910af52532aeafd87462ac44ec5b20c0aa6c044af9",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:06:34",
+      "block": "bd/2023-10-17T12:06:00"
+    },
+    {
+      "file": "fresh28.jpg",
+      "sha256": "ccc9578817d21000d55908f18ff187c5a0768fa343d7e28ba1f9d8d8165a7f47",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:06:41",
+      "block": "bd/2023-10-17T12:06:00"
+    },
+    {
+      "file": "fresh29.jpg",
+      "sha256": "d58775d9af3ad424d73b083cba33c3f6d1cfada432049d6585818b580cfc53a6",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:06:56",
+      "block": "bd/2023-10-17T12:06:00"
+    },
+    {
+      "file": "fresh30.jpg",
+      "sha256": "9b7db1203846d212f27aa0c7e0d49df53965fb3173fae6bf4751523e0f697193",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:06:59",
+      "block": "bd/2023-10-17T12:06:00"
+    },
+    {
+      "file": "fresh31.jpg",
+      "sha256": "5c5d676be330d55d3e2be43e0c52cd6adb81858930e311d83678c7ad4d365c17",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:07:02",
+      "block": "bd/2023-10-17T12:06:00"
+    },
+    {
+      "file": "pestalotiopsis105.jpg",
+      "sha256": "6be9bd040e9ba60763468bc7113db6c2bb63f1b022ad92c888477f19a95900cc",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 12:08:17",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "pestalotiopsis106.jpg",
+      "sha256": "fba10ef04e9916138b9a4649a34d9031302e05e98e5700b5e86360650dc8bb22",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 12:08:22",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "pestalotiopsis104.jpg",
+      "sha256": "c3141fe68776c73fe07b243a45f0ceccaffae50c4489f14e449a62a4b6f95311",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 12:08:30",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "pestalotiopsis103.jpg",
+      "sha256": "56e54f8ec0801ebfa52d417be7f4d9c4b5d83cbefd70838459dfbc65b6c52b7f",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 12:08:36",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka44.jpg",
+      "sha256": "b2d3d998b1d9c0ca49d40130dda937455084c305e7857e6d1fd9c6f1a80dc008",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:09:07",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka45.jpg",
+      "sha256": "443a8cd7e08f88dc4a527ba48080105cf5aa00b92cec3247a829f9929b3aba14",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:09:10",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka46.jpg",
+      "sha256": "1f1930f6b37949308629962ad6cd725c7fcfde363a64d7e831f6adc33b3705e0",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:09:18",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka47.jpg",
+      "sha256": "4fe47a234d4ed0649b7de5d60adec4a711cb282a529f6923ddf08f116147e119",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:09:22",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka48.jpg",
+      "sha256": "d8350f9380dec28acdf4e9159f8768fb134a1e6622ef212da5bef7760af07a80",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:09:33",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka49.jpg",
+      "sha256": "5974b1b25d36e1943a79f8115ff577775f624dadece234d85e5c9a6505d31fce",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:09:40",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana49.jpg",
+      "sha256": "7aae8d4667d527abf6e1b590f699dc3fd79c6e0cd8ddab3121574cd6b2d8c4af",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:10:11",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana25.jpg",
+      "sha256": "a478fa41d0ed11324f9b4d264d8f313a3bddbbeb797c150aa5591468e6e05900",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:10:16",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana59.jpg",
+      "sha256": "3ed1b5fb9d03fc2079715f95d80937fdd25e86f5876f304163a6ce5f12480096",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:10:22",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana41.jpg",
+      "sha256": "edd89b61830280a6ab9429b0a06e3ee27fdf07d0f8a524583a9c9435bfad7a26",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:10:30",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana42.jpg",
+      "sha256": "6528b57f56a40d0f655c2b59132080b879a176989d0f030d7f906f63e2421e3b",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:11:00",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana58.jpg",
+      "sha256": "55be5f4ea689faa43054a0acfa74bf593cb8821ab2f90810b13b21ab00af4c32",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:11:09",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana14.jpg",
+      "sha256": "8b997587ee1457ad487b7336243333d441d8d0817fb7ebf9b03967ca84c137c4",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:11:14",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka50.jpg",
+      "sha256": "23ffcd36db4e1a9416a48f520e3de1da66b1c7ca9ff29728babcf512477f39f7",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:12:12",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka51.jpg",
+      "sha256": "1530d89cf52aa10baadb72a6e6386a4155b442dae89c96f5de8a7c13c97e605d",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:12:23",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka52.jpg",
+      "sha256": "b05ea4be7364b6f180e2eb5ea14db2720d1c6a8c9a0a9367856c88988cb62427",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:12:29",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka53.jpg",
+      "sha256": "2213c093dc2fac204b04f503b2b9b337f7a3aec773741eeb957678f378909332",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:12:41",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka54.jpg",
+      "sha256": "88c5edb966416c7f04e1059149903848879eb29ab55106131b815fcaf9c85b67",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:12:52",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka55.jpg",
+      "sha256": "50f00ac2f3ccf4a3d3b2b46f5b940afd63f869788b0fbdbb50a743daaaab501c",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:13:03",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka56.jpg",
+      "sha256": "958506f1a3303d3c8bcc1d5d818106acbfd08e1c19300adf8ebeaebbc4f04459",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:13:08",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka57.jpg",
+      "sha256": "ed2f4b4ba0c449ed98102f254c4e242c1b13ba799bcee2e83c4875df64b41ee1",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:13:14",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka58.jpg",
+      "sha256": "9f391c58e964261ac80fd1ed43efd294c8a0cce0f2ed3021b8421e7a044270cc",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:13:26",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "fresh32.jpg",
+      "sha256": "d6aeff1c800f3db4a9de31f0225c2118b999054dd84d07ae0e1a08e5730b5394",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:13:39",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "fresh33.jpg",
+      "sha256": "2a788cfb545df8ca967b5170f78d461756a16fd58a9a9c4ee429f0a1b42774a5",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:13:44",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "fresh34.jpg",
+      "sha256": "57b69f824f16f0be265eace591b9e0f93bc9f4619e51ef25ee7bf6912e051906",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:13:47",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "fresh35.jpg",
+      "sha256": "5b400a4be2dcac14672f77778bb244901c7dd0a8a8832af2c01e8966bd57718c",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:13:50",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka59.jpg",
+      "sha256": "916fc63e6ffaf57dbfe969cdc45ec590adc7bef0f9604f62fd98b299ba7c7f8f",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:14:33",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka60.jpg",
+      "sha256": "713a09efd97a2d529fbf94f0ed094a58a651440225990aca6904f790632b0a1c",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:14:41",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka61.jpg",
+      "sha256": "ca5cac457f20a96886fe16c30537b4b05ee6980d3bc3b7814cca0d55f3a693c9",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:15:14",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka62.jpg",
+      "sha256": "2a8cad1271ea31e39cdd48bb13838956a9bec176be5343613ccbe06cdc49e73c",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:15:18",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana3.jpg",
+      "sha256": "ab20e35c5e05b41147ceef563e626837ab6e300483e1e326703e9c70121d8939",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:15:21",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka63.jpg",
+      "sha256": "382e89b600d08acc7006d32532364a4c7b3abb4ffcc3b2ade8efae64ab75a508",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:15:30",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka64.jpg",
+      "sha256": "f3665bc958c291dc2534ce1d0fb0358a4a3c5b06d9b3dcb142e8d3ddc2ca679b",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:15:38",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka65.jpg",
+      "sha256": "48f3d9c6b99f6d8dd9f559cdce82aff6d5cb13486620a4e6c93b545685613378",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:15:40",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana19.jpg",
+      "sha256": "109d2beb9b7338cc430607df11ec83eb5ffc1546c294dcebedbb79f21357c718",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:15:47",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana12.jpg",
+      "sha256": "17dbbcc3e5d4c689fabb9aa9c501dbaa10c0ac03c4494738f51dc55d2d0430bf",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:15:52",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "pestalotiopsis107.jpg",
+      "sha256": "fcb3ccee98e79fa223e2de8f3bd59f2218de3e8969f9db543170a3f608a7a417",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-17 12:16:12",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana2.jpg",
+      "sha256": "3b9e341d6495606dd6ee60ed52f6ac50a999a538d0206682a98876681f06d0c3",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:16:40",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka66.jpg",
+      "sha256": "9d90bcc1d7c2b6693a1a48dcfd72e71d048cb0f69d3a3436839f8e23a2a37d5f",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:16:46",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka67.jpg",
+      "sha256": "23f54e4358aa4bcfcf02537787cbf413ddf930e0ce77d76dfaf94c4821ea36ce",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:17:14",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka68.jpg",
+      "sha256": "90a173967f763dc7165f121c84007dbd64fe683eca855758da0dad9a499d0ab1",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:17:22",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana13.jpg",
+      "sha256": "50bfc59483d2d2a107e1f547b34785e4b5d7a1176d092b2d0571e9a43ccfe641",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:17:47",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana10.jpg",
+      "sha256": "43acab6697cb63019538f96b6bb81fdd8f8c5463d8efae7d7579a57a8f4319e5",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:17:55",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana11.jpg",
+      "sha256": "c7ef4adcfe36361fb8024fc2c355163744261f6278e770fc5c774c770c9ea79d",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:18:10",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana15.jpg",
+      "sha256": "cebd7c965bf9dd9bdbcd529f2dfc185d3bc6920d7b66a468a09df9e592525cd9",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:18:18",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana22.jpg",
+      "sha256": "9f8580c2a2a65b21c874ab90b02e6f9b79c0b33238b5f1df0addb646a9891261",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:18:23",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana18.jpg",
+      "sha256": "7607b6bc34cbd8a7008ab7204e7808041db8d983aadb618243ec406ba4151b0f",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:18:38",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana23.jpg",
+      "sha256": "3c1afce0f69e413144d330d3a01ff5f529a71c678df7d7a1c074636a63a8cb3c",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:18:43",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana17.jpg",
+      "sha256": "5b4be2db7786c9833c597b14f8e3bdd9cc7bec2497509bf062208e7ced80c6ca",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:18:48",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana21.jpg",
+      "sha256": "905099bc44bee08ed9256b2d5cd7ddc83f3cd6bfe265e1d6bd4aed7137596c04",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:18:55",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana24.jpg",
+      "sha256": "fac7cd101b9dcc1b5d5a3a6fc294d60594e61f939ad017d043048997813ddff2",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:19:03",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka69.jpg",
+      "sha256": "00832d87ddad78b57446eb010184e38cc263eb4d83f55ef66b2188727c0f50ef",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:19:27",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "sigatoka70.jpg",
+      "sha256": "e307d20bb17821530201d93009ad362cfbf2269cc6aefe7e8e4c87d1220667f0",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-17 12:19:32",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "fresh36.jpg",
+      "sha256": "944fc5ba6626661761bfc2c967ba451c381e4ce661e26b6f27a4a58e234400c5",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:20:17",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "fresh37.jpg",
+      "sha256": "54133baa964ad2cef4f126bc4bda42ce655e296a61266857bb5494bf9b37e747",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:20:30",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "fresh38.jpg",
+      "sha256": "28f879a665898ab33ecd69c88af563644cba2602eb5c0744a8c07fa0ded7cb78",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:20:33",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "fresh39.jpg",
+      "sha256": "9a916ba87a5e6719b0e8c16908eb34a5d80d7752f36ed0e3edd6b7f17ab7b970",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:20:52",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "cordana5.jpg",
+      "sha256": "d258bb1d83c58b996d90d2628d573603ac9e4e16e56b8f3a9507d324a2fee53d",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-17 12:21:19",
+      "block": "bd/2023-10-17T12:08:17"
+    },
+    {
+      "file": "fresh40.jpg",
+      "sha256": "ed5dcc58c9c6149fd3c5f9538baf28709135bdcaa020646a5c8ade68f868e38b",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:23:43",
+      "block": "bd/2023-10-17T12:23:43"
+    },
+    {
+      "file": "fresh41.jpg",
+      "sha256": "334fa15291a063147d4d57a4de9caf143ada607c9f5e22d9ba922d5d15a7726e",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:23:51",
+      "block": "bd/2023-10-17T12:23:43"
+    },
+    {
+      "file": "fresh42.jpg",
+      "sha256": "fdc8a7c676a06131fb09bb7c22ee015a02db4c45e61d4f3db581a9752f5ab5e1",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:24:11",
+      "block": "bd/2023-10-17T12:23:43"
+    },
+    {
+      "file": "fresh43.jpg",
+      "sha256": "13ea9c7d9ceb13b0a768ac2de6b3e393d14d89310980dbc36f44399dfcf8984e",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:24:19",
+      "block": "bd/2023-10-17T12:23:43"
+    },
+    {
+      "file": "fresh44.jpg",
+      "sha256": "0e95db8a78eb50965d5de71358cd0dd0dd8ccd0d3a986d00235311b7be7ebb4a",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:24:21",
+      "block": "bd/2023-10-17T12:23:43"
+    },
+    {
+      "file": "fresh45.jpg",
+      "sha256": "d3a232b1ce53328fda2a14dbbbae4d126d46d8cd93cad3423e4790b7b94bb591",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:24:58",
+      "block": "bd/2023-10-17T12:23:43"
+    },
+    {
+      "file": "fresh46.jpg",
+      "sha256": "ffc619b921a9043ae065686180038565c4c16abcfea54f10d2a71d311b066062",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:25:05",
+      "block": "bd/2023-10-17T12:23:43"
+    },
+    {
+      "file": "fresh47.jpg",
+      "sha256": "852465faf8958c4234e4f19641f346b65e2b0b21acd2444ca59bce9c90f81fe5",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:25:24",
+      "block": "bd/2023-10-17T12:23:43"
+    },
+    {
+      "file": "fresh48.jpg",
+      "sha256": "6fa237c0c803d9623b86f530860e7f7c9797114e095a107ce6028ec1398a1119",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-17 12:25:54",
+      "block": "bd/2023-10-17T12:23:43"
+    },
+    {
+      "file": "sigatoka71.jpg",
+      "sha256": "5ecc21ef8e05de7789a2442d3c424eb00e3e6eb7620d1b96bca5c18983dd00f7",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-22 14:51:06",
+      "block": "bd/2023-10-22T14:51:06"
+    },
+    {
+      "file": "sigatoka72.jpg",
+      "sha256": "cd0ebe634d1dcd3e5e2e4fb302d30ac1c79720f59c3c0bdf04a7b39d2597be1b",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-22 14:51:49",
+      "block": "bd/2023-10-22T14:51:06"
+    },
+    {
+      "file": "sigatoka73.jpg",
+      "sha256": "fdd9a1b59fc1d1a542aacf6163b39f26284eb32aa31d6e8e87c89d9b0c1ad668",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-22 14:52:26",
+      "block": "bd/2023-10-22T14:51:06"
+    },
+    {
+      "file": "fresh49.jpg",
+      "sha256": "3b2bb87e5a6033dd317cf5dd9ec8080a12329e5badd55e8b4260385e8a61d704",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 14:55:12",
+      "block": "bd/2023-10-22T14:55:12"
+    },
+    {
+      "file": "fresh51.jpg",
+      "sha256": "46a19205b55349a400f09b17719316ef00679924d2bcefda8a18309bcf5dfd26",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 14:55:39",
+      "block": "bd/2023-10-22T14:55:12"
+    },
+    {
+      "file": "fresh52.jpg",
+      "sha256": "6b63077140640bfae5f9621220ec0f0cee092f9e753dcd8b04fa75185f4eecb3",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 14:55:45",
+      "block": "bd/2023-10-22T14:55:12"
+    },
+    {
+      "file": "fresh53.jpg",
+      "sha256": "7c665436632385dd5ef9c100df9567374a4042f8a04374185379af151a5dfb0e",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 14:56:12",
+      "block": "bd/2023-10-22T14:55:12"
+    },
+    {
+      "file": "fresh54.jpg",
+      "sha256": "55be7585ecf2dcb4ecd28a8aba8e4e7d022b6836bbfee193a298dd9b8f613b27",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 14:57:15",
+      "block": "bd/2023-10-22T14:57:15"
+    },
+    {
+      "file": "fresh55.jpg",
+      "sha256": "5bb8dd8501290aa32a34f073b9df135b5c715bd9059abdd41c46de962d92b9c7",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 14:57:29",
+      "block": "bd/2023-10-22T14:57:15"
+    },
+    {
+      "file": "fresh56.jpg",
+      "sha256": "ca937e1efe209ac4af455693a9e13a300074378d70225a64d11b65c145253c96",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 14:57:44",
+      "block": "bd/2023-10-22T14:57:15"
+    },
+    {
+      "file": "fresh57.jpg",
+      "sha256": "aea1b9ccb7feecb4adb24f5ff38deb867232886134e6b19049ff76036b0959ce",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 14:58:36",
+      "block": "bd/2023-10-22T14:57:15"
+    },
+    {
+      "file": "fresh58.jpg",
+      "sha256": "4f15a3f86b7591c3166dbd2eb3def74f6a9f33a9b74c67e1ef892f9b82a01473",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:02:28",
+      "block": "bd/2023-10-22T15:02:28"
+    },
+    {
+      "file": "fresh59.jpg",
+      "sha256": "4a8f23d429a575c357d1a0fb32f41ec38b1729378760a348e85b20b253043f1f",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:02:37",
+      "block": "bd/2023-10-22T15:02:28"
+    },
+    {
+      "file": "fresh60.jpg",
+      "sha256": "87f3825553dbe96de609f2f7600ec0d121becdf290b11cc418c8546e56584c2a",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:03:06",
+      "block": "bd/2023-10-22T15:02:28"
+    },
+    {
+      "file": "fresh61.jpg",
+      "sha256": "4a4af5adb780987e5cd2008a3cb146df593784d05a67a81094ad7adfabe02ada",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:03:13",
+      "block": "bd/2023-10-22T15:02:28"
+    },
+    {
+      "file": "fresh62.jpg",
+      "sha256": "12bfeac6dff8a404e81b079feb98e9cb52569acb30ed035af3f453c4d1d6a9cd",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:03:23",
+      "block": "bd/2023-10-22T15:02:28"
+    },
+    {
+      "file": "cordana57.jpg",
+      "sha256": "2dd0f5d63758a39850d91cc1c6945f5c00a34a7397dcc482cefcb0a6082276d6",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:04:43",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana20.jpg",
+      "sha256": "c8cbbe4cf7e2483b2974b18dfe0719a174ac021a885d31f417828df8aa8f287c",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:04:50",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana39.jpg",
+      "sha256": "869f5b9939574f2549cc392eb2097287888bd37d653311d84b90dd6a3096d349",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:05:01",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana40.jpg",
+      "sha256": "8bed2615ede6eaa5a1d561fdded9f60fd42005b6bf540f3da84c2cdc4a129054",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:05:12",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana56.jpg",
+      "sha256": "59c599ecaef6eaa1421d58012f9494c9897a9c4ef0d5868591c64fa2d9b2837d",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:05:22",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana55.jpg",
+      "sha256": "bbea546cedd535a99cc58ccbe40b5a22b19dbd9bcdf40e608baa5c2588d6faba",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:05:40",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana31.jpg",
+      "sha256": "a9db287550d89091c5b082fa6bba77baac881f884ba17e7ad32203278ce7b901",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:05:48",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana54.jpg",
+      "sha256": "2b70a3ac4a8c5c75a233a4f04c4642549825a3765de62e3e0c98b0dfd5852d70",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:05:53",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana33.jpg",
+      "sha256": "4140b51491baf505c6ec2ef85b4e5e456990bf1f5d687c0fc90a2b30bb5d9e98",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:06:01",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana53.jpg",
+      "sha256": "495a0ca7d539081d1624787a4bc3f698e8f223baa7d055dacbe130b689a4722a",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:06:23",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "sigatoka74.jpg",
+      "sha256": "8dce1a7115240f54410ed02fee77ff244d03049a87145cb26b5af1d6bb2d4730",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-22 15:06:38",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "sigatoka75.jpg",
+      "sha256": "ef7e548e5281d304fe88ca4cdddcd50fef3068fa1384cb81d4f54673c375fb3d",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-22 15:06:51",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "sigatoka76.jpg",
+      "sha256": "75fbea86285905a83bb4ea2b5e4987c59a439e569ad074a906ccc40a8e3d4b43",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-22 15:06:56",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "sigatoka77.jpg",
+      "sha256": "33e7726fc2971a8c3581a7256cca48f02dec0e0fe920a56307d6579e50c5c1c6",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-22 15:07:06",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana27.jpg",
+      "sha256": "8ac3410fe9d364efe85228188dac0557f4a94ba0986f77fac02717c21b1d1291",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:07:24",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana28.jpg",
+      "sha256": "ed88963a6b4bfed1ef4352af6001c74d8e04f6eee4190de9b9b0487049bb2561",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:08:06",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana4.jpg",
+      "sha256": "e36327fae63d4b62c80c4c0223087e1d68ef12189939ee7a347dfc1076f31c25",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:08:15",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana26.jpg",
+      "sha256": "088216dc7e5faf58831e8c2b1ad8a5f9a1b2732140dee18dca68630fe0319cf9",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:08:29",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana29.jpg",
+      "sha256": "6ac9dd622010278c2c40e918235b8ac515822d1bd6a22331bf52d19883ba99eb",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:08:43",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana51.jpg",
+      "sha256": "26c3f774b462a443fcaf39bb8ab2d67e9e6325995eb028322065dd6abae0e81d",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:08:50",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana30.jpg",
+      "sha256": "57517c207dfd652770b44c1f2555eda1230d6a1e4f87988f09f3ec4da44d2bf9",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:08:53",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana52.jpg",
+      "sha256": "ed8f79db8f11e2a9ea10e9ba0617bba36d4e93f57d11d8b1460bb005d98b4124",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:09:00",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana50.jpg",
+      "sha256": "ca8fd78f10983615751f7632fbe6f79914c732545c62d3f3846156d041313680",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:09:23",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "sigatoka78.jpg",
+      "sha256": "fe86ded100f05fae4daf3f60981fb84df83eed0cdb054521debf1c4454ea7335",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-22 15:09:31",
+      "block": "bd/2023-10-22T15:04:43"
+    },
+    {
+      "file": "cordana46.jpg",
+      "sha256": "b78d8f977f0a6750d10f9751802c5613dfa9181ebb4e683680934fda4fe6311d",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:16:56",
+      "block": "bd/2023-10-22T15:16:56"
+    },
+    {
+      "file": "sigatoka79.jpg",
+      "sha256": "c8f124b908383cb922207915242251aee1f1c9bb9b525b1342b737e4ce725925",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-22 15:17:12",
+      "block": "bd/2023-10-22T15:16:56"
+    },
+    {
+      "file": "sigatoka80.jpg",
+      "sha256": "8987f2cdd8d41e983938a2d5a41840bee225a4070d54ac12833a7ebb7c8f7e47",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-22 15:17:18",
+      "block": "bd/2023-10-22T15:16:56"
+    },
+    {
+      "file": "cordana47.jpg",
+      "sha256": "0e42354704ec97d1a49b135137986529fdde95214ea51392850743e7d68230f6",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-22 15:17:29",
+      "block": "bd/2023-10-22T15:16:56"
+    },
+    {
+      "file": "sigatoka81.jpg",
+      "sha256": "671c769f6cb7dcbfefabb64be94b6d10f2bb6abdec6ec78ca5431e1943c65cb3",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-22 15:17:45",
+      "block": "bd/2023-10-22T15:16:56"
+    },
+    {
+      "file": "fresh63.jpg",
+      "sha256": "6735c7fac85cc59c52916dfd21d708925c79ce88fc046d49618cfa4ea2d61c76",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:19:02",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh64.jpg",
+      "sha256": "f77249767372da775ce1b39317c8bee1d8bfcdb1b4553020cf633e811986d7d1",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:19:27",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh65.jpg",
+      "sha256": "9e6b2dd9cd3966bf79e6fb251cdf69e399b67874f2e94fa3f678b6bffa784420",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:19:36",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh66.jpg",
+      "sha256": "169f63b08e502a2d2ed93092ffb04dde458d5b6ed2999853acbfcf97b27437e4",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:19:54",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh67.jpg",
+      "sha256": "0dd7068cb5ff41aaa75fd2f8543701e13e79458a857d934b2ebc016a24bcb870",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:20:15",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh68.jpg",
+      "sha256": "3ef6691db552438771cca338d77251283750338e538cbc7dbc0e80111c652aa3",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:20:21",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh69.jpg",
+      "sha256": "7f6cf6147ffc77c982084f711e995ffc1923ee5c05ad1bf1164c497f98c2acc1",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:20:33",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh70.jpg",
+      "sha256": "6610814255901762460ae77c0024bc097048da6d763c78b7a130bcd35cc9bb28",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:20:43",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh71.jpg",
+      "sha256": "a0949b19e9767913c519034db8479058c273ccd7c6b21a590801cf7da4318d13",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:20:49",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh72.jpg",
+      "sha256": "723cd6ffc7efc88b724123d376389ccc8f2642c0441141cc2df7d6a53c05b25c",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:21:16",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh73.jpg",
+      "sha256": "17b76c0744e9350ea69f67630b0be8d97a713f2d26b17dd06f6d8efb00f7615d",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:21:21",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh74.jpg",
+      "sha256": "18ad41c6785400ad5beb9377e3f41cff811c7726ae55f35843fe6639730c9947",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:21:29",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh75.jpg",
+      "sha256": "d20a481d10555264739fa1b9e2826778a00cdfa0c5ecf2644a66c104379c8961",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:21:41",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh76.jpg",
+      "sha256": "272f3964e885b7774bbc12335d0bcae9f725b03791e26089f7c91d8b58a06df0",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:21:56",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh77.jpg",
+      "sha256": "49cd0118ba26fa3c7c3331a17cb43a38625763306a687763917cc5a4db4d07a9",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:22:10",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh78.jpg",
+      "sha256": "c914fe2e5406e3ad3dddc5a5e6518d6dab7918c5f97e81e08947cc3739c9ae5d",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:22:32",
+      "block": "bd/2023-10-22T15:19:02"
+    },
+    {
+      "file": "fresh79.jpg",
+      "sha256": "95ab29fab962d6d7ab220c57d07c9b7312c6ec4aa94d1642500829ef06c97bf2",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:24:30",
+      "block": "bd/2023-10-22T15:24:30"
+    },
+    {
+      "file": "fresh80.jpg",
+      "sha256": "ed211727d8c29e2d901ab032f41270a863b89d9606551e3ae16580baba9c8b96",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:24:36",
+      "block": "bd/2023-10-22T15:24:30"
+    },
+    {
+      "file": "fresh81.jpg",
+      "sha256": "b29f8818343d33f891889f1a636a6850d7980e106d4fa94dc6560acefcbff3f2",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:24:50",
+      "block": "bd/2023-10-22T15:24:30"
+    },
+    {
+      "file": "fresh82.jpg",
+      "sha256": "d74f649254279538f721f665478d8dfd26c1c63a0c9b141b9aed8ad0bf88b8f1",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:25:01",
+      "block": "bd/2023-10-22T15:24:30"
+    },
+    {
+      "file": "fresh83.jpg",
+      "sha256": "5cd6a0a0032f61131018017a3944bc75163cf4a567b3a25563d0dc3d83f88018",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:25:20",
+      "block": "bd/2023-10-22T15:24:30"
+    },
+    {
+      "file": "fresh84.jpg",
+      "sha256": "108841093b91a3250f79df97b9144d49a2e561e768b5cba1008821e99a43ee7e",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:29:44",
+      "block": "bd/2023-10-22T15:29:44"
+    },
+    {
+      "file": "fresh85.jpg",
+      "sha256": "8c36c983215234817fe6d0efdd01203b5552a226f8c5e20a04948f15b8339705",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:30:14",
+      "block": "bd/2023-10-22T15:29:44"
+    },
+    {
+      "file": "fresh86.jpg",
+      "sha256": "1607e3fc6d380ce5036b8b36c435ce46ebf4e9d93de292e521e32ab14d70e4cc",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:30:25",
+      "block": "bd/2023-10-22T15:29:44"
+    },
+    {
+      "file": "fresh87.jpg",
+      "sha256": "dbce27c9ad43f9bbefef2f2170a3677b5a37db1e5ec848b9b0b0975200d1667c",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:30:31",
+      "block": "bd/2023-10-22T15:29:44"
+    },
+    {
+      "file": "fresh88.jpg",
+      "sha256": "e6b54c149d70c696fce91c905f32c1aad0a01935b02dc924ca079d4a8dbd0f25",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:30:35",
+      "block": "bd/2023-10-22T15:29:44"
+    },
+    {
+      "file": "fresh90.jpg",
+      "sha256": "99f0ab84ca4f9c3507a18e078cd18733551096883523d7e9a5e99423e251ad68",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:32:57",
+      "block": "bd/2023-10-22T15:32:57"
+    },
+    {
+      "file": "fresh91.jpg",
+      "sha256": "2f6ef8ecdc8f02c41c2c8ba57e4495e5153e51f7386e19983bfdeffe46c66fdc",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:33:32",
+      "block": "bd/2023-10-22T15:32:57"
+    },
+    {
+      "file": "fresh92.jpg",
+      "sha256": "732ce9cca10bac414685a0429a5dea828539ed0959cca26a37ca065893e73b0d",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:40:27",
+      "block": "bd/2023-10-22T15:40:27"
+    },
+    {
+      "file": "fresh93.jpg",
+      "sha256": "989776a429dde8d5857e66d7dbac5aad73c823cce82b72d8146bd7ac318e7f72",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-22 15:40:35",
+      "block": "bd/2023-10-22T15:40:27"
+    },
+    {
+      "file": "sigatoka82.jpg",
+      "sha256": "543aeaa96a1d30bc94dbdcca24475ced334e9e2844b33f6d5bbdfaffa1ba6af8",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-25 10:52:17",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis108.jpg",
+      "sha256": "a7b0a986f41639bec43ad041baed12a67424d7c5135c474eb2682777758ffcbd",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:52:28",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis117.jpg",
+      "sha256": "3394c32d63c3f1e06d84154e5fca32c7816f7b6528eaffeb17e7d5c2e943007c",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:52:32",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis109.jpg",
+      "sha256": "2af85986d159da90e0fdd168fe573b2deee30a79d0da38f729225a9af6fa8a43",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:52:50",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis110.jpg",
+      "sha256": "2d61a62ecdd6d25698fe25722ac3c6d39cf4f64ff79cbab5e75004ff11aaf993",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:52:57",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis112.jpg",
+      "sha256": "d7c556a4aca22b9e82501391e959903961abcdb355ccb8b40e26edb65a56daf4",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:53:02",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis111.jpg",
+      "sha256": "e577695667f99046abdff04453a0a5ee51d4649d9aa60f24da814d901fe407d0",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:53:10",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis1.jpg",
+      "sha256": "192cdab3fb9903a9e3bc0758672299a522ba1d09d32299e4e583a10c2748fb42",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:53:18",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis115.jpg",
+      "sha256": "b39a65955e8ba801ba05df38abab54c39d8d1f6424ced7910bc9def572ba0bac",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:53:33",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis114.jpg",
+      "sha256": "061044b71a11b05373107337b41c58a6f42d7bd930b40556735075309a4c3add",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:53:46",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis2.jpg",
+      "sha256": "5f947019e86c184b24646d3d7ec598e4061b8e3b6d202db3c3284133b255bd4c",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:54:09",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis3.jpg",
+      "sha256": "29172e5565fabc8d83c1daa584c2617e2f250f9255c05cadfa23b581d6e17403",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:54:17",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis4.jpg",
+      "sha256": "95b71c20131e0fc9a8fbd390e905cec500c0681d25045b30a567f21d35906ea0",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:54:23",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis5.jpg",
+      "sha256": "ef7878b5720e075ddeeb714508c314ee90a08fc4e5b8a4c0039f437a2231d333",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:54:40",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis6.jpg",
+      "sha256": "2ad7081dbc66c2cb2b3adf699c6725c5d380c26b8c2304ba80b71a7f5c9cdd3b",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:54:58",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis7.jpg",
+      "sha256": "68be158c10819d33e7d9ab461eba8edc7d15da09e03f746e91bddf62f93c5aaf",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:55:08",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis8.jpg",
+      "sha256": "28ada500458be23688475a466f1cff00a40e7c0a7fb53b100662e0a19b1cff3e",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:55:30",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis9.jpg",
+      "sha256": "ac5b86842d5bf5bf071feb062869a37e98e20bcce7049459484e4fd3604c26da",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:55:49",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis10.jpg",
+      "sha256": "4adb5fe7f6b33bef2285405ffd365464b89328eab60fc82532a18c0257f60fbe",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:55:53",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis11.jpg",
+      "sha256": "a063a325f33eacc1ded45b63adca5a9db1aaa600f67fee064364af520fbe0356",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:56:03",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis12.jpg",
+      "sha256": "4f6abc4d120ffa8ccc3a0e2f9cafc66b808f156fe55c6646129ef15d55e20dbf",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:56:11",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis13.jpg",
+      "sha256": "2e731c6bd08f6504cc1ecb5dc10fa0455d3515b83a46d5df10237ca42ccb24a5",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:56:15",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis14.jpg",
+      "sha256": "c9d6f1f93b92577229e2d793dbe5e6d8c1411ed642d176f2c45e45898e412617",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:56:21",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis15.jpg",
+      "sha256": "a536a8950a34fdd5f3b3fe9eb20aed1b3b01a00892ec5a98f7fe17b70a804ce2",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:56:28",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis16.jpg",
+      "sha256": "95aa9db29d54b1496feee09507038db684c7af95e3e829f31f7c8f82a27ef6bf",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:56:39",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis17.jpg",
+      "sha256": "390ebdcfd0f19aa8c1428f5b29353461315fbf4afe6a7b9969f6c2e801589537",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:56:45",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis18.jpg",
+      "sha256": "c4275a89c1789d92ada372e331690cebadf597ff9ecbf1108420a06107993cf7",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:56:52",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis19.jpg",
+      "sha256": "4fd6ef0c7178a6150a86ade2533552b82147987acbbe1b31014f4013e0690370",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:56:56",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis94.jpg",
+      "sha256": "f5ee5c7612f2a37180db2ccd683a65df236fe65dafdd5cdfb240e9fbe10eda8f",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:57:03",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis20.jpg",
+      "sha256": "d858913fa9916d77edc27c6b4a8b9190d7c118bc930e8268db69e200d97f3642",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:57:08",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis95.jpg",
+      "sha256": "0462d720848bd546a0b5ce8538c57047c669f03e62b53e23691844c7b8c4c598",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:57:14",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis21.jpg",
+      "sha256": "ed3b88fab2157de0e67ed7fe66ddd2de624064cd2ba4d8dfdfd77f6eb58b3a46",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:57:22",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis22.jpg",
+      "sha256": "354a59572e54bce5680af0ca0b5e6d95f6cb797be2c968c5fa35c137fb44f21f",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:57:34",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis23.jpg",
+      "sha256": "c6cf11a78a213a4cfc0dced76b8db6f17e3c097cd803d1a32bd442d6c68a4561",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:57:40",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis24.jpg",
+      "sha256": "c1b28490c06ec7cfe70a27851c66a111812b43d9945d4faef9232789b6fbdd4a",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:57:44",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis116.jpg",
+      "sha256": "dc8f17c6539bbb8bb26c8a98c5818692d05862bdae352bc1e8746ca9ca7cb198",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:57:54",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis86.jpg",
+      "sha256": "b1b37854af28e161294114ccb58c1e5dbc4f3b1b186733d6a6a9e1b7b118df5a",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:58:18",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis79.jpg",
+      "sha256": "df45707f965bdb4b73203882dc1c77e19dd24783298fbbfe4134008fba96bde2",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:58:32",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis83.jpg",
+      "sha256": "d8596dcfe7e223b6d8269b1325e968c3ebba82fd3536668a403e3182a872f339",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:58:39",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis89.jpg",
+      "sha256": "cb301dba0b094357adfd99fd26c675280b30df57f19c26964802a7ba84e9cdf0",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:58:49",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis84.jpg",
+      "sha256": "39f6088cb71963920c13b179376d281dcec5bc0ad19399205f0b2c302d19beb5",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:59:00",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis87.jpg",
+      "sha256": "724f0e26b58b79b903ecd01f2917951165bbd3cf477fc9fcef00b464701fb8c7",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 10:59:06",
+      "block": "bd/2023-10-25T10:52:17"
+    },
+    {
+      "file": "pestalotiopsis58.jpg",
+      "sha256": "62d75c5f7ae2f86ac37b97c6b61b9cff293fcf9b1401e800d1c98961cc72ae85",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:00:16",
+      "block": "bd/2023-10-25T11:00:16"
+    },
+    {
+      "file": "pestalotiopsis47.jpg",
+      "sha256": "423fe986b3693c552d963d5a9ebdc9f4b11f09d75594dc9a188038740cac41f4",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:00:24",
+      "block": "bd/2023-10-25T11:00:16"
+    },
+    {
+      "file": "pestalotiopsis88.jpg",
+      "sha256": "7ae78d32b3231b93ef67f8cb8505050e36befd1a90eec946089ebe2a0e656156",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:00:29",
+      "block": "bd/2023-10-25T11:00:16"
+    },
+    {
+      "file": "pestalotiopsis85.jpg",
+      "sha256": "3295da8d538dc2885d1ab7b934f598696df85937f75168583b46d1708aa71fd4",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:00:41",
+      "block": "bd/2023-10-25T11:00:16"
+    },
+    {
+      "file": "pestalotiopsis102.jpg",
+      "sha256": "7c5518f67b1fd8a3c11b11cc176704a2e11fc153f6260b9870fba75f6331705b",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:01:00",
+      "block": "bd/2023-10-25T11:00:16"
+    },
+    {
+      "file": "pestalotiopsis80.jpg",
+      "sha256": "b4c9a0efa234d61e096dbfd13d994a3919b5432764bb7b0d63e496bced3a9deb",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:03:03",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis34.jpg",
+      "sha256": "bde092aa6c56c3d0ecbffbedd9a91547f42ce12b235a6eafbbb036238c0e7052",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:03:08",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis113.jpg",
+      "sha256": "1a667ba242e684cfed72d4e79b6f113b6d80cb10ac52d654996df82a4f4545a4",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:03:30",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis33.jpg",
+      "sha256": "9d1cd90e99e7102fe668c56f957529edd9e5ce5fc5ef1d9226285c205e666d2f",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:03:37",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis26.jpg",
+      "sha256": "5ba630cd9bf608bbf1f88ee92f5085391055e75f4df737c7996b984d1dea342e",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:03:52",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis32.jpg",
+      "sha256": "077f2f9e5450e42880ca0afac4a903d7d9eee2acf8311f01e50cf89c1bc11188",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:04:12",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis27.jpg",
+      "sha256": "b39655d48abaf7dc1a34be0cc432cdb00c880afd5e59625fa88c6fe2e1c3cd3e",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:04:18",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis31.jpg",
+      "sha256": "0798388202fa5d4bcf2880fb58c5270bf60d147a4b53991f2ebcec3d54e7d350",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:04:33",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis28.jpg",
+      "sha256": "df668f60fc75886243d81dea9478585b716cfe315d07cb1bfb71b4c2891d3670",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:04:37",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis30.jpg",
+      "sha256": "be6445f3e906722c12b7a0cc3234b2c02c84a3669a7a728a553caf6b49b72b7b",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:04:45",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis29.jpg",
+      "sha256": "2263a932df007be8a29a14833a4c1aaba4362f75e4606fa3bac48d03a47d4892",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:04:54",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis49.jpg",
+      "sha256": "6546176de5ba57ffe0b4122e753ed1e55a2d9672c41286ac73ed0c41cda953f7",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:05:00",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis46.jpg",
+      "sha256": "95b58f4ec07646aed591633fafe809fdd8d19170db94fe7f4bd03c2a1eaa883c",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:05:43",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis45.jpg",
+      "sha256": "3818170a1ce559aa4a73af3512b66ceb5a709e8bcb9ea3a4621fbde17dc4c1cb",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:05:56",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis44.jpg",
+      "sha256": "4a8fb8f66065fb7f2088bfc929eff4dddf305891b55436bd33a3be4399f9afc9",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:06:09",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis42.jpg",
+      "sha256": "ab841049e475f960a2134752004d7ae9aa8996624a65395f4e6189dc0ac0128f",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:06:14",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis75.jpg",
+      "sha256": "28120fe9d7ea2f3b999b44e59ecb178ea9f9fa254503d1ec3271e53898871eaf",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:06:32",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis50.jpg",
+      "sha256": "e964f5a954dfc887e10368364ea0863e6e01ac1683b13b228b0c263e7f78fadd",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:06:42",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis91.jpg",
+      "sha256": "66aa393b8a6a3855619d63c2c64dabccf256a8cdb364a5ac7703034795d14eb7",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:06:46",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "pestalotiopsis57.jpg",
+      "sha256": "acf70b1b3d3a4662522441db2d7db5441184fa81bb6efd14af57ea44d92ff78e",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:07:00",
+      "block": "bd/2023-10-25T11:03:03"
+    },
+    {
+      "file": "sigatoka83.jpg",
+      "sha256": "9568b70cbadecb16e8e775f7afbcd793fce607ab4e284d119593e08320989fef",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-25 11:12:17",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "sigatoka84.jpg",
+      "sha256": "10579081cbb49c9e796119c6aa15739c27da31d85b9dce6cbcb6b9e950c1a55f",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-25 11:12:27",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "sigatoka85.jpg",
+      "sha256": "3b400c251a4fe6e7ce5f8f7cd86a1806e298113ad9dee58eb945322afe5ec513",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-25 11:12:32",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "sigatoka86.jpg",
+      "sha256": "28aba44893bfd634c14a05b67204be51b9c477f469c1289e86425f436aa53b19",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-25 11:12:49",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis51.jpg",
+      "sha256": "4b26d7978cda414e78b4e7ca6ec7ed3598abccd850afd5b8af232c4b84353bed",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:13:38",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis67.jpg",
+      "sha256": "557ef29acb539b850525079964ae5406e1642bdc4970828f34b64b810f080e30",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:13:54",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis48.jpg",
+      "sha256": "aeee070f31330898a640abe94c9f7cb7d0459dcc0e35b98329fb69d62f5c8cdb",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:13:58",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis52.jpg",
+      "sha256": "31b0dd1b4308aab772d1ec9b295384bf7a7e204a344acaee266e060c0a14de28",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:14:03",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis59.jpg",
+      "sha256": "fe14ca5e09f9b2eefd3dda9f43f20ca7d5ca2da0e29d77e16d7816574c40cb6d",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:14:08",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis61.jpg",
+      "sha256": "c3e4529de042b7778857592e71bb368156a6b4270e6367807a514f5cb0f1237c",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:14:11",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis71.jpg",
+      "sha256": "f5f71a2cd3285bbc78e9a637af17dd8f7625f627c25bea5d1b02ebc91e8dfd16",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:14:24",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis62.jpg",
+      "sha256": "2d1eca469fece13d258574614ea95f7d5229dd87d0f852e41a535233794e0954",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:14:46",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis68.jpg",
+      "sha256": "f37145a7918770104d68f64a4458e562c7c9429d2bad5272d264a06a07b480fe",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:14:58",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis43.jpg",
+      "sha256": "387ee9c9c2f4ab2be7c1b8769215b7977ce006ff79b2208b3868536254115504",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:15:07",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis63.jpg",
+      "sha256": "0e3835ce18811479d59556cdef217d013365bf243a34fcb18ef1f880a95e30f7",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:15:13",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis74.jpg",
+      "sha256": "b7b0bd06b47918607c44b22c299a2b8324a724d6701584a3ac0ec24960967d69",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:15:21",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis64.jpg",
+      "sha256": "ea31f35dd72dace2e2c4175f48c1f5e7a331d70d24018f56adf16d114efd6d6c",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:15:23",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis70.jpg",
+      "sha256": "83654b43734107b95c4671e0ffec22904824bdd40b387da8bfb71d08a6e894dd",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:15:26",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis65.jpg",
+      "sha256": "5a85af406518eec23736b8f33b03acdd8e7ff527561d65a69029dda8af70165c",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:15:45",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis72.jpg",
+      "sha256": "cec720086737089fa460946c7d4097c62dedf8e279b8f725c552ff9fbc6fe717",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:15:48",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis77.jpg",
+      "sha256": "a783d525de9c766f30e141473fe9986174279e190c3b7053e85a30d6bb570414",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:15:54",
+      "block": "bd/2023-10-25T11:12:17"
+    },
+    {
+      "file": "pestalotiopsis73.jpg",
+      "sha256": "103ec8391f36ac47ee0915ecba8503afce3d592b4d491160f9c67b1afee73436",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:17:47",
+      "block": "bd/2023-10-25T11:17:47"
+    },
+    {
+      "file": "sigatoka87.jpg",
+      "sha256": "b6221d11db6d4a55d495ec4405e785773a736f5660d81eb2752fc30fbbe6d18a",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-25 11:18:13",
+      "block": "bd/2023-10-25T11:17:47"
+    },
+    {
+      "file": "sigatoka88.jpg",
+      "sha256": "30b055bc90093a9f632842e9ab4088c31a78d859a79d7323e2bb215f56f87d37",
+      "sourceLabel": "sigatoka",
+      "label": "damaged",
+      "time": "2023-10-25 11:18:29",
+      "block": "bd/2023-10-25T11:17:47"
+    },
+    {
+      "file": "pestalotiopsis66.jpg",
+      "sha256": "7f08e7cd660f052c678e5f5a3db84393f7ce8279d60c2754f3a330c3923c9b44",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:18:59",
+      "block": "bd/2023-10-25T11:17:47"
+    },
+    {
+      "file": "pestalotiopsis55.jpg",
+      "sha256": "d3cdd68927d13d95e20326a4245228781623e8008da92a832388c2a626743543",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:19:05",
+      "block": "bd/2023-10-25T11:17:47"
+    },
+    {
+      "file": "pestalotiopsis35.jpg",
+      "sha256": "39ae1f7613c86167f0724080c4cbf25a9d3ebcbdb71e3dedc7ae8c4c953f3617",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:19:12",
+      "block": "bd/2023-10-25T11:17:47"
+    },
+    {
+      "file": "pestalotiopsis76.jpg",
+      "sha256": "1889d8b3644983cbbf6ec52fb462a6891d12e9af41e2eafd3574a80876d0eab1",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:19:20",
+      "block": "bd/2023-10-25T11:17:47"
+    },
+    {
+      "file": "pestalotiopsis37.jpg",
+      "sha256": "a1caa69e0ae53e6dfa8754621ddc0c05dd1de97db9e1a3f74f4f0e0bbc247f43",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:22:14",
+      "block": "bd/2023-10-25T11:22:14"
+    },
+    {
+      "file": "pestalotiopsis56.jpg",
+      "sha256": "8a1eba25140940fdfb29d2d6efa899c0168332be15293f7fd078c3de77fcb348",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:22:16",
+      "block": "bd/2023-10-25T11:22:14"
+    },
+    {
+      "file": "pestalotiopsis60.jpg",
+      "sha256": "2896086bee85855b4166df0bf95990f8dd8806eca41bf02d5c6b4c3ce52edb2d",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:22:20",
+      "block": "bd/2023-10-25T11:22:14"
+    },
+    {
+      "file": "pestalotiopsis38.jpg",
+      "sha256": "d2a41ef3ab8eed3ce40200e4727f1a71d588f1c14634b3dbe21ecafd7f15bf21",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:22:23",
+      "block": "bd/2023-10-25T11:22:14"
+    },
+    {
+      "file": "pestalotiopsis54.jpg",
+      "sha256": "d08c728fc5e955c3e83941f3622b66235ee48003b6742215e08a0fafb9e62561",
+      "sourceLabel": "pestalotiopsis",
+      "label": "damaged",
+      "time": "2023-10-25 11:22:33",
+      "block": "bd/2023-10-25T11:22:14"
+    },
+    {
+      "file": "fresh94.jpg",
+      "sha256": "6cfb68e1b3e0bffee060dc928ca4a28ed8e7f9cc76fbaa669682434ec586164a",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:23:03",
+      "block": "bd/2023-10-25T11:22:14"
+    },
+    {
+      "file": "fresh95.jpg",
+      "sha256": "8bc173573c3216664ca952d0c82d2f01c73826f9e400354545fe796e0badc7d3",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:23:14",
+      "block": "bd/2023-10-25T11:22:14"
+    },
+    {
+      "file": "fresh96.jpg",
+      "sha256": "df25bcf9fcea13665744220cc2ce9e0300b9c1c13df9f4dced007f978d3636f1",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:33:54",
+      "block": "bd/2023-10-25T11:33:54"
+    },
+    {
+      "file": "fresh97.jpg",
+      "sha256": "6f7892fcfe58eb4db81ce33ffd7cdef2ac0e393d4cd2ac7eaa747d2b8478ace0",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:35:17",
+      "block": "bd/2023-10-25T11:35:17"
+    },
+    {
+      "file": "fresh98.jpg",
+      "sha256": "a95fb1e955bd6a57fbead9d4a9ef993304c74e25d11919b31fe1b136d7e59ff1",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:35:30",
+      "block": "bd/2023-10-25T11:35:17"
+    },
+    {
+      "file": "fresh99.jpg",
+      "sha256": "b52bffbb9724560ecdc6f76a5b963dea69de066f08af82f3de7a6405e5e29858",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:35:38",
+      "block": "bd/2023-10-25T11:35:17"
+    },
+    {
+      "file": "fresh100.jpg",
+      "sha256": "9ea83cf5dc04297d164a9bdab3bea658e1148853651dbcae054037bec533145f",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:35:47",
+      "block": "bd/2023-10-25T11:35:17"
+    },
+    {
+      "file": "fresh101.jpg",
+      "sha256": "983b4e541baa7edad417f1c9a7a968bae548739d5ff597bef69584f88354362c",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:35:52",
+      "block": "bd/2023-10-25T11:35:17"
+    },
+    {
+      "file": "fresh102.jpg",
+      "sha256": "ba76d825b4270bfcf5609ff3e59417a64bd5e390ba807c4ae48fff7c64472e34",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:37:06",
+      "block": "bd/2023-10-25T11:37:06"
+    },
+    {
+      "file": "fresh103.jpg",
+      "sha256": "122af841402cad81804baa346cdb95536476f46c36b00014c863472c1474b575",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:37:14",
+      "block": "bd/2023-10-25T11:37:06"
+    },
+    {
+      "file": "fresh104.jpg",
+      "sha256": "1f8a7f77c14e15a60db4cc56b8389526299c9224ce5df5f9d424fb1108b6f807",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:41:00",
+      "block": "bd/2023-10-25T11:41:00"
+    },
+    {
+      "file": "fresh105.jpg",
+      "sha256": "8042a3a5e627045a48d71ec58b6704f19fcfa3a6fb77a76e75a62028f037d5d1",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:43:31",
+      "block": "bd/2023-10-25T11:43:31"
+    },
+    {
+      "file": "fresh106.jpg",
+      "sha256": "3b635e9b28974062fcae4b205ebd32647f59edd77dbd8e7d8193515ec960baa0",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:44:07",
+      "block": "bd/2023-10-25T11:43:31"
+    },
+    {
+      "file": "fresh107.jpg",
+      "sha256": "f19a9edd1dda5b9f2309b6f083181b6a6b5acac1f1078d101623ab5fd3b56213",
+      "sourceLabel": "fresh",
+      "label": "healthy",
+      "time": "2023-10-25 11:45:17",
+      "block": "bd/2023-10-25T11:45:17"
+    },
+    {
+      "file": "cordana48.jpg",
+      "sha256": "4acb924ae904314ceec13c3fd3fe5356cf79d5456af21be6844dc5460ae3b3a5",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-25 11:45:25",
+      "block": "bd/2023-10-25T11:45:17"
+    },
+    {
+      "file": "cordana45.jpg",
+      "sha256": "8b839c508303bb2f647a1e692090ab39734bbacf97d5ff0c42d47c1675bba7ce",
+      "sourceLabel": "cordana",
+      "label": "damaged",
+      "time": "2023-10-25 11:45:33",
+      "block": "bd/2023-10-25T11:45:17"
+    }
+  ]
+}
