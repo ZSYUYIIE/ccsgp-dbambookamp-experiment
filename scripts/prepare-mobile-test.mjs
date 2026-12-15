@@ -1,0 +1,13 @@
+import fs from 'node:fs';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+const dir='mobile-test/',read=p=>JSON.parse(fs.readFileSync(p)),edit=(p,fn)=>fs.writeFileSync(dir+p,fn(fs.readFileSync(dir+p,'utf8')));
+const v2=read('results/cal/soft/v2-candidate.json'),siglip=read('results/cal/soft/sig-candidate.json');
+assert.deepEqual(v2.leaf,read('results/v2-weights.json').leaf);assert.deepEqual(siglip.leaf,read('lab/trained-heads.json').siglip.leaf);
+const sha=createHash('sha256').update(fs.readFileSync(dir+'models/mobilenet-v2.onnx')).digest('hex');
+v2.model={id:'mobilenet-v2-pooled-q8',revision:sha,dtype:'q8',url:'./models/mobilenet-v2.onnx',sha256:sha};
+fs.writeFileSync(dir+'trained-heads.json',JSON.stringify({mobile:v2,siglip}));
+const cfg=read('lab/prompts.json');cfg.model=v2.model;fs.writeFileSync(dir+'prompts.json',JSON.stringify(cfg));
+edit('checker.js',s=>s.replace('clip: 90','mobile: 2.6').replaceAll("key === 'clip'","key === 'mobile'").replace("config.model : config.compareModels[key]","config.model : config.compareModels[key]").replace("if (!window.caches || cfg.dtype !== 'q8') return false;","if (!window.caches || cfg.dtype !== 'q8') return false;\n  if (cfg.url) return !!await caches.match(new URL(cfg.url,location.href));").replace("const model = await loadVision({ key,","const model = await loadVision({ key, url:cfg.url, sha256:cfg.sha256,").replace('r.key === \'clip\' ? t(\'Trained\', \'Terlatih\') : \'\'',"t('Trained', 'Terlatih')").replace("r.key === 'clip' ? 'healthy/stressed conditional on leaf; not_leaf separate' : 'independent prompt scores'","'healthy/stressed conditional on leaf; not_leaf separate'"));
+edit('index.html',s=>s.replaceAll('value="clip"','value="mobile"').replace('Six crops','Six-crop test').replace('Six crops','Six-crop test').replace('checker.js?v=labels-20261214-1','checker.js?v=conservative-1').replace('style.css?v=trained-v3','style.css?v=conservative-1').replace('Previous trained version','Open backup version').replace('Versi terlatih sebelumnya','Buka versi cadangan'));
+edit('manifest.webmanifest',s=>s.replaceAll('Cek Daun · Lab','Cek Daun · Field Test').replaceAll('Cek Daun Lab','Cek Daun Test'));
+edit('sw.js',s=>s.replaceAll('cek-daun-lab-','cek-daun-mobile-test-').replace('checker.js?v=labels-20261214-1','checker.js?v=conservative-1').replace('style.css?v=trained-v3','style.css?v=conservative-1').replace("'./vision.js',","'./vision.js', './mobile.js',"));
+console.log('Prepared conservative candidates',sha);

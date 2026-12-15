@@ -14,3 +14,6 @@ data/labels.fetched.csv
 
 # Public model experiments
 data/multicrop/
+
+# Candidate confirmation photos for add-banana-papaya-heads (never committed, D-12)
+data/bp2-confirm/

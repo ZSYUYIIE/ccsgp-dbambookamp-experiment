@@ -1,0 +1,11 @@
+{
+  "config": "1a477809ac0f067c2c2a2a4cd0c91a01b3fc521ea717a5bdbe6eaf5afed52ab7",
+  "lockedAt": "2026-12-15T06:08:08.859Z",
+  "amendments": [
+    {
+      "date": "2026-12-15",
+      "config": "c3b1c9209413800b7e94bc2a97ae80a54ac268c9e8a290338039871804224002",
+      "reason": "Before any head was fitted (task 3.1/3.2), selection block only; gate, confirmation minimums, diagnostic and bootstrap unchanged. (1) selection.sources.papaya: removed the placeholder 'papaya-orchard-bangladesh', which is the same collection as Project-AgML/papaya_leaf_disease_classification_bangladesh, so papaya has 3 sources and banana 4. (2) selection.reportOnly.papaya: the Agri-Vision4 fold (atkiyamaisha/multi-crop-leaf-disease-dataset) is held out and reported but does not drive the minimax choice or the temperature, because its photos are cut-outs seen on black (docs/results/banana-papaya-background.md); its photos are still used as they are in the other folds and the final refit, never the background-test composites. (3) selection._weighting and _scoring write down how perSource weighting, held-out scoring and temperature are defined."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../app/icons/icon-192.png">
+  <title>Cek Daun · Six crops</title>
+  <link rel="icon" href="../app/icons/icon-192.png">
+  <link rel="stylesheet" href="style.css?v=trained-v3">
+  <script type="importmap">
+    { "imports": { "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js" } }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" stroke="none" d="M19 34Q0 32 2 12Q18 13 19 28L8 18L19 34M21 33Q16 7 39 3Q42 26 24 31L34 10Z"/></svg>
+      Cek Daun
+    </div>
+    <button id="tips"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01"/></svg><span data-id="Tips foto">Photo tips</span></button>
+    <button id="lang" aria-label="Language / Bahasa"><b>EN</b> / ID</button>
+  </header>
+  <main>
+    <section>
+      <h1 data-id="Periksa daun">Check leaves</h1>
+      <span class="preview-label" data-id="Enam tanaman">Six crops</span>
+      <p data-id="Satu daun per foto. Pilih satu jenis tanaman untuk setiap kelompok foto.">Use one leaf per photo and one plant type per batch.</p>
+      <fieldset id="choices">
+        <legend data-id="Tanaman">Plant</legend>
+        <div class="plants">
+          <label><input type="radio" name="plant" value="coffee" checked><span data-id="Kopi">Coffee</span></label>
+          <label><input type="radio" name="plant" value="tomato"><span data-id="Tomat">Tomato</span></label>
+          <label><input type="radio" name="plant" value="chili"><span data-id="Cabai">Chili</span></label>
+          <label><input type="radio" name="plant" value="mango"><span data-id="Mangga">Mango</span></label>
+          <label><input type="radio" name="plant" value="guava"><span data-id="Jambu biji">Guava</span></label>
+          <label><input type="radio" name="plant" value="citrus"><span data-id="Jeruk">Citrus</span></label>
+        </div>
+        <label for="mode" data-id="Jenis pemeriksaan">Check type</label>
+        <select id="mode">
+          <option value="clip" data-id="Cek cepat">Quick check</option>
+          <option value="siglip" data-id="Cek mendalam">Detailed check</option>
+        </select>
+        <button id="setup" hidden></button>
+        <progress hidden id="progress" aria-label="Download / Unduhan"></progress>
+        <div role="status" id="status"></div>
+        <fieldset id="photos" disabled>
+        <div class="actions">
+          <button id="camera"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg><span data-id="Ambil foto">Take photo</span></button>
+          <button id="gallery"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m5 20 10-10 6 6"/></svg><span data-id="Pilih foto">Choose photo</span></button>
+        </div>
+        <button id="batch"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="15" height="14" rx="2"/><path d="M3 7v12q0 2 2 2h12M7 15l6-6 7 7"/></svg><span data-id="Pilih banyak foto">Batch photos</span></button>
+        <input hidden type="file" id="multiple" accept="image/*" multiple>
+        <input hidden type="file" id="capture" accept="image/*" capture="environment">
+        <input hidden type="file" id="files" accept="image/*">
+        </fieldset>
+      </fieldset>
+    </section>
+    <figure>
+      <img id="plant" src="../trained/coffee.jpg" alt="">
+      <figcaption><span id="number">Fig. 01</span><i id="caption">Coffee</i></figcaption>
+    </figure>
+  </main>
+  <section id="results" hidden>
+    <h2 data-id="Skor kecocokan">Match scores</h2>
+    <div id="list"></div>
+    <button id="export" data-id="Unduh CSV">Download CSV</button>
+  </section>
+  <footer>D’Bamboo Kamp <a href="../trained/" data-id="Versi terlatih sebelumnya">Previous trained version</a><button id="install" hidden data-id="Pasang aplikasi">Install app</button></footer>
+  <dialog id="cameraDialog" aria-labelledby="cameraTitle">
+    <h2 id="cameraTitle" data-id="Foto daun">Photograph a leaf</h2>
+    <video id="cameraVideo" autoplay muted playsinline></video>
+    <p role="status" id="cameraStatus"></p>
+    <div class="actions">
+      <button id="captureFrame" disabled data-id="Ambil foto">Capture photo</button>
+      <button id="closeCamera" data-id="Batal">Cancel</button>
+    </div>
+  </dialog>
+  <dialog id="tipsDialog" aria-labelledby="tipTitle">
+    <h2 id="tipTitle" data-id="Tips foto">Photo tips</h2>
+    <ul>
+      <li data-id="Foto bagian atas satu daun dari jarak 15–30 cm.">Photograph one leaf from above, about 15–30 cm away.</li>
+      <li data-id="Gunakan cahaya terang tanpa sinar matahari langsung.">Use bright, indirect light.</li>
+      <li data-id="Ketuk daun di layar agar kamera fokus.">Tap the leaf on screen to focus.</li>
+    </ul>
+    <form method="dialog"><button data-id="Tutup">Close</button></form>
+  </dialog>
+  <script type="module" src="checker.js?v=labels-20261214-1"></script>
+</body>
+</html>
+
+

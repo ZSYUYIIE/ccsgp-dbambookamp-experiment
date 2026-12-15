@@ -1,0 +1,23 @@
+{
+  "url": "https://zsyuyiie.github.io/ccsgp-dbambookamp-experiment/mobile-test/",
+  "status": "Ready to check",
+  "cards": [
+    "Other plants · Detailed check · Trained · pineapple-f58af432af1e477ba24749d80959504550ea0ae315f54a27a8052a2331412fba.jpgLeaf conditionHealthy2%Stressed or damaged98%Photo matchNot a leaf0.2%",
+    "Other plants · Detailed check · Trained · pineapple-ace1c44487077b95124b90bbf9cc3c67127bd5a7535422eb849475b1cc735200.jpgLeaf conditionHealthy84.2%Stressed or damaged15.8%Photo matchNot a leaf<0.1%",
+    "Other plants · Detailed check · Trained · papaya-2b36364b92fdfed9c63879bf2b415b1beb8ed2b9d08e8efb265d1aba48deca96.jpgLeaf conditionHealthy11.5%Stressed or damaged88.5%Photo matchNot a leaf0.6%",
+    "Other plants · Detailed check · Trained · papaya-8ae4c23b80d1e7c8ff79e515fe791ebd68190bae842dda7af193db125f700452.jpgLeaf conditionHealthy19.2%Stressed or damaged80.8%Photo matchNot a leaf<0.1%",
+    "Other plants · Detailed check · Trained · mango-7c1518bc6dce635d146ca832a5cd76b4b67014c33a430a9add565837b8169a59.jpgLeaf conditionHealthy3.8%Stressed or damaged96.2%Photo matchNot a leaf<0.1%",
+    "Other plants · Detailed check · Trained · mango-3551b3ccc33cb0774ea01e62431685fdba2a2e800918d9213549a77795fb30ee.jpgLeaf conditionHealthy97.7%Stressed or damaged2.3%Photo matchNot a leaf<0.1%",
+    "Other plants · Detailed check · Trained · guava-9e2d999a438d4dc3a1ccdafa1a02c99cbf3716717dcd7b5c75376c194444fba2.jpgLeaf conditionHealthy38.6%Stressed or damaged61.4%Photo matchNot a leaf<0.1%",
+    "Other plants · Detailed check · Trained · guava-cf5df267131383187bdb3d2c59a8718e37ac3103ae6612e9ee5fd113a75116e9.jpgLeaf conditionHealthy54.3%Stressed or damaged45.7%Photo matchNot a leaf<0.1%",
+    "Other plants · Detailed check · Trained · cucumber-4ab34cdf3e765ab1629ed66b4d683a8d5bd014b8b7e8f2f3edd4cfab45101031.jpgLeaf conditionHealthy0.1%Stressed or damaged99.9%Photo matchNot a leaf<0.1%",
+    "Other plants · Detailed check · Trained · cucumber-healthy-3004.jpgLeaf conditionHealthy99.4%Stressed or damaged0.6%Photo matchNot a leaf<0.1%",
+    "Other plants · Detailed check · Trained · chili-421c0a7b6d0ee1c34e3d78f1685b6d95113fb2f1091919efaab45f1156a4e428.jpgLeaf conditionHealthy42.2%Stressed or damaged57.8%Photo matchNot a leaf<0.1%",
+    "Other plants · Detailed check · Trained · chili-68d49968602df15aad408dc2b20231992a941064ef1801e79e399ad8ceee8381.jpgLeaf conditionHealthy88.5%Stressed or damaged11.5%Photo matchNot a leaf<0.1%",
+    "Other plants · Detailed check · Trained · cassava-extra-67.jpgLeaf conditionHealthy4.2%Stressed or damaged95.8%Photo matchNot a leaf<0.1%",
+    "Other plants · Detailed check · Trained · cassava-bc52dd634277c4a34a2d6210994a9a5e2ab6d33bb4a3a8963410e00ca6c15a02.jpgLeaf conditionHealthy99.9%Stressed or damaged0.1%Photo matchNot a leaf<0.1%",
+    "Other plants · Detailed check · Trained · banana-a77b6cbdf6fae1676369dea1e1ea675e4c2400c9e43bd535fdfd9395cb48cbaa.jpgTake a higher resolution photo with your camera.",
+    "Other plants · Detailed check · Trained · banana-fa88d374b9cf5e059fad4a2fe406feae4c49cbf4803083ec521d3c75ee22557c.jpgTake a higher resolution photo with your camera."
+  ],
+  "note": "Public app with current SigLIP Other plants. First healthy and first damaged image in manifest order per crop; 16 uploads, 14 probabilities, 2 banana low-resolution retakes."
+}

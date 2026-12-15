@@ -1,0 +1,1578 @@
+{
+  "_readme": "Leave-one-source-out fit for add-banana-papaya-heads (eval/bp2-fit.mjs). Per crop and model: every grid cell with each held-out source's Brier and AUC at temperature 1, the chosen cell (lowest worst-source Brier over the deciding folds), the pooled-Brier choice for comparison only, the temperature fitted on the chosen cell's pooled out-of-fold logits, and the final refit on all development sources.",
+  "rules": {
+    "l2": [
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "weighting": [
+      "perPhoto",
+      "perSource"
+    ],
+    "weightingDefinition": "Plain logistic regression on the frozen features (standardised with the training mean and spread; loss = weighted mean log-loss + l2/2 * |w|^2, bias not penalised). perPhoto: every training photo weighs the same. perSource: every source in that fit's training set (the sources left after removing the held-out one) has the same total weight, shared equally by its photos.",
+    "scoring": "Held-out Brier and AUC per left-out source, at temperature 1, over that source's photos (each photo counts once). The chosen setting has the lowest maximum Brier over the folds not listed in reportOnly. Temperature: one positive scalar minimising log-loss of the chosen setting's pooled out-of-fold logits from those same folds; then the head is refitted on every development source, reportOnly ones included, with photos as they are (never the diagnostic composites).",
+    "reportOnly": {
+      "_readme": "Agri-Vision4 papaya photos are cut-outs that both models saw on black, which is not phone-like (docs/results/banana-papaya-background.md). Its fold is reported for information only.",
+      "papaya": [
+        "atkiyamaisha/multi-crop-leaf-disease-dataset"
+      ]
+    }
+  },
+  "agriVision4": "Papaya fold atkiyamaisha/multi-crop-leaf-disease-dataset (Agri-Vision4) is held out and reported but does not drive the choice or the temperature: its photos are cut-outs both models saw on black, not phone-like (docs/results/banana-papaya-background.md). Its photos are used as they are in the other folds' training and in the final refit; the background-test composites are never used.",
+  "heads": {
+    "v2-banana": {
+      "model": "MobileNetV2 (Quick check)",
+      "crop": "banana",
+      "sources": [
+        "Project-AgML/BananaLSD_leaf_disease_classification",
+        "Project-AgML/banana_disease_classification_tanzania",
+        "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+        "Project-AgML/banana_leaf_disease_classification"
+      ],
+      "deciding": [
+        "Project-AgML/BananaLSD_leaf_disease_classification",
+        "Project-AgML/banana_disease_classification_tanzania",
+        "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+        "Project-AgML/banana_leaf_disease_classification"
+      ],
+      "reportOnly": [],
+      "n": {
+        "photos": 706,
+        "healthy": 321,
+        "damaged": 385
+      },
+      "grid": [
+        {
+          "l2": 0.01,
+          "weighting": "perPhoto",
+          "maxBrier": 0.2286753833450551,
+          "pooledBrier": 0.1118012536088018,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.16486555337486786,
+              "auc": 0.874375,
+              "steps": 62,
+              "gradNorm": 9.018146573941072e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.05626736556980199,
+              "auc": 0.981845238095238,
+              "steps": 74,
+              "gradNorm": 8.862354309346033e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.05384308471955372,
+              "auc": 0.9847916666666666,
+              "steps": 89,
+              "gradNorm": 9.101876075142973e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.2286753833450551,
+              "auc": 0.8033136094674557,
+              "steps": 63,
+              "gradNorm": 8.968520468882155e-7
+            }
+          }
+        },
+        {
+          "l2": 0.01,
+          "weighting": "perSource",
+          "maxBrier": 0.23247689879775413,
+          "pooledBrier": 0.11449283822290322,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.17029261366966994,
+              "auc": 0.87171875,
+              "steps": 72,
+              "gradNorm": 7.485648074443397e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.05848958903506288,
+              "auc": 0.9805059523809524,
+              "steps": 89,
+              "gradNorm": 8.799874273247919e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.054454004518097385,
+              "auc": 0.9847916666666666,
+              "steps": 93,
+              "gradNorm": 8.680226986654835e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.23247689879775413,
+              "auc": 0.8007100591715977,
+              "steps": 72,
+              "gradNorm": 8.818578582081515e-7
+            }
+          }
+        },
+        {
+          "l2": 0.1,
+          "weighting": "perPhoto",
+          "maxBrier": 0.2155740879232636,
+          "pooledBrier": 0.09966656511265314,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.13769906659568937,
+              "auc": 0.89140625,
+              "steps": 56,
+              "gradNorm": 9.27220437399138e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.050651002226576675,
+              "auc": 0.9825892857142857,
+              "steps": 61,
+              "gradNorm": 8.975912127524119e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.047473068718004385,
+              "auc": 0.9884027777777777,
+              "steps": 54,
+              "gradNorm": 9.211942201580939e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.2155740879232636,
+              "auc": 0.7952662721893491,
+              "steps": 52,
+              "gradNorm": 9.953393159681265e-7
+            }
+          }
+        },
+        {
+          "l2": 0.1,
+          "weighting": "perSource",
+          "maxBrier": 0.2202961363712584,
+          "pooledBrier": 0.10217282633432324,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.1416743314268784,
+              "auc": 0.88640625,
+              "steps": 58,
+              "gradNorm": 9.291524843054394e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.052470387496143564,
+              "auc": 0.9806547619047619,
+              "steps": 62,
+              "gradNorm": 9.540741534701427e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.048303485150611704,
+              "auc": 0.988125,
+              "steps": 60,
+              "gradNorm": 9.800072615571756e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.2202961363712584,
+              "auc": 0.7936094674556213,
+              "steps": 49,
+              "gradNorm": 7.423008262287817e-7
+            }
+          }
+        },
+        {
+          "l2": 1,
+          "weighting": "perPhoto",
+          "maxBrier": 0.23052878665254706,
+          "pooledBrier": 0.10081075882475304,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.12555986244764852,
+              "auc": 0.92328125,
+              "steps": 25,
+              "gradNorm": 9.282245477750694e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.05948988518611809,
+              "auc": 0.9830357142857142,
+              "steps": 28,
+              "gradNorm": 8.624618976667021e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.04434939867109992,
+              "auc": 0.9915972222222222,
+              "steps": 27,
+              "gradNorm": 8.96589705593631e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.23052878665254706,
+              "auc": 0.7749112426035503,
+              "steps": 27,
+              "gradNorm": 2.409170755107407e-7
+            }
+          }
+        },
+        {
+          "l2": 1,
+          "weighting": "perSource",
+          "maxBrier": 0.2350175604426597,
+          "pooledBrier": 0.10264669525597031,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.1269739744833403,
+              "auc": 0.91765625,
+              "steps": 29,
+              "gradNorm": 8.861969457873453e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.061624335908469316,
+              "auc": 0.9808035714285714,
+              "steps": 30,
+              "gradNorm": 8.788590538073032e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.04481068731643425,
+              "auc": 0.9922222222222222,
+              "steps": 31,
+              "gradNorm": 8.669583734537135e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.2350175604426597,
+              "auc": 0.7692307692307693,
+              "steps": 27,
+              "gradNorm": 8.66072847031134e-7
+            }
+          }
+        },
+        {
+          "l2": 10,
+          "weighting": "perPhoto",
+          "maxBrier": 0.2478845628890002,
+          "pooledBrier": 0.14267565423006093,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.16268282233305267,
+              "auc": 0.94140625,
+              "steps": 18,
+              "gradNorm": 5.338511502429186e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.11504028859935352,
+              "auc": 0.971577380952381,
+              "steps": 16,
+              "gradNorm": 9.942017852328495e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.09261531810032642,
+              "auc": 0.9907638888888889,
+              "steps": 19,
+              "gradNorm": 2.3296136261120916e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.2478845628890002,
+              "auc": 0.736094674556213,
+              "steps": 17,
+              "gradNorm": 4.834671626917499e-7
+            }
+          }
+        },
+        {
+          "l2": 10,
+          "weighting": "perSource",
+          "maxBrier": 0.2498624597909998,
+          "pooledBrier": 0.14550897071695545,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.16456352018735332,
+              "auc": 0.941875,
+              "steps": 19,
+              "gradNorm": 8.373597245423398e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.12183422210624711,
+              "auc": 0.9709821428571429,
+              "steps": 19,
+              "gradNorm": 6.364457148657562e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.09364261346943561,
+              "auc": 0.9911805555555555,
+              "steps": 20,
+              "gradNorm": 5.905269970448816e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.2498624597909998,
+              "auc": 0.730887573964497,
+              "steps": 17,
+              "gradNorm": 9.650071805315435e-7
+            }
+          }
+        }
+      ],
+      "chosen": {
+        "cell": 2,
+        "l2": 0.1,
+        "weighting": "perPhoto",
+        "maxBrier": 0.2155740879232636,
+        "pooledBrier": 0.09966656511265314
+      },
+      "pooledChoice": {
+        "cell": 2,
+        "l2": 0.1,
+        "weighting": "perPhoto",
+        "maxBrier": 0.2155740879232636,
+        "pooledBrier": 0.09966656511265314,
+        "sameAsChosen": true
+      },
+      "temperature": 1.249681492062252,
+      "chosenFoldsAtTemperature": {
+        "Project-AgML/BananaLSD_leaf_disease_classification": {
+          "n": 176,
+          "healthy": 56,
+          "damaged": 120,
+          "brier": 0.05150421640283613,
+          "auc": 0.9825892857142857
+        },
+        "Project-AgML/banana_disease_classification_tanzania": {
+          "n": 240,
+          "healthy": 120,
+          "damaged": 120,
+          "brier": 0.047197774392603906,
+          "auc": 0.9884027777777777
+        },
+        "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+          "n": 160,
+          "healthy": 80,
+          "damaged": 80,
+          "brier": 0.13551027984309533,
+          "auc": 0.89140625
+        },
+        "Project-AgML/banana_leaf_disease_classification": {
+          "n": 130,
+          "healthy": 65,
+          "damaged": 65,
+          "brier": 0.20518338040814388,
+          "auc": 0.7952662721893491
+        }
+      },
+      "final": {
+        "file": "lab/bp2/candidates/v2-banana.json",
+        "photos": 706,
+        "steps": 52,
+        "gradNorm": 7.032262696906302e-7
+      }
+    },
+    "v2-papaya": {
+      "model": "MobileNetV2 (Quick check)",
+      "crop": "papaya",
+      "sources": [
+        "Project-AgML/papaya_leaf_disease_detection",
+        "atkiyamaisha/multi-crop-leaf-disease-dataset",
+        "Project-AgML/papaya_leaf_disease_classification_bangladesh"
+      ],
+      "deciding": [
+        "Project-AgML/papaya_leaf_disease_detection",
+        "Project-AgML/papaya_leaf_disease_classification_bangladesh"
+      ],
+      "reportOnly": [
+        "atkiyamaisha/multi-crop-leaf-disease-dataset"
+      ],
+      "n": {
+        "photos": 469,
+        "healthy": 208,
+        "damaged": 261
+      },
+      "grid": [
+        {
+          "l2": 0.01,
+          "weighting": "perPhoto",
+          "maxBrier": 0.2805109005137482,
+          "pooledBrier": 0.21302589334294114,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.43165044443483475,
+              "auc": 0.627136021872864,
+              "steps": 71,
+              "gradNorm": 9.328896392144507e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.2805109005137482,
+              "auc": 0.7687015503875969,
+              "steps": 79,
+              "gradNorm": 8.971654803466514e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.08664487991397525,
+              "auc": 0.9324048913043478,
+              "steps": 79,
+              "gradNorm": 9.747208778252032e-7
+            }
+          }
+        },
+        {
+          "l2": 0.01,
+          "weighting": "perSource",
+          "maxBrier": 0.28298535406153724,
+          "pooledBrier": 0.21485570034794357,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.4337500541644836,
+              "auc": 0.6240601503759399,
+              "steps": 71,
+              "gradNorm": 9.506350677767586e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.28298535406153724,
+              "auc": 0.765891472868217,
+              "steps": 69,
+              "gradNorm": 8.173727936561336e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.08726743975703181,
+              "auc": 0.9330842391304348,
+              "steps": 77,
+              "gradNorm": 7.28486856199945e-7
+            }
+          }
+        },
+        {
+          "l2": 0.1,
+          "weighting": "perPhoto",
+          "maxBrier": 0.26410377774781335,
+          "pooledBrier": 0.20628064265015128,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.3606501711873388,
+              "auc": 0.6479835953520164,
+              "steps": 55,
+              "gradNorm": 7.289674392607548e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.26410377774781335,
+              "auc": 0.7574612403100776,
+              "steps": 54,
+              "gradNorm": 9.821666818015287e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.09799368055816592,
+              "auc": 0.9198369565217391,
+              "steps": 63,
+              "gradNorm": 9.97717719006488e-7
+            }
+          }
+        },
+        {
+          "l2": 0.1,
+          "weighting": "perSource",
+          "maxBrier": 0.2684649673297329,
+          "pooledBrier": 0.20883298667225095,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.3663438459084356,
+              "auc": 0.6484962406015038,
+              "steps": 47,
+              "gradNorm": 9.953141779091409e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.2684649673297329,
+              "auc": 0.7540697674418605,
+              "steps": 54,
+              "gradNorm": 6.657821354664269e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.09715855016823925,
+              "auc": 0.9201766304347826,
+              "steps": 67,
+              "gradNorm": 8.761378508588386e-7
+            }
+          }
+        },
+        {
+          "l2": 1,
+          "weighting": "perPhoto",
+          "maxBrier": 0.24958569694756141,
+          "pooledBrier": 0.2110378474830325,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.27101077616146874,
+              "auc": 0.7009569377990431,
+              "steps": 33,
+              "gradNorm": 0.0000013808057386753083
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.24958569694756141,
+              "auc": 0.7255813953488373,
+              "steps": 38,
+              "gradNorm": 6.98452344679648e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.13884823848582376,
+              "auc": 0.8882472826086957,
+              "steps": 36,
+              "gradNorm": 9.605789318279697e-7
+            }
+          }
+        },
+        {
+          "l2": 1,
+          "weighting": "perSource",
+          "maxBrier": 0.25661970391831324,
+          "pooledBrier": 0.21415670879732232,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.27732651383805706,
+              "auc": 0.7081339712918661,
+              "steps": 30,
+              "gradNorm": 8.718337599197424e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.25661970391831324,
+              "auc": 0.7191860465116279,
+              "steps": 35,
+              "gradNorm": 8.638321435902635e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.13463509975255744,
+              "auc": 0.8913043478260869,
+              "steps": 40,
+              "gradNorm": 8.674087690211799e-7
+            }
+          }
+        },
+        {
+          "l2": 10,
+          "weighting": "perPhoto",
+          "maxBrier": 0.2306853365632388,
+          "pooledBrier": 0.22493724712795704,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.2355700727876409,
+              "auc": 0.757177033492823,
+              "steps": 20,
+              "gradNorm": 4.94711861393898e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.2306853365632388,
+              "auc": 0.6953488372093023,
+              "steps": 20,
+              "gradNorm": 6.078507966909168e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.21417264327642938,
+              "auc": 0.7941576086956522,
+              "steps": 19,
+              "gradNorm": 3.041226742865198e-7
+            }
+          }
+        },
+        {
+          "l2": 10,
+          "weighting": "perSource",
+          "maxBrier": 0.2351110794428109,
+          "pooledBrier": 0.22739386416474833,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.24130016496100223,
+              "auc": 0.7742652084757348,
+              "steps": 20,
+              "gradNorm": 7.128855728851862e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.2351110794428109,
+              "auc": 0.6911821705426356,
+              "steps": 23,
+              "gradNorm": 8.648141582498476e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.21294162464401295,
+              "auc": 0.7934782608695652,
+              "steps": 19,
+              "gradNorm": 5.679647079766955e-7
+            }
+          }
+        }
+      ],
+      "chosen": {
+        "cell": 6,
+        "l2": 10,
+        "weighting": "perPhoto",
+        "maxBrier": 0.2306853365632388,
+        "pooledBrier": 0.22493724712795704
+      },
+      "pooledChoice": {
+        "cell": 2,
+        "l2": 0.1,
+        "weighting": "perPhoto",
+        "maxBrier": 0.26410377774781335,
+        "pooledBrier": 0.20628064265015128,
+        "sameAsChosen": false
+      },
+      "temperature": 1.2981517321735452,
+      "chosenFoldsAtTemperature": {
+        "Project-AgML/papaya_leaf_disease_detection": {
+          "n": 206,
+          "healthy": 86,
+          "damaged": 120,
+          "brier": 0.22591342951853535,
+          "auc": 0.6953488372093023
+        },
+        "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+          "n": 153,
+          "healthy": 76,
+          "damaged": 77,
+          "brier": 0.23419640452948595,
+          "auc": 0.757177033492823
+        },
+        "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+          "n": 110,
+          "healthy": 46,
+          "damaged": 64,
+          "brier": 0.21441300615567288,
+          "auc": 0.7941576086956522
+        }
+      },
+      "final": {
+        "file": "lab/bp2/candidates/v2-papaya.json",
+        "photos": 469,
+        "steps": 19,
+        "gradNorm": 6.682247157212022e-7
+      }
+    },
+    "sig-banana": {
+      "model": "SigLIP (Detailed check)",
+      "crop": "banana",
+      "sources": [
+        "Project-AgML/BananaLSD_leaf_disease_classification",
+        "Project-AgML/banana_disease_classification_tanzania",
+        "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+        "Project-AgML/banana_leaf_disease_classification"
+      ],
+      "deciding": [
+        "Project-AgML/BananaLSD_leaf_disease_classification",
+        "Project-AgML/banana_disease_classification_tanzania",
+        "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+        "Project-AgML/banana_leaf_disease_classification"
+      ],
+      "reportOnly": [],
+      "n": {
+        "photos": 706,
+        "healthy": 321,
+        "damaged": 385
+      },
+      "grid": [
+        {
+          "l2": 0.01,
+          "weighting": "perPhoto",
+          "maxBrier": 0.16516686123676264,
+          "pooledBrier": 0.07831143712583019,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.1575759237828036,
+              "auc": 0.873125,
+              "steps": 91,
+              "gradNorm": 6.914914105514975e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.02575352017079098,
+              "auc": 0.9979166666666667,
+              "steps": 106,
+              "gradNorm": 8.238192694542116e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.016964230394788275,
+              "auc": 1,
+              "steps": 115,
+              "gradNorm": 9.942302950846171e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.16516686123676264,
+              "auc": 0.8783431952662721,
+              "steps": 90,
+              "gradNorm": 7.245411458155662e-7
+            }
+          }
+        },
+        {
+          "l2": 0.01,
+          "weighting": "perSource",
+          "maxBrier": 0.16715666094207476,
+          "pooledBrier": 0.08011313603188855,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.16520886084318206,
+              "auc": 0.8678125,
+              "steps": 92,
+              "gradNorm": 9.716151620168116e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.025754223163750697,
+              "auc": 0.9977678571428571,
+              "steps": 121,
+              "gradNorm": 8.585973454649203e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.016097279601309734,
+              "auc": 1,
+              "steps": 122,
+              "gradNorm": 9.96062681092983e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.16715666094207476,
+              "auc": 0.877396449704142,
+              "steps": 95,
+              "gradNorm": 5.850335043627497e-7
+            }
+          }
+        },
+        {
+          "l2": 0.1,
+          "weighting": "perPhoto",
+          "maxBrier": 0.15062806673084897,
+          "pooledBrier": 0.070359981159589,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.13100163414709406,
+              "auc": 0.90421875,
+              "steps": 46,
+              "gradNorm": 7.969871586688005e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.028816505002251556,
+              "auc": 0.9980654761904761,
+              "steps": 61,
+              "gradNorm": 6.01256939190764e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.016918881998867246,
+              "auc": 1,
+              "steps": 67,
+              "gradNorm": 7.574194232385511e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.15062806673084897,
+              "auc": 0.8818934911242604,
+              "steps": 48,
+              "gradNorm": 8.948700530063368e-7
+            }
+          }
+        },
+        {
+          "l2": 0.1,
+          "weighting": "perSource",
+          "maxBrier": 0.15262187708722705,
+          "pooledBrier": 0.07145464678889708,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.13574301890181303,
+              "auc": 0.895625,
+              "steps": 60,
+              "gradNorm": 6.624042047493889e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.02838742440691476,
+              "auc": 0.9979166666666667,
+              "steps": 63,
+              "gradNorm": 9.848643313544962e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.01621277871547809,
+              "auc": 1,
+              "steps": 68,
+              "gradNorm": 9.73049736532944e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.15262187708722705,
+              "auc": 0.8781065088757396,
+              "steps": 58,
+              "gradNorm": 6.142160298345995e-7
+            }
+          }
+        },
+        {
+          "l2": 1,
+          "weighting": "perPhoto",
+          "maxBrier": 0.14348941004280655,
+          "pooledBrier": 0.07690842972129891,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.14348941004280655,
+              "auc": 0.90359375,
+              "steps": 26,
+              "gradNorm": 8.614650245831127e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.04036928777531919,
+              "auc": 0.9970238095238095,
+              "steps": 29,
+              "gradNorm": 2.9755682064720054e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.02340491286451513,
+              "auc": 1,
+              "steps": 35,
+              "gradNorm": 7.821793046600696e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.14320670800344748,
+              "auc": 0.8835502958579882,
+              "steps": 26,
+              "gradNorm": 9.744865129284567e-7
+            }
+          }
+        },
+        {
+          "l2": 1,
+          "weighting": "perSource",
+          "maxBrier": 0.14438113023698337,
+          "pooledBrier": 0.07684385478944143,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.14322406784255048,
+              "auc": 0.9,
+              "steps": 27,
+              "gradNorm": 4.1804367260200006e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.04026482015528248,
+              "auc": 0.9976190476190476,
+              "steps": 32,
+              "gradNorm": 9.99299740360027e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.02283231395166675,
+              "auc": 1,
+              "steps": 34,
+              "gradNorm": 9.63067833355357e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.14438113023698337,
+              "auc": 0.8807100591715976,
+              "steps": 27,
+              "gradNorm": 9.16051552266947e-7
+            }
+          }
+        },
+        {
+          "l2": 10,
+          "weighting": "perPhoto",
+          "maxBrier": 0.18931996306267357,
+          "pooledBrier": 0.1220826244815378,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.18931996306267357,
+              "auc": 0.875625,
+              "steps": 18,
+              "gradNorm": 9.804540700814774e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.09194733016082095,
+              "auc": 0.9894345238095238,
+              "steps": 18,
+              "gradNorm": 3.5333933583038603e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.07313800780518863,
+              "auc": 0.9998611111111111,
+              "steps": 18,
+              "gradNorm": 8.262907942622499e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.17048682163375503,
+              "auc": 0.8804733727810651,
+              "steps": 18,
+              "gradNorm": 6.901897483362072e-7
+            }
+          }
+        },
+        {
+          "l2": 10,
+          "weighting": "perSource",
+          "maxBrier": 0.18904801366772764,
+          "pooledBrier": 0.12282155332367307,
+          "folds": {
+            "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+              "n": 160,
+              "healthy": 80,
+              "damaged": 80,
+              "brier": 0.18904801366772764,
+              "auc": 0.8759375,
+              "steps": 19,
+              "gradNorm": 3.700349674555983e-7
+            },
+            "Project-AgML/BananaLSD_leaf_disease_classification": {
+              "n": 176,
+              "healthy": 56,
+              "damaged": 120,
+              "brier": 0.09341825725110899,
+              "auc": 0.9918154761904762,
+              "steps": 18,
+              "gradNorm": 9.857534911988843e-7
+            },
+            "Project-AgML/banana_disease_classification_tanzania": {
+              "n": 240,
+              "healthy": 120,
+              "damaged": 120,
+              "brier": 0.07396855105895073,
+              "auc": 1,
+              "steps": 19,
+              "gradNorm": 2.804135548597417e-7
+            },
+            "Project-AgML/banana_leaf_disease_classification": {
+              "n": 130,
+              "healthy": 65,
+              "damaged": 65,
+              "brier": 0.17130976099487247,
+              "auc": 0.8792899408284024,
+              "steps": 18,
+              "gradNorm": 4.7972608457016894e-8
+            }
+          }
+        }
+      ],
+      "chosen": {
+        "cell": 4,
+        "l2": 1,
+        "weighting": "perPhoto",
+        "maxBrier": 0.14348941004280655,
+        "pooledBrier": 0.07690842972129891
+      },
+      "pooledChoice": {
+        "cell": 2,
+        "l2": 0.1,
+        "weighting": "perPhoto",
+        "maxBrier": 0.15062806673084897,
+        "pooledBrier": 0.070359981159589,
+        "sameAsChosen": false
+      },
+      "temperature": 0.6205538980119681,
+      "chosenFoldsAtTemperature": {
+        "Project-AgML/BananaLSD_leaf_disease_classification": {
+          "n": 176,
+          "healthy": 56,
+          "damaged": 120,
+          "brier": 0.03198465220397125,
+          "auc": 0.9970238095238095
+        },
+        "Project-AgML/banana_disease_classification_tanzania": {
+          "n": 240,
+          "healthy": 120,
+          "damaged": 120,
+          "brier": 0.019070487566441686,
+          "auc": 1
+        },
+        "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": {
+          "n": 160,
+          "healthy": 80,
+          "damaged": 80,
+          "brier": 0.13883255526902022,
+          "auc": 0.90359375
+        },
+        "Project-AgML/banana_leaf_disease_classification": {
+          "n": 130,
+          "healthy": 65,
+          "damaged": 65,
+          "brier": 0.14434266642134475,
+          "auc": 0.8835502958579882
+        }
+      },
+      "final": {
+        "file": "lab/bp2/candidates/sig-banana.json",
+        "photos": 706,
+        "steps": 28,
+        "gradNorm": 9.088010391748329e-7
+      }
+    },
+    "sig-papaya": {
+      "model": "SigLIP (Detailed check)",
+      "crop": "papaya",
+      "sources": [
+        "Project-AgML/papaya_leaf_disease_detection",
+        "atkiyamaisha/multi-crop-leaf-disease-dataset",
+        "Project-AgML/papaya_leaf_disease_classification_bangladesh"
+      ],
+      "deciding": [
+        "Project-AgML/papaya_leaf_disease_detection",
+        "Project-AgML/papaya_leaf_disease_classification_bangladesh"
+      ],
+      "reportOnly": [
+        "atkiyamaisha/multi-crop-leaf-disease-dataset"
+      ],
+      "n": {
+        "photos": 469,
+        "healthy": 208,
+        "damaged": 261
+      },
+      "grid": [
+        {
+          "l2": 0.01,
+          "weighting": "perPhoto",
+          "maxBrier": 0.2104257202986635,
+          "pooledBrier": 0.17106865342434582,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.4083037312460792,
+              "auc": 0.7458988380041012,
+              "steps": 74,
+              "gradNorm": 9.555941621601885e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.15005274392835097,
+              "auc": 0.8851744186046512,
+              "steps": 96,
+              "gradNorm": 6.643180843267291e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.2104257202986635,
+              "auc": 0.774796195652174,
+              "steps": 101,
+              "gradNorm": 8.72331472564838e-7
+            }
+          }
+        },
+        {
+          "l2": 0.01,
+          "weighting": "perSource",
+          "maxBrier": 0.2119741400447947,
+          "pooledBrier": 0.17227273950072572,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.4179687943157654,
+              "auc": 0.7464114832535885,
+              "steps": 77,
+              "gradNorm": 8.858529788665664e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.15107296251117436,
+              "auc": 0.8849806201550388,
+              "steps": 96,
+              "gradNorm": 7.739644825262566e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.2119741400447947,
+              "auc": 0.7734375,
+              "steps": 106,
+              "gradNorm": 9.069159351922062e-7
+            }
+          }
+        },
+        {
+          "l2": 0.1,
+          "weighting": "perPhoto",
+          "maxBrier": 0.17944434353700545,
+          "pooledBrier": 0.17003272759543925,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.38437369971611407,
+              "auc": 0.7556390977443609,
+              "steps": 47,
+              "gradNorm": 9.947133887397787e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.165007107432467,
+              "auc": 0.8797480620155039,
+              "steps": 54,
+              "gradNorm": 8.525130088477702e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.17944434353700545,
+              "auc": 0.8029891304347826,
+              "steps": 63,
+              "gradNorm": 8.467691000060448e-7
+            }
+          }
+        },
+        {
+          "l2": 0.1,
+          "weighting": "perSource",
+          "maxBrier": 0.18146730039618175,
+          "pooledBrier": 0.17377959566610654,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.399334252155792,
+              "auc": 0.7583732057416268,
+              "steps": 54,
+              "gradNorm": 6.491181495451995e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.1696745106160664,
+              "auc": 0.8788759689922481,
+              "steps": 62,
+              "gradNorm": 9.322281286064725e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.18146730039618175,
+              "auc": 0.7978940217391305,
+              "steps": 72,
+              "gradNorm": 9.4855734395312e-7
+            }
+          }
+        },
+        {
+          "l2": 1,
+          "weighting": "perPhoto",
+          "maxBrier": 0.19283456832761667,
+          "pooledBrier": 0.18002706635337049,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.31866577522740785,
+              "auc": 0.7850307587149692,
+              "steps": 26,
+              "gradNorm": 8.784606534579651e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.19283456832761667,
+              "auc": 0.859108527131783,
+              "steps": 28,
+              "gradNorm": 6.727405229872003e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.15604210811069136,
+              "auc": 0.8454483695652174,
+              "steps": 30,
+              "gradNorm": 8.047045501544687e-7
+            }
+          }
+        },
+        {
+          "l2": 1,
+          "weighting": "perSource",
+          "maxBrier": 0.1997452699984039,
+          "pooledBrier": 0.184882011178429,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.3407888147896796,
+              "auc": 0.7891319207108681,
+              "steps": 25,
+              "gradNorm": 8.908328942545068e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.1997452699984039,
+              "auc": 0.8574612403100775,
+              "steps": 30,
+              "gradNorm": 7.725601745307482e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.1570471810246579,
+              "auc": 0.8427309782608695,
+              "steps": 30,
+              "gradNorm": 7.792853488022043e-7
+            }
+          }
+        },
+        {
+          "l2": 10,
+          "weighting": "perPhoto",
+          "maxBrier": 0.19123958278366576,
+          "pooledBrier": 0.1856323687346385,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.239191402106473,
+              "auc": 0.7893028024606972,
+              "steps": 19,
+              "gradNorm": 6.504580743886006e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.19123958278366576,
+              "auc": 0.8535852713178295,
+              "steps": 18,
+              "gradNorm": 4.265739021815382e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.17513158606100557,
+              "auc": 0.8787364130434783,
+              "steps": 18,
+              "gradNorm": 9.972128458984553e-7
+            }
+          }
+        },
+        {
+          "l2": 10,
+          "weighting": "perSource",
+          "maxBrier": 0.19593041620427298,
+          "pooledBrier": 0.18869499616567798,
+          "folds": {
+            "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+              "n": 153,
+              "healthy": 76,
+              "damaged": 77,
+              "brier": 0.255807447064753,
+              "auc": 0.7877648667122351,
+              "steps": 19,
+              "gradNorm": 1.3368422307637546e-7
+            },
+            "Project-AgML/papaya_leaf_disease_detection": {
+              "n": 206,
+              "healthy": 86,
+              "damaged": 120,
+              "brier": 0.19593041620427298,
+              "auc": 0.8508720930232558,
+              "steps": 19,
+              "gradNorm": 3.554102287590614e-7
+            },
+            "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+              "n": 110,
+              "healthy": 46,
+              "damaged": 64,
+              "brier": 0.1751450277297637,
+              "auc": 0.8756793478260869,
+              "steps": 18,
+              "gradNorm": 1.676919427789915e-7
+            }
+          }
+        }
+      ],
+      "chosen": {
+        "cell": 2,
+        "l2": 0.1,
+        "weighting": "perPhoto",
+        "maxBrier": 0.17944434353700545,
+        "pooledBrier": 0.17003272759543925
+      },
+      "pooledChoice": {
+        "cell": 2,
+        "l2": 0.1,
+        "weighting": "perPhoto",
+        "maxBrier": 0.17944434353700545,
+        "pooledBrier": 0.17003272759543925,
+        "sameAsChosen": true
+      },
+      "temperature": 2.031440418858546,
+      "chosenFoldsAtTemperature": {
+        "Project-AgML/papaya_leaf_disease_detection": {
+          "n": 206,
+          "healthy": 86,
+          "damaged": 120,
+          "brier": 0.15411799519185035,
+          "auc": 0.8797480620155039
+        },
+        "atkiyamaisha/multi-crop-leaf-disease-dataset": {
+          "n": 153,
+          "healthy": 76,
+          "damaged": 77,
+          "brier": 0.31210541800400693,
+          "auc": 0.7556390977443609
+        },
+        "Project-AgML/papaya_leaf_disease_classification_bangladesh": {
+          "n": 110,
+          "healthy": 46,
+          "damaged": 64,
+          "brier": 0.1788400295794914,
+          "auc": 0.8029891304347826
+        }
+      },
+      "final": {
+        "file": "lab/bp2/candidates/sig-papaya.json",
+        "photos": 469,
+        "steps": 66,
+        "gradNorm": 6.455736513922652e-7
+      }
+    }
+  }
+}

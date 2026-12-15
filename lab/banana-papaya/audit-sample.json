@@ -1,0 +1,940 @@
+[
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Healthy",
+    "condition": "healthy",
+    "sha256": "035006488044d8de0de554cb3b99876b984d667f19ec6c395bc78405a38de9bd",
+    "local": "results/banana-papaya/photos/blade-3be6551d634af2e5fb3b.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Healthy",
+    "condition": "healthy",
+    "sha256": "c6d54737b814dfa26b385d622ac1385552b18ca8b08fd38a1ec4cddd2c801fc6",
+    "local": "results/banana-papaya/photos/blade-b1f22d9e6a9dd7fab243.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Healthy",
+    "condition": "healthy",
+    "sha256": "14927bab426e86b5b768f988cc9c6dc2262baf714d03f2024921d3dfa185dc35",
+    "local": "results/banana-papaya/photos/blade-b681f30f9c856cd78d20.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Healthy",
+    "condition": "healthy",
+    "sha256": "4c66fb60c131bae978f813c2ad957d34a788518d0da9acd55ce12998d3230d4e",
+    "local": "results/banana-papaya/photos/blade-f8e0d65f634192cbfb14.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Healthy",
+    "condition": "healthy",
+    "sha256": "b231f2307053cd175edfc160dbfb5d9e8df77a7b12b6b05bec76efb6c035caa9",
+    "local": "results/banana-papaya/photos/blade-6e82a5b3ab960d9076a3.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Healthy",
+    "condition": "healthy",
+    "sha256": "086322f41d2eecf0241b2287de455db844592b0e8b61a1d6927ee24ec05c5e4d",
+    "local": "results/banana-papaya/photos/blade-93d74a42bb8858f281c4.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Cordana",
+    "condition": "stressed",
+    "sha256": "0b9ec9105bfbf192c94375c5ef0cbe6760355375a6024caa4337f5f697e16481",
+    "local": "results/banana-papaya/photos/blade-2718f80788468c7fc563.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Cordana",
+    "condition": "stressed",
+    "sha256": "cca04b577ffc987e8a7ed0b8f9c2f8288a2c06dbf43e5cf54255f2707f7cf2e8",
+    "local": "results/banana-papaya/photos/blade-a87cb20796e5d8b0c56c.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Cordana",
+    "condition": "stressed",
+    "sha256": "eabd2c2d24c7501d2604d342c42b64b793b193c114acf5535e1b3d09d33d156c",
+    "local": "results/banana-papaya/photos/blade-964c1ef9c86fe7954780.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Cordana",
+    "condition": "stressed",
+    "sha256": "2b7fa243e0b7cdd7a587c838b6026d5122069ee4562a5d7e054522fae6193ffc",
+    "local": "results/banana-papaya/photos/blade-2c60a62c6c0a89d23972.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Cordana",
+    "condition": "stressed",
+    "sha256": "295bff85ed9d1b497c45af00b5598a568d597554d445af8ec73669682233a002",
+    "local": "results/banana-papaya/photos/blade-d56dc4f47c053aa6cec4.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Cordana",
+    "condition": "stressed",
+    "sha256": "afaf8f730d10dea0b5528a441a5b166d26f6ca5179e1caa5faa0a3d0683fe690",
+    "local": "results/banana-papaya/photos/blade-20c6f8d3f54e2a42e361.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Pestalotiopsis",
+    "condition": "stressed",
+    "sha256": "f8e90cf2a4aca984c4765aa4a53b3447883514c0390c95a19146a54973179767",
+    "local": "results/banana-papaya/photos/blade-339257c62e0423d9e417.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Pestalotiopsis",
+    "condition": "stressed",
+    "sha256": "3f0bce42fa504e07a0bf981387d9ef5b1e47ff4f2be909c30b4f898233cf975a",
+    "local": "results/banana-papaya/photos/blade-42aeb04ac56f7e7bee23.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Pestalotiopsis",
+    "condition": "stressed",
+    "sha256": "d67dda6141285b2fc5d4c9532909604a3d2c261daefdc8cd56448041af2ef932",
+    "local": "results/banana-papaya/photos/blade-5574084ff287a85ac0e4.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Pestalotiopsis",
+    "condition": "stressed",
+    "sha256": "29c3be12417b6b1fd2ee999b7558f58e154a5ac7b072cfd653238a20caa6a389",
+    "local": "results/banana-papaya/photos/blade-46ed33a7a92f689e032d.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Pestalotiopsis",
+    "condition": "stressed",
+    "sha256": "1c225b8baa83898291da06d299c4ecea6e7fe81a47ab092bdda2cc0dd6b8f44c",
+    "local": "results/banana-papaya/photos/blade-c01fb7d06662c27c50e2.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Pestalotiopsis",
+    "condition": "stressed",
+    "sha256": "a3cfe217740720c95f5c2a20a1491de78067f757f1ea4e96961f0f245ceeff7c",
+    "local": "results/banana-papaya/photos/blade-c9a17425c29c9acf8168.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Sigatoka",
+    "condition": "stressed",
+    "sha256": "657143ee16898b02c8b301ec569dc52d2ba8d5540006d834d1d1cc095185f5cb",
+    "local": "results/banana-papaya/photos/blade-20ab16e1c69e6b62eb29.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Sigatoka",
+    "condition": "stressed",
+    "sha256": "b9496ce90bb882a2a882dbed67247436f80e967e6b86f29abc79b00523ed7bbe",
+    "local": "results/banana-papaya/photos/blade-4a882758d2e6fb7084c7.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Sigatoka",
+    "condition": "stressed",
+    "sha256": "cdc5ffbf4ff8ba33fa7b252732855f075f0e7d9a034eb575dec65e45106d12c2",
+    "local": "results/banana-papaya/photos/blade-6badae073c7820a9d6ae.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Sigatoka",
+    "condition": "stressed",
+    "sha256": "d58c29cf96277c582eb4aa4165edb054626aa50ea9cbea33e4224f67c0d7224c",
+    "local": "results/banana-papaya/photos/blade-5b51c25867713ce65a96.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Sigatoka",
+    "condition": "stressed",
+    "sha256": "8d8f4676c8886b4eab0c67b334b15775f6f8d9ac545b25e0b25c8f06b5b9c9e2",
+    "local": "results/banana-papaya/photos/blade-11512f5215e5fb12d477.jpg"
+  },
+  {
+    "source": "raajshekhar/blade-banana-leaf-agricultural-disease-evaluation",
+    "label": "Sigatoka",
+    "condition": "stressed",
+    "sha256": "a123bc2dd58ddb1f82f1b0bbb6d8e47ed8d7c89fd94ea304ee637a3bfc372cdd",
+    "local": "results/banana-papaya/photos/blade-24f50bd704ddaff8f5bb.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Healthy_Leaf",
+    "condition": "healthy",
+    "sha256": "136ec24e82b6d18f7df478f3128fc4bfc9470d975995896fdc7abbb970003bf9",
+    "local": "results/banana-papaya/photos/agri-original-8df101357131e0be374d.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Healthy_Leaf",
+    "condition": "healthy",
+    "sha256": "761dd2a2ff59e385aa31c15476ac5eb8b8ba7b71909c5dbe449c33e3440cdffd",
+    "local": "results/banana-papaya/photos/agri-original-1022f8e4d4b2f495db69.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Healthy_Leaf",
+    "condition": "healthy",
+    "sha256": "502368e4b5aadffa82ea9548fb8ca91a3834b09baa6d8eb0155361815be1c444",
+    "local": "results/banana-papaya/photos/agri-original-f76509a92347ade146de.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Healthy_Leaf",
+    "condition": "healthy",
+    "sha256": "b6f45ddcf74c4b890817edc32f06d5976802cfd025479ce6d2d4783c67934a1a",
+    "local": "results/banana-papaya/photos/agri-original-128dd809a2045b7d5369.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Healthy_Leaf",
+    "condition": "healthy",
+    "sha256": "dbacd42b67968df34a5abb9a479c474055f41c0df56e84f9d3eaa01648120046",
+    "local": "results/banana-papaya/photos/agri-original-76e23cdd16d81c422285.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Healthy_Leaf",
+    "condition": "healthy",
+    "sha256": "f040c438ff5f9b37f0d66d62dfaf69bea16becde74a1d8b17dbf7adca78e3451",
+    "local": "results/banana-papaya/photos/agri-original-715b9d61ca35b88f2fd1.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Bacterial_Blight",
+    "condition": "stressed",
+    "sha256": "c8f225170f7fc89fd348094ae53051c950f9066bdb22423094e19b8042c3b9d9",
+    "local": "results/banana-papaya/photos/agri-original-70ed97d9fb89e6b34227.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Bacterial_Blight",
+    "condition": "stressed",
+    "sha256": "b100cbd3a184e61a63a5a8f5431fc8b00baefea03b550f630080b7ed04d646f1",
+    "local": "results/banana-papaya/photos/agri-original-d04800c6e61e35ce606e.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Bacterial_Blight",
+    "condition": "stressed",
+    "sha256": "671ef9603ee9502b011ad2405a5b4ed2ccd9832ed64712eceed01cdf2d0f1d71",
+    "local": "results/banana-papaya/photos/agri-original-80fa5f0516b1a090d1df.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Bacterial_Blight",
+    "condition": "stressed",
+    "sha256": "ffdb455d43806fe1412dce758de6d59ab4ff78356971c1d6b2fc258704fa772d",
+    "local": "results/banana-papaya/photos/agri-original-718b49a2494c16be62c8.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Bacterial_Blight",
+    "condition": "stressed",
+    "sha256": "5ed9f523978ec157ea427070760c5134efb2c7fc0297f4fd068cd5b421c5f071",
+    "local": "results/banana-papaya/photos/agri-original-4dc114f9d55d132eb9e2.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Bacterial_Blight",
+    "condition": "stressed",
+    "sha256": "406de6f246a5f3931a1ae1c079dafe907173bda51b0e0cb5f447af046eeba68e",
+    "local": "results/banana-papaya/photos/agri-original-0e8797913e6d1c3c7147.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Mosaic_Virus",
+    "condition": "stressed",
+    "sha256": "e0928b6df39979c16aeb3abfecf8a26acbcc57cc0b86598d0ce536b2eb92bd31",
+    "local": "results/banana-papaya/photos/agri-original-e50f76165801ef5fccec.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Mosaic_Virus",
+    "condition": "stressed",
+    "sha256": "2c415db87b25aad45d863cc9ed4cc3319e0b5ce6b05fc4c79e0445db5b83f96f",
+    "local": "results/banana-papaya/photos/agri-original-e5c722bcfcf3cb736bc8.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Mosaic_Virus",
+    "condition": "stressed",
+    "sha256": "05912bd9fa9eebf100f3d91920840a9f4e5bbd47137e27f04bf22cff81eb0e1b",
+    "local": "results/banana-papaya/photos/agri-original-35122d6888f216fd90df.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Mosaic_Virus",
+    "condition": "stressed",
+    "sha256": "6daecb7ce9b7cdb5d034731eb87750f35162d36c37907437d16e33c92c03a590",
+    "local": "results/banana-papaya/photos/agri-original-d7f855e1cb178f2d0c0c.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Mosaic_Virus",
+    "condition": "stressed",
+    "sha256": "679826d766f081486221c713a601d20ebc48bb2c28296028f6d4bc438e6e5331",
+    "local": "results/banana-papaya/photos/agri-original-b6d12641b76c1c80bb95.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Mosaic_Virus",
+    "condition": "stressed",
+    "sha256": "6424df71094d7fd0cdc5e52f9904ae2a3b5e0d7b69290bef898a6acd5746e31a",
+    "local": "results/banana-papaya/photos/agri-original-701c3820d85aee714834.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Curled_Yellow_Spot",
+    "condition": "stressed",
+    "sha256": "b8b3c96d84cdb05a34fb6d3b72c0a30c9c63b139efa9f896f75e55fd742d9e9c",
+    "local": "results/banana-papaya/photos/agri-original-298f1145f555103034e8.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Curled_Yellow_Spot",
+    "condition": "stressed",
+    "sha256": "ba227aafddf25e881b5b665146a36883357361ee51211e8bdbdf7391c8ec5a5f",
+    "local": "results/banana-papaya/photos/agri-original-e3d46c645b93bd82f538.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Curled_Yellow_Spot",
+    "condition": "stressed",
+    "sha256": "40d1c8c105aedf0d00eb2c21665972d10a165cdb2ff36ca58cef2d72b62c37cb",
+    "local": "results/banana-papaya/photos/agri-original-d0dc38c83c47b00a5240.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Curled_Yellow_Spot",
+    "condition": "stressed",
+    "sha256": "927bdf453178b2344691a52ab377b799d36052990d6e7dc294f8ef7409bed98b",
+    "local": "results/banana-papaya/photos/agri-original-9d38568eee379149b7fb.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Curled_Yellow_Spot",
+    "condition": "stressed",
+    "sha256": "061bdf88ff5979f787cd6091b66e24b01b4c72f759c2d994856e493e15fe0e86",
+    "local": "results/banana-papaya/photos/agri-original-bcfdeee99ce2099d99ea.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Curled_Yellow_Spot",
+    "condition": "stressed",
+    "sha256": "8771e70c64a04509f42f0aba99dcb1ca246c435461dfdb76d3b7f33a4e1884ba",
+    "local": "results/banana-papaya/photos/agri-original-094b0b17ef819721c734.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Carica_Insect_Hole",
+    "condition": "stressed",
+    "sha256": "9546be2e96612351480b7b555c8a357b27d107a0ab85997b7d350be5ef078687",
+    "local": "results/banana-papaya/photos/agri-original-110c374aa26d3ff7db9c.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Carica_Insect_Hole",
+    "condition": "stressed",
+    "sha256": "3e9e8cca4397baa244767933641be98500563d377bc5c7f9000f786ecfaebcd9",
+    "local": "results/banana-papaya/photos/agri-original-4e1e9d95d7ff6a9f0d7e.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Carica_Insect_Hole",
+    "condition": "stressed",
+    "sha256": "cc4916f15c40ed62063368114352d297e140f6c48d314340a4b154e2a3ae733d",
+    "local": "results/banana-papaya/photos/agri-original-dcde498a4652db4fe612.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Carica_Insect_Hole",
+    "condition": "stressed",
+    "sha256": "35e4472076656464fefd340ad1d678f9299788c0baa054d65bc6433c56574368",
+    "local": "results/banana-papaya/photos/agri-original-f3d023eb5d978685801b.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Carica_Insect_Hole",
+    "condition": "stressed",
+    "sha256": "4ecfc278ed017480bd554707345ae42d5d6cbc69655199328c3638a9ad657c12",
+    "local": "results/banana-papaya/photos/agri-original-75a6dad378da7ed8570d.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Carica_Insect_Hole",
+    "condition": "stressed",
+    "sha256": "719553a9da9936d4b63f04325686b2a0825dbba31a70ef13efa1ecd8917e3ac8",
+    "local": "results/banana-papaya/photos/agri-original-e037ddbece224695e7cd.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Pathogen_Symptoms",
+    "condition": "stressed",
+    "sha256": "0b6e071d21fd27016efee18ed04ae5f43c53f96862d704517775c6c2fd056390",
+    "local": "results/banana-papaya/photos/agri-original-5eccbfdf766981a38193.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Pathogen_Symptoms",
+    "condition": "stressed",
+    "sha256": "15f2e39ee5b40dd729896fe57880b91d2ffb9b8eb81eddeff7f8b3a42e1bf508",
+    "local": "results/banana-papaya/photos/agri-original-c53ca2f75f3f3a8dd8ae.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Pathogen_Symptoms",
+    "condition": "stressed",
+    "sha256": "dbce97d5f1dae40cae01f9a8d35a3d63757e8555b0ed60dbc053238027d2a40a",
+    "local": "results/banana-papaya/photos/agri-original-8f7d2551eecd4c501be6.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Pathogen_Symptoms",
+    "condition": "stressed",
+    "sha256": "547e16587851c30e3c8411474143e6bb704c7538b4fb8c540a0d2bbe3491b187",
+    "local": "results/banana-papaya/photos/agri-original-151e60ec6bd095f4deb3.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Pathogen_Symptoms",
+    "condition": "stressed",
+    "sha256": "01db8f7e89b981095cf709a8c04dcb3e47bb12e022e968454ed2f080d794c965",
+    "local": "results/banana-papaya/photos/agri-original-5bf062985a25ddd36686.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Pathogen_Symptoms",
+    "condition": "stressed",
+    "sha256": "650730637cb61f32cff499deff5f98d0bebb5523c9907dac2d0c4dc800cfe4bc",
+    "local": "results/banana-papaya/photos/agri-original-45f0a911828aadce1e37.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Yellow_Necrotic_Spots_Holes",
+    "condition": "stressed",
+    "sha256": "c108277f051b25e12e1fef75ed8d9b389465cc2f52b51013db525576a030d099",
+    "local": "results/banana-papaya/photos/agri-original-a36f6c9802cae8f23d9a.jpg"
+  },
+  {
+    "source": "atkiyamaisha/multi-crop-leaf-disease-dataset",
+    "label": "Yellow_Necrotic_Spots_Holes",
+    "condition": "stressed",
+    "sha256": "250b8d4cc1579f2ffc2b8b0e9d26cb0065b8e59573c2e196f528ff24ca41cdf5",
+    "local": "results/banana-papaya/photos/agri-original-082ff4ed4b53b813b27c.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "healthy",
+    "condition": "healthy",
+    "sha256": "e502c4a8d97e88968ccc3c6289f351fdfd71f3587e621217a9560f475be9bab6",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-97.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "healthy",
+    "condition": "healthy",
+    "sha256": "d7b9a907b75ec4d3bff834ca99af10afa59f3a70cd10a80b9ad1676586e4924e",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-43.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "healthy",
+    "condition": "healthy",
+    "sha256": "5fb35f0a876a1a84730e6bd0419c98b7a15c2d70f44e9e8fecfb091ec9445f9e",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-95.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "healthy",
+    "condition": "healthy",
+    "sha256": "59253eb5f991751c877994a4dfb84d26477367449cc729c26c1be3469c69578e",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-123.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "healthy",
+    "condition": "healthy",
+    "sha256": "0710882736aa325745f09facfc5c42ce47083cebe26cad410e000dee03b34e2a",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-82.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "healthy",
+    "condition": "healthy",
+    "sha256": "7a60f6ca32674929fc0f24a617c7d39d999e00f7272d3863b131b65907cd70c0",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-116.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "sigatoka",
+    "condition": "stressed",
+    "sha256": "57f47f65acb299ca0cb0e035600b3ec037d1cb45541db9978eb7bb74aa34000c",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-520.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "sigatoka",
+    "condition": "stressed",
+    "sha256": "4a91724bf5a938acf9f5e479f940254565f837e014cfbfa5de2ea9daaebb525c",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-835.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "sigatoka",
+    "condition": "stressed",
+    "sha256": "f2343f28ac856c4c948f1f7f4a57fda49b5608c4079139d113cb616f32978f1e",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-579.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "sigatoka",
+    "condition": "stressed",
+    "sha256": "7a0926f56d42072cf171032a9dec522599033953850f3e3adf20426617217c03",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-707.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "sigatoka",
+    "condition": "stressed",
+    "sha256": "b61d032565a45b87ec4a46a8206a1dba9a67defe727156be91921f500b7d2661",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-627.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "sigatoka",
+    "condition": "stressed",
+    "sha256": "2261aaec3575b8c5d5173f7ec7717482c78c0d84ceea389ca269511a51094da1",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-929.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "pestalotiopsis",
+    "condition": "stressed",
+    "sha256": "731edb5bfa79a16b19ce018f4772f74a0c823da46f9aa4c9287287231b6610d3",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-426.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "pestalotiopsis",
+    "condition": "stressed",
+    "sha256": "f4baa03ce8de144e923d59741f41c23f06ccdac830ec1c626f0b63c21212457e",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-447.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "pestalotiopsis",
+    "condition": "stressed",
+    "sha256": "4684a8d5d970efea3c3d0c111893098ad78ef98fe30484965d86d5e0aefcedc8",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-407.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "pestalotiopsis",
+    "condition": "stressed",
+    "sha256": "6f53b4d1a7f99cce07a99de44598e4a103c90ac6a1c21f51262559f0050bba7c",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-315.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "pestalotiopsis",
+    "condition": "stressed",
+    "sha256": "35be98228e96cf4ed025b0833a53f840e55c6a32c033954dfd37bbea0ee8ea54",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-425.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "pestalotiopsis",
+    "condition": "stressed",
+    "sha256": "f2d1ffc69f2f912ceec9f53991fb06fbc259296d05a432bcf4e531b5c9cb0ca2",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-324.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "cordana",
+    "condition": "stressed",
+    "sha256": "ac3f75db6e444d17515aabc22e3cea61536c7914d75ffeb6c42a8029576e8b86",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-140.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "cordana",
+    "condition": "stressed",
+    "sha256": "c16ba1eec46ca3772788a6ee82c6740f7a5fefad0fe07a2bcc23d4469872e570",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-180.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "cordana",
+    "condition": "stressed",
+    "sha256": "b463c632e9220c7fbdcbeeb1ebb27b2ee481f4a1fa8f2faf3897d501011d9132",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-205.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "cordana",
+    "condition": "stressed",
+    "sha256": "a5a5fab3bdd2004a28c963af076dda49eaba90a2572a15617789fd136ff2480b",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-254.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "cordana",
+    "condition": "stressed",
+    "sha256": "95aa69f5953c915717e012807130af1fde561b7f6ec4ccde9498209c49f73885",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-159.jpg"
+  },
+  {
+    "source": "Project-AgML/BananaLSD_leaf_disease_classification",
+    "label": "cordana",
+    "condition": "stressed",
+    "sha256": "a4cb1e9f41a6a073a8d31a5f82742e6b37c28ff43815c5dfc4e2226ac110e800",
+    "local": "results/banana-papaya/photos/BananaLSD_leaf_disease_classification-135.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "healthy",
+    "condition": "healthy",
+    "sha256": "b0a701e0dfc9770ddf516e55bc73e2ab4415a047d041f9cd5e5f44b7929a04f3",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-14077.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "healthy",
+    "condition": "healthy",
+    "sha256": "931b1a23a67b33001d21695f33044481a156ba204adcaa1f21e96e98ea04f347",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-10749.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "healthy",
+    "condition": "healthy",
+    "sha256": "edea231bef4609c543be0d85d6d0878bfbea9e8abea11b46bac999870aebac2b",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-12063.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "healthy",
+    "condition": "healthy",
+    "sha256": "c184fba5e50bbe401defe9362347f65764f59f30ad6bff8e0c8120a69ceb4911",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-14089.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "healthy",
+    "condition": "healthy",
+    "sha256": "a6d1a9fbcaf146560109e9c22365fb3ba11c2c96d3cb9ab22be6b5196b0eb01d",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-10739.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "healthy",
+    "condition": "healthy",
+    "sha256": "e492a3e77c5a3e6a77a64ed6dabc02e777725bb06456d8db4b28bcdda24fe3dd",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-12708.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "black_sigatoka",
+    "condition": "stressed",
+    "sha256": "ee34853406eaf397353f7239e2fd3acdcfc1decff9217afd429c326d7c5fa53e",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-5399.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "black_sigatoka",
+    "condition": "stressed",
+    "sha256": "92d00c7eb0945dd2d2a198f03e9ad9d00764f650b7edfa8f84a2f2e14e063c29",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-10050.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "black_sigatoka",
+    "condition": "stressed",
+    "sha256": "dfb406f340b278db876cbb27aa0c2958fd89d23b32d74d9e1a2020d40553699f",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-8722.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "black_sigatoka",
+    "condition": "stressed",
+    "sha256": "79a3296bcdfa573b3db6e92735bb9c34a49c6c0e0e3a32b4cc3611230e2bf673",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-6745.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "black_sigatoka",
+    "condition": "stressed",
+    "sha256": "ae09af27b7b0255902b7c61995a0af7f23e1d07c7bd6e5d11883dab3e3bd8be2",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-8066.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "black_sigatoka",
+    "condition": "stressed",
+    "sha256": "8901b4a2dd791270e60fb7f1827beb3b761ea855b3e5d5948e5a1c91c86c4cd0",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-7396.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "fusarium_wilt",
+    "condition": "stressed",
+    "sha256": "117df2e4b455a9924697c46ce214b09f3f961d8750efc887ea44cc745099c33f",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-1332.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "fusarium_wilt",
+    "condition": "stressed",
+    "sha256": "fb55c06f669db778797e1ccb620627b358f01e863c298f6b0f065d9484094778",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-4006.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "fusarium_wilt",
+    "condition": "stressed",
+    "sha256": "0a505ed4a02bd1353a060c29870cb5611d577de4c0ccbd3db4e124c36c4defb0",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-4026.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "fusarium_wilt",
+    "condition": "stressed",
+    "sha256": "34e249771f7914b394517e4f2e20bc2e3eb833c2df986fff2184437ba546f471",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-1311.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "fusarium_wilt",
+    "condition": "stressed",
+    "sha256": "55f5359ade33ec6e4d44217d0a481855c7652fd4decd4665219c06ccf3c7b21b",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-685.jpg"
+  },
+  {
+    "source": "Project-AgML/banana_disease_classification_tanzania",
+    "label": "fusarium_wilt",
+    "condition": "stressed",
+    "sha256": "371dbef8144cceb1e5f69ba7e8cdacbff533ecadb8a5476bf9edd47329ac6e36",
+    "local": "results/banana-papaya/photos/banana_disease_classification_tanzania-3381.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Healthy",
+    "condition": "healthy",
+    "sha256": "de6dbdc9f6d149b1c10d8755d99ac2134b5cb19200b3a61dd65fd2a435ad21c4",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-707.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Healthy",
+    "condition": "healthy",
+    "sha256": "d12b601d02dcac3eaf567b4a27ea7c3f0071a66298ad410fdf0be88094ec9882",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-753.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Healthy",
+    "condition": "healthy",
+    "sha256": "b548a032eaf390f64ac3a5022838b366276ec5f7fcdb06d074a52e83cd48ee3e",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-635.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Healthy",
+    "condition": "healthy",
+    "sha256": "10d152b5650826b8bc082b182df0fc10adbf974241113d6427b22c1ede9f0565",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-750.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Healthy",
+    "condition": "healthy",
+    "sha256": "252bee3cdae1c78d97a924f888ad89cdc8a729c695a699de788548f605a07bc0",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-751.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Healthy",
+    "condition": "healthy",
+    "sha256": "a3eea551e323f42725da8b911dd5869c1ecf8d005f63dc2d9e7d09f24ff1b860",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-685.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Curl",
+    "condition": "stressed",
+    "sha256": "8670a003a965ac5f60566fd8e6694ac6cea1a42486a7f2292d9a4e282cea0cbb",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-520.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Curl",
+    "condition": "stressed",
+    "sha256": "bcbb8619cefecfdcee110e9e23428e72b446e57f8d09fc37d83df11fe1dceb5e",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-426.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Curl",
+    "condition": "stressed",
+    "sha256": "d767460add83563916686f166e40e7a222a59eecda8a50e19014a66601daeb6d",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-579.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Curl",
+    "condition": "stressed",
+    "sha256": "6cc08973bdfbce86ced7430be2010b70f12bd4f2abb55a2dce57b4e4a682314a",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-627.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Curl",
+    "condition": "stressed",
+    "sha256": "bbc43eef50bf8c5e78c6bb40834af6dc1423afdb86c79827746e892fc6e079b7",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-493.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Curl",
+    "condition": "stressed",
+    "sha256": "22414f9b0b47563a8c79926f597b0ce2e656cab6912acb63f756f4cd7280c5cc",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-447.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Ring Spot",
+    "condition": "stressed",
+    "sha256": "d566bd4c80dd0d81a0519bf2c8437db8b83f76c807e79b4a6620336173448dd7",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-983.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Ring Spot",
+    "condition": "stressed",
+    "sha256": "131e243d6facfb4f691471991564c8e510c2f60df5c4c6fa87b92a92627d7f82",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-929.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Ring Spot",
+    "condition": "stressed",
+    "sha256": "f821e1b1aab9425307d59664d7cd3c829eb7982fc4f7864e4387c80e83b8d0c5",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-866.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Ring Spot",
+    "condition": "stressed",
+    "sha256": "b962a87422367180aeea0bc87fde163c7b960ee1a8600923d76aef32759cef32",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-903.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Ring Spot",
+    "condition": "stressed",
+    "sha256": "08765aa5603dc676ec0e3b5d029a6a81c7fed0294522f21b0f4ce05ba0f3f2c4",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-873.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Ring Spot",
+    "condition": "stressed",
+    "sha256": "96231ebbbbe3eca8e07126dee7aca517a16e5270cce650cd1b7f3dc160c67c69",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-896.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Anthracnose",
+    "condition": "stressed",
+    "sha256": "7f5a53f7c235d80ea67e8999889eb9b300987679b0d04d296c40287f10f35a54",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-140.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Anthracnose",
+    "condition": "stressed",
+    "sha256": "58bb0b068c9e10e217f0bcf88f462adfdcbc742c8445d95c62aa3bf50625e1a4",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-180.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Anthracnose",
+    "condition": "stressed",
+    "sha256": "8a0eca4d10f7b5872244807a3c04f22413dba50610eb0cf10295e6726e6a3b41",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-205.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Anthracnose",
+    "condition": "stressed",
+    "sha256": "3d7b249f3f0d3eed24c6ec24e7b47a538c70f1a31d24e83415811b2b90f19a62",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-159.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Anthracnose",
+    "condition": "stressed",
+    "sha256": "f07589f0af3dac1cb41bc3a548c2480a5a4b8f13d14da347c715bc196f713ce1",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-135.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Anthracnose",
+    "condition": "stressed",
+    "sha256": "1e71f1302125777ad3cc4657eaba113da1d8f2fd72b77985061f5e74bf5efca3",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-97.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Bacterial Spot",
+    "condition": "stressed",
+    "sha256": "f2a5c4bcacfa152aff5b2e06be04f7967ef2dec8d113c97d66aea224d9eca94f",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-254.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Bacterial Spot",
+    "condition": "stressed",
+    "sha256": "aaf6fab3b886a4e74bb86cab004877d846ee3e4cc09a31887a3a95e834a09ab1",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-407.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Bacterial Spot",
+    "condition": "stressed",
+    "sha256": "68a19b29193fc62744f3f22e05d07f7a8235d72e665972be16cbbc698f0115ef",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-315.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Bacterial Spot",
+    "condition": "stressed",
+    "sha256": "45b1ef9094a9ee9b9693bd64ce6b1a73486ddfb082df7d6d45a4eaeab20be9fb",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-324.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Bacterial Spot",
+    "condition": "stressed",
+    "sha256": "80dd4efa641c20085cb11976ed2045bc564ebeabe70b3bba969a3a1c08bdf06f",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-349.jpg"
+  },
+  {
+    "source": "Project-AgML/papaya_leaf_disease_detection",
+    "label": "Bacterial Spot",
+    "condition": "stressed",
+    "sha256": "096f3526d77ef0fd08c5d0b6c70a0645f6f3454385843864782137330811a035",
+    "local": "results/banana-papaya/photos/papaya_leaf_disease_detection-220.jpg"
+  }
+]

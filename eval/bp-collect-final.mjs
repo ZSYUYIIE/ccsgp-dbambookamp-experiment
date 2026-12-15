@@ -1,0 +1,10 @@
+import fs from 'node:fs';import sharp from 'sharp';import {createHash} from 'node:crypto';import {extract} from './bp-zip.mjs';
+const dir='results/banana-papaya/',hash=x=>createHash('sha256').update(x).digest('hex'),manifest=[];
+for(const [name,species,dataset] of [['blade','banana','raajshekhar/blade-banana-leaf-agricultural-disease-evaluation'],['agri-original','papaya','atkiyamaisha/multi-crop-leaf-disease-dataset']]){
+ const meta=JSON.parse(fs.readFileSync(dir+'zip-'+name+'.json')),response=await fetch(meta.url,{redirect:'manual',signal:AbortSignal.timeout(20000)}),url=response.headers.get('location')??meta.url,entries=meta.entries;await response.body?.cancel();
+ const pool=entries.filter(e=>/\.(jpg|png|jpeg)$/i.test(e.name)&&(species==='banana'||/Orginal_Dataset\/papaya_main_dataset\//.test(e.name))).map(e=>({...e,species,dataset,origin:dataset,source:e.name,sourceLabel:e.name.split('/').at(-2),label:/healthy/i.test(e.name.split('/').at(-2))?'healthy':'stressed',part:'final'}));
+ const chosen=['healthy','stressed'].flatMap(label=>pool.filter(e=>e.label===label).sort((a,b)=>hash('bp-final'+a.name).localeCompare(hash('bp-final'+b.name))).slice(0,80));
+ let at=0;await Promise.all(Array.from({length:5},async()=>{while(at<chosen.length){const r=chosen[at++],local=dir+'photos/'+name+'-'+hash(r.name).slice(0,20)+'.jpg';try{const b=fs.existsSync(local)?fs.readFileSync(local):await extract(url,r);await sharp(b).metadata();fs.writeFileSync(local,b);Object.assign(r,{local,sha256:hash(b),block:species==='banana'?name+'/'+r.sourceLabel+'/'+r.source.split('/').at(-1).split('_x')[0]:name+'/'+r.sourceLabel+'/'+Math.floor(parseInt(hash(r.source).slice(0,8),16)/100000000)});for(const key of ['name','method','compressed','size','offset'])delete r[key];}catch(e){console.log('failed',name,r.source,e.message)}}}));
+ const good=chosen.filter(r=>r.sha256);manifest.push(...good);fs.writeFileSync(dir+name+'-sample.json',JSON.stringify(good));console.log(name,good.length,good.filter(r=>r.label==='healthy').length);
+}
+fs.writeFileSync(dir+'fresh-final.json',JSON.stringify(manifest));

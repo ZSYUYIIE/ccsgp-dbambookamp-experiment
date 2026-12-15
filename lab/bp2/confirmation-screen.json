@@ -1,0 +1,139 @@
+{
+  "_readme": "Similarity screen of candidate confirmation photos (eval/bp2-screen.mjs), counts only. No photo was scored by any model. Thresholds as eval/bp-screen.mjs: equal sha256, or dHash Hamming <= 6/64 and mean absolute 9x8 thumbnail difference < 14; unmatched photos are also checked rotated 90/180/270 and mirrored against the earlier photos. Accepted photos join the known set, so later duplicates count as matchWithinCandidates. Photos stay local in data/bp2-confirm/ (D-12).",
+  "earlierPhotos": 10031,
+  "knownThumbs": "lab/bp2/known-thumbs.json",
+  "collections": {
+    "mendeley:wfzpdmc5vx": {
+      "crop": "banana",
+      "screened": {
+        "healthy": 107,
+        "damaged": 317
+      },
+      "clean": {
+        "healthy": 107,
+        "damaged": 314
+      },
+      "matchEarlier": {},
+      "matchEarlierTransformed": {},
+      "matchWithinCandidates": 3
+    },
+    "hf:as-cle-bert/banana-disease-classification": {
+      "crop": "banana",
+      "screened": {
+        "healthy": 111,
+        "damaged": 666
+      },
+      "clean": {
+        "healthy": 110,
+        "damaged": 660
+      },
+      "matchEarlier": {},
+      "matchEarlierTransformed": {},
+      "matchWithinCandidates": 7
+    },
+    "mendeley:6243z8r6t6 (banana classes, sample)": {
+      "crop": "banana",
+      "screened": {
+        "healthy": 146,
+        "damaged": 210
+      },
+      "clean": {
+        "healthy": 100,
+        "damaged": 186
+      },
+      "matchEarlier": {
+        "earlier: banana Project-AgML/BananaLSD_leaf_disease_classification": 16,
+        "earlier: banana Project-AgML/banana_disease_classification_tanzania": 1
+      },
+      "matchEarlierTransformed": {
+        "earlier: banana Project-AgML/BananaLSD_leaf_disease_classification": 10,
+        "earlier: banana raajshekhar/blade-banana-leaf-agricultural-disease-evaluation": 5,
+        "earlier: rice Project-AgML/rice_leaf_disease_classification": 1,
+        "earlier: banana Project-AgML/banana_disease_classification_tanzania": 2
+      },
+      "matchWithinCandidates": 35
+    },
+    "hf:Project-AgML/banana_leaf_nutrient_classification (raw, sample)": {
+      "crop": "banana",
+      "screened": {
+        "healthy": 200,
+        "damaged": 200
+      },
+      "clean": {
+        "healthy": 198,
+        "damaged": 199
+      },
+      "matchEarlier": {
+        "earlier: banana Project-AgML/banana_disease_classification_tanzania": 1
+      },
+      "matchEarlierTransformed": {},
+      "matchWithinCandidates": 2
+    },
+    "mendeley:5555cvmmgb (PSMCMD papaya)": {
+      "crop": "papaya",
+      "screened": {
+        "healthy": 456,
+        "damaged": 3862
+      },
+      "clean": {
+        "healthy": 208,
+        "damaged": 3077
+      },
+      "matchEarlier": {
+        "earlier: papaya Project-AgML/papaya_leaf_disease_detection": 227
+      },
+      "matchEarlierTransformed": {
+        "earlier: papaya Project-AgML/papaya_leaf_disease_detection": 227
+      },
+      "matchWithinCandidates": 579
+    },
+    "mendeley:c34t55y9gj (Dhaka combined, papaya)": {
+      "crop": "papaya",
+      "screened": {
+        "healthy": 40,
+        "damaged": 398
+      },
+      "clean": {
+        "healthy": 23,
+        "damaged": 349
+      },
+      "matchEarlier": {
+        "earlier: papaya atkiyamaisha/multi-crop-leaf-disease-dataset": 38
+      },
+      "matchEarlierTransformed": {},
+      "matchWithinCandidates": 28
+    },
+    "hf:Project-AgML/papaya_leaf_disease_classification_bd (sample)": {
+      "crop": "papaya",
+      "screened": {
+        "healthy": 300,
+        "damaged": 518
+      },
+      "clean": {
+        "healthy": 245,
+        "damaged": 518
+      },
+      "matchEarlier": {
+        "earlier: papaya Project-AgML/papaya_leaf_disease_detection": 20
+      },
+      "matchEarlierTransformed": {},
+      "matchWithinCandidates": 35
+    },
+    "mendeley:m4m6j2tjfj (TriCrop-Field papaya leaves)": {
+      "crop": "papaya",
+      "screened": {
+        "healthy": 298,
+        "damaged": 1953
+      },
+      "clean": {
+        "healthy": 165,
+        "damaged": 1049
+      },
+      "matchEarlier": {},
+      "matchEarlierTransformed": {
+        "earlier: papaya Project-AgML/papaya_leaf_disease_detection": 192
+      },
+      "matchWithinCandidates": 845
+    }
+  }
+}

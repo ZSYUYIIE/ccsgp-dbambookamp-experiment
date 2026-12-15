@@ -1,0 +1,11 @@
+{
+  "mobile-test/trained-heads.json": "372216e08128ba0f1e9a34b816eed6a32bb789b3cd5245bc460e1c7c361921d0",
+  "results/general-v2/backup-sig.json": "5b2b19d81be9392a364f7f580c6e765218fa66c6c405ad85a54fba6d5bea4402",
+  "results/general-v2/sig-raw.json": "5a1d854b5162a993ea3e3efcaf98520fbbd2c078d15469852b0e6ee6b799a9ee",
+  "results/general-v2/sig-calibrated.json": "4e4fa1c57ac1ff007766f5e104211c9d825b88c284aec2e357ac5333d5b5621b",
+  "results/general-v2/sig-softened.json": "f6ee3dc21d0b20bb411d874c0f1ccf95845b149ea97c6ea21adca222e4febf99",
+  "results/general-v2/backup-v2.json": "f42d02776506509f85fca28150710d16e06ae06ba0586c192418eb4bf5a2d534",
+  "results/general-v2/v2-raw.json": "fd693c87ca78f79efe25f3d6aee289c735281794ea74f78ec86511621105c2c8",
+  "results/general-v2/v2-calibrated.json": "e8c85b73c28d749ded97646a70ed8bc69882cb18c4d1dfa851d997f7024111cd",
+  "results/general-v2/v2-softened.json": "6cf2c5e5988503af996102c94bd78a5ea5621a3592e9d4defc5a4735741e8879"
+}
