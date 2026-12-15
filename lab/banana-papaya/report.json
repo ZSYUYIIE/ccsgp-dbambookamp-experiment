@@ -1,0 +1,1026 @@
+{
+  "sig": {
+    "Bintan regression": {
+      "banana": {
+        "current": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.24286663915046297,
+          "auc": 0.8096,
+          "healthyMisses": 1,
+          "damagedMajorityHealthy": 17,
+          "damagedHighHealthy": 9
+        },
+        "parent": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.13317743378437155,
+          "auc": 0.8816,
+          "healthyMisses": 2,
+          "damagedMajorityHealthy": 7,
+          "damagedHighHealthy": 3
+        },
+        "candidate": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.1236856084315466,
+          "auc": 0.896,
+          "healthyMisses": 2,
+          "damagedMajorityHealthy": 6,
+          "damagedHighHealthy": 3
+        },
+        "candidateMinusParentCI": [
+          -0.01621470316060595,
+          -0.002090158791472452
+        ]
+      },
+      "papaya": {
+        "current": {
+          "n": 36,
+          "healthy": 12,
+          "damaged": 24,
+          "brier": 0.31905678734382364,
+          "auc": 0.5868055555555556,
+          "healthyMisses": 12,
+          "damagedMajorityHealthy": 6,
+          "damagedHighHealthy": 2
+        },
+        "parent": {
+          "n": 36,
+          "healthy": 12,
+          "damaged": 24,
+          "brier": 0.15003731114915145,
+          "auc": 0.9305555555555556,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 8,
+          "damagedHighHealthy": 1
+        },
+        "candidate": {
+          "n": 36,
+          "healthy": 12,
+          "damaged": 24,
+          "brier": 0.1238965535645224,
+          "auc": 0.9756944444444444,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 6,
+          "damagedHighHealthy": 1
+        },
+        "candidateMinusParentCI": [
+          -0.03879209314175213,
+          -0.015630435071454812
+        ]
+      },
+      "cucumber": {
+        "current": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.06444873747769014,
+          "auc": 0.9872,
+          "healthyMisses": 5,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.04887383337551028,
+          "auc": 0.9952,
+          "healthyMisses": 4,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "candidate": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.05442122899457117,
+          "auc": 0.992,
+          "healthyMisses": 5,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "candidateMinusParentCI": [
+          -0.0022680274642290586,
+          0.012732213633382918
+        ]
+      },
+      "chili": {
+        "current": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.04495330221665332,
+          "auc": 1,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 3,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.05931454170741907,
+          "auc": 1,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 5,
+          "damagedHighHealthy": 0
+        },
+        "candidate": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.0583236028723805,
+          "auc": 1,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 5,
+          "damagedHighHealthy": 0
+        },
+        "candidateMinusParentCI": [
+          -0.005540798343893022,
+          0.0034076173248484744
+        ]
+      },
+      "guava": {
+        "current": {
+          "n": 35,
+          "healthy": 11,
+          "damaged": 24,
+          "brier": 0.043532943493870865,
+          "auc": 0.9924242424242424,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 2,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 35,
+          "healthy": 11,
+          "damaged": 24,
+          "brier": 0.06287360474320362,
+          "auc": 0.9734848484848485,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 1,
+          "damagedHighHealthy": 1
+        },
+        "candidate": {
+          "n": 35,
+          "healthy": 11,
+          "damaged": 24,
+          "brier": 0.06293820915726332,
+          "auc": 0.9772727272727273,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 1,
+          "damagedHighHealthy": 1
+        },
+        "candidateMinusParentCI": [
+          -0.0045289260604317975,
+          0.005574485635830191
+        ]
+      },
+      "mango": {
+        "current": {
+          "n": 45,
+          "healthy": 21,
+          "damaged": 24,
+          "brier": 0.006277318726410286,
+          "auc": 1,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 45,
+          "healthy": 21,
+          "damaged": 24,
+          "brier": 0.012952403508447377,
+          "auc": 1,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "candidate": {
+          "n": 45,
+          "healthy": 21,
+          "damaged": 24,
+          "brier": 0.011437148923230328,
+          "auc": 1,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "candidateMinusParentCI": [
+          -0.0036382636769812966,
+          0.00007020131402197939
+        ]
+      },
+      "cassava": {
+        "current": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.10216272237213989,
+          "auc": 1,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 11,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.0244051954661627,
+          "auc": 1,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 1,
+          "damagedHighHealthy": 0
+        },
+        "candidate": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.015844891719054482,
+          "auc": 1,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 1,
+          "damagedHighHealthy": 0
+        },
+        "candidateMinusParentCI": [
+          -0.01663021840120613,
+          -0.0017991437609652637
+        ]
+      },
+      "pineapple": {
+        "current": {
+          "n": 49,
+          "healthy": 24,
+          "damaged": 25,
+          "brier": 0.06304407661947295,
+          "auc": 1,
+          "healthyMisses": 6,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 49,
+          "healthy": 24,
+          "damaged": 25,
+          "brier": 0.08280875968375903,
+          "auc": 0.995,
+          "healthyMisses": 7,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "candidate": {
+          "n": 49,
+          "healthy": 24,
+          "damaged": 25,
+          "brier": 0.07670389875253025,
+          "auc": 0.9966666666666667,
+          "healthyMisses": 6,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "candidateMinusParentCI": [
+          -0.013188494660622439,
+          0.0010175418269099778
+        ]
+      }
+    },
+    "Fresh collection": {
+      "banana": {
+        "current": {
+          "n": 160,
+          "healthy": 80,
+          "damaged": 80,
+          "brier": 0.1557065047778453,
+          "auc": 0.8903125,
+          "healthyMisses": 31,
+          "damagedMajorityHealthy": 11,
+          "damagedHighHealthy": 2
+        },
+        "parent": {
+          "n": 160,
+          "healthy": 80,
+          "damaged": 80,
+          "brier": 0.17646423447703263,
+          "auc": 0.86875,
+          "healthyMisses": 32,
+          "damagedMajorityHealthy": 11,
+          "damagedHighHealthy": 2
+        },
+        "candidate": {
+          "n": 160,
+          "healthy": 80,
+          "damaged": 80,
+          "brier": 0.1772519684345636,
+          "auc": 0.8715625,
+          "healthyMisses": 36,
+          "damagedMajorityHealthy": 8,
+          "damagedHighHealthy": 3
+        },
+        "candidateMinusParentCI": [
+          -0.005457348232976306,
+          0.007215116102357062
+        ]
+      },
+      "papaya": {
+        "current": {
+          "n": 155,
+          "healthy": 78,
+          "damaged": 77,
+          "brier": 0.1451758310947002,
+          "auc": 0.8777888777888778,
+          "healthyMisses": 21,
+          "damagedMajorityHealthy": 16,
+          "damagedHighHealthy": 5
+        },
+        "parent": {
+          "n": 155,
+          "healthy": 78,
+          "damaged": 77,
+          "brier": 0.1317899491684151,
+          "auc": 0.8924408924408924,
+          "healthyMisses": 16,
+          "damagedMajorityHealthy": 16,
+          "damagedHighHealthy": 4
+        },
+        "candidate": {
+          "n": 155,
+          "healthy": 78,
+          "damaged": 77,
+          "brier": 0.13758930126091334,
+          "auc": 0.8981018981018981,
+          "healthyMisses": 19,
+          "damagedMajorityHealthy": 11,
+          "damagedHighHealthy": 2
+        },
+        "candidateMinusParentCI": [
+          -0.006772684688129328,
+          0.01910237562440304
+        ]
+      }
+    },
+    "Prior fresh-species regression": {
+      "sugarcane": {
+        "current": {
+          "n": 75,
+          "healthy": 36,
+          "damaged": 39,
+          "brier": 0.13577457739510237,
+          "auc": 0.9836182336182336,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 17,
+          "damagedHighHealthy": 3
+        },
+        "parent": {
+          "n": 75,
+          "healthy": 36,
+          "damaged": 39,
+          "brier": 0.14792994602275994,
+          "auc": 0.9501424501424501,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 19,
+          "damagedHighHealthy": 5
+        },
+        "candidate": {
+          "n": 75,
+          "healthy": 36,
+          "damaged": 39,
+          "brier": 0.15456760601982292,
+          "auc": 0.9330484330484331,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 17,
+          "damagedHighHealthy": 6
+        },
+        "candidateMinusParentCI": [
+          -0.0015023027097762045,
+          0.016058952816715558
+        ]
+      },
+      "betel": {
+        "current": {
+          "n": 80,
+          "healthy": 40,
+          "damaged": 40,
+          "brier": 0.11372133826925482,
+          "auc": 0.99125,
+          "healthyMisses": 15,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 80,
+          "healthy": 40,
+          "damaged": 40,
+          "brier": 0.042892164261210994,
+          "auc": 0.996875,
+          "healthyMisses": 1,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "candidate": {
+          "n": 80,
+          "healthy": 40,
+          "damaged": 40,
+          "brier": 0.044736269041455334,
+          "auc": 0.996875,
+          "healthyMisses": 2,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "candidateMinusParentCI": [
+          -0.0016732912624340774,
+          0.005711750866726642
+        ]
+      },
+      "groundnut": {
+        "current": {
+          "n": 80,
+          "healthy": 40,
+          "damaged": 40,
+          "brier": 0.08174300601453331,
+          "auc": 0.99625,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 6,
+          "damagedHighHealthy": 5
+        },
+        "parent": {
+          "n": 80,
+          "healthy": 40,
+          "damaged": 40,
+          "brier": 0.05724357667011296,
+          "auc": 0.985625,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 5,
+          "damagedHighHealthy": 4
+        },
+        "candidate": {
+          "n": 80,
+          "healthy": 40,
+          "damaged": 40,
+          "brier": 0.05833285897495664,
+          "auc": 0.98625,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 5,
+          "damagedHighHealthy": 4
+        },
+        "candidateMinusParentCI": [
+          -0.003790126573840553,
+          0.005788900290802004
+        ]
+      },
+      "taro": {
+        "current": {
+          "n": 52,
+          "healthy": 26,
+          "damaged": 26,
+          "brier": 0.18316212327366818,
+          "auc": 0.9556213017751479,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 15,
+          "damagedHighHealthy": 7
+        },
+        "parent": {
+          "n": 52,
+          "healthy": 26,
+          "damaged": 26,
+          "brier": 0.1561598556922024,
+          "auc": 0.9112426035502958,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 13,
+          "damagedHighHealthy": 1
+        },
+        "candidate": {
+          "n": 52,
+          "healthy": 26,
+          "damaged": 26,
+          "brier": 0.17185289190688538,
+          "auc": 0.8727810650887574,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 14,
+          "damagedHighHealthy": 2
+        },
+        "candidateMinusParentCI": [
+          -0.001108954765142618,
+          0.03847909152959532
+        ]
+      }
+    }
+  },
+  "v2": {
+    "Bintan regression": {
+      "banana": {
+        "current": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.24089635747876273,
+          "auc": 0.7328,
+          "healthyMisses": 12,
+          "damagedMajorityHealthy": 4,
+          "damagedHighHealthy": 3
+        },
+        "parent": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.15031995672584827,
+          "auc": 0.8704,
+          "healthyMisses": 6,
+          "damagedMajorityHealthy": 5,
+          "damagedHighHealthy": 2
+        },
+        "candidate": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.13725444963987557,
+          "auc": 0.8944,
+          "healthyMisses": 5,
+          "damagedMajorityHealthy": 5,
+          "damagedHighHealthy": 2
+        },
+        "candidateMinusParentCI": [
+          -0.022970992838483358,
+          -0.004654599430846206
+        ]
+      },
+      "papaya": {
+        "current": {
+          "n": 36,
+          "healthy": 12,
+          "damaged": 24,
+          "brier": 0.17819563979711178,
+          "auc": 0.8125,
+          "healthyMisses": 8,
+          "damagedMajorityHealthy": 3,
+          "damagedHighHealthy": 1
+        },
+        "parent": {
+          "n": 36,
+          "healthy": 12,
+          "damaged": 24,
+          "brier": 0.12527157467517375,
+          "auc": 0.9513888888888888,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 7,
+          "damagedHighHealthy": 3
+        },
+        "candidate": {
+          "n": 36,
+          "healthy": 12,
+          "damaged": 24,
+          "brier": 0.121948894311864,
+          "auc": 0.9791666666666666,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 7,
+          "damagedHighHealthy": 2
+        },
+        "candidateMinusParentCI": [
+          -0.012348783179530415,
+          0.004625182160928728
+        ]
+      },
+      "cucumber": {
+        "current": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.14381598815938618,
+          "auc": 0.9584,
+          "healthyMisses": 10,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.07032350345763005,
+          "auc": 0.9776,
+          "healthyMisses": 4,
+          "damagedMajorityHealthy": 1,
+          "damagedHighHealthy": 0
+        },
+        "candidate": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.08001716452610656,
+          "auc": 0.9728,
+          "healthyMisses": 4,
+          "damagedMajorityHealthy": 2,
+          "damagedHighHealthy": 0
+        },
+        "candidateMinusParentCI": [
+          0.004258304869102901,
+          0.016510296337255693
+        ]
+      },
+      "chili": {
+        "current": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.06753002852135487,
+          "auc": 0.9856,
+          "healthyMisses": 1,
+          "damagedMajorityHealthy": 2,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.10376968220685417,
+          "auc": 0.9472,
+          "healthyMisses": 2,
+          "damagedMajorityHealthy": 7,
+          "damagedHighHealthy": 0
+        },
+        "candidate": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.10066127355414616,
+          "auc": 0.9552,
+          "healthyMisses": 2,
+          "damagedMajorityHealthy": 6,
+          "damagedHighHealthy": 0
+        },
+        "candidateMinusParentCI": [
+          -0.01075597990018041,
+          0.0036465269511845606
+        ]
+      },
+      "guava": {
+        "current": {
+          "n": 35,
+          "healthy": 11,
+          "damaged": 24,
+          "brier": 0.08189722430974497,
+          "auc": 0.9431818181818182,
+          "healthyMisses": 1,
+          "damagedMajorityHealthy": 3,
+          "damagedHighHealthy": 2
+        },
+        "parent": {
+          "n": 35,
+          "healthy": 11,
+          "damaged": 24,
+          "brier": 0.12130431694098524,
+          "auc": 0.9393939393939394,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 5,
+          "damagedHighHealthy": 3
+        },
+        "candidate": {
+          "n": 35,
+          "healthy": 11,
+          "damaged": 24,
+          "brier": 0.11743768076308196,
+          "auc": 0.9393939393939394,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 5,
+          "damagedHighHealthy": 3
+        },
+        "candidateMinusParentCI": [
+          -0.008274479247937866,
+          0.00016348601024493642
+        ]
+      },
+      "mango": {
+        "current": {
+          "n": 45,
+          "healthy": 21,
+          "damaged": 24,
+          "brier": 0.015094037262605239,
+          "auc": 1,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 45,
+          "healthy": 21,
+          "damaged": 24,
+          "brier": 0.03744983859682491,
+          "auc": 0.9940476190476191,
+          "healthyMisses": 1,
+          "damagedMajorityHealthy": 1,
+          "damagedHighHealthy": 0
+        },
+        "candidate": {
+          "n": 45,
+          "healthy": 21,
+          "damaged": 24,
+          "brier": 0.03796913453023387,
+          "auc": 0.9940476190476191,
+          "healthyMisses": 1,
+          "damagedMajorityHealthy": 1,
+          "damagedHighHealthy": 0
+        },
+        "candidateMinusParentCI": [
+          -0.0033507283800295194,
+          0.004325711080526168
+        ]
+      },
+      "cassava": {
+        "current": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.048901026116713604,
+          "auc": 0.9968,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 2,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.0791857485884422,
+          "auc": 0.9552,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 5,
+          "damagedHighHealthy": 2
+        },
+        "candidate": {
+          "n": 50,
+          "healthy": 25,
+          "damaged": 25,
+          "brier": 0.07137733566492999,
+          "auc": 0.9616,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 4,
+          "damagedHighHealthy": 2
+        },
+        "candidateMinusParentCI": [
+          -0.011868008088942415,
+          -0.003799551056803615
+        ]
+      },
+      "pineapple": {
+        "current": {
+          "n": 49,
+          "healthy": 24,
+          "damaged": 25,
+          "brier": 0.24247754604304983,
+          "auc": 0.9483333333333334,
+          "healthyMisses": 15,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 49,
+          "healthy": 24,
+          "damaged": 25,
+          "brier": 0.08607551473022543,
+          "auc": 0.9933333333333333,
+          "healthyMisses": 5,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "candidate": {
+          "n": 49,
+          "healthy": 24,
+          "damaged": 25,
+          "brier": 0.08834278370926732,
+          "auc": 0.9916666666666667,
+          "healthyMisses": 5,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "candidateMinusParentCI": [
+          -0.002645280395172012,
+          0.007275874436991517
+        ]
+      }
+    },
+    "Fresh collection": {
+      "banana": {
+        "current": {
+          "n": 160,
+          "healthy": 80,
+          "damaged": 80,
+          "brier": 0.11054922138808883,
+          "auc": 0.925,
+          "healthyMisses": 14,
+          "damagedMajorityHealthy": 11,
+          "damagedHighHealthy": 2
+        },
+        "parent": {
+          "n": 160,
+          "healthy": 80,
+          "damaged": 80,
+          "brier": 0.140858733797955,
+          "auc": 0.8884375,
+          "healthyMisses": 20,
+          "damagedMajorityHealthy": 13,
+          "damagedHighHealthy": 2
+        },
+        "candidate": {
+          "n": 160,
+          "healthy": 80,
+          "damaged": 80,
+          "brier": 0.14369358311608402,
+          "auc": 0.884375,
+          "healthyMisses": 21,
+          "damagedMajorityHealthy": 12,
+          "damagedHighHealthy": 3
+        },
+        "candidateMinusParentCI": [
+          -0.0011449944010386778,
+          0.0067516837833370815
+        ]
+      },
+      "papaya": {
+        "current": {
+          "n": 155,
+          "healthy": 78,
+          "damaged": 77,
+          "brier": 0.4257593790288538,
+          "auc": 0.5303030303030303,
+          "healthyMisses": 73,
+          "damagedMajorityHealthy": 3,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 155,
+          "healthy": 78,
+          "damaged": 77,
+          "brier": 0.3703378683163489,
+          "auc": 0.5071595071595072,
+          "healthyMisses": 69,
+          "damagedMajorityHealthy": 8,
+          "damagedHighHealthy": 1
+        },
+        "candidate": {
+          "n": 155,
+          "healthy": 78,
+          "damaged": 77,
+          "brier": 0.322153127569466,
+          "auc": 0.5616050616050616,
+          "healthyMisses": 62,
+          "damagedMajorityHealthy": 14,
+          "damagedHighHealthy": 1
+        },
+        "candidateMinusParentCI": [
+          -0.07192592708460048,
+          -0.020381313486128125
+        ]
+      }
+    },
+    "Prior fresh-species regression": {
+      "sugarcane": {
+        "current": {
+          "n": 75,
+          "healthy": 36,
+          "damaged": 39,
+          "brier": 0.20142081765982484,
+          "auc": 0.8497150997150997,
+          "healthyMisses": 22,
+          "damagedMajorityHealthy": 4,
+          "damagedHighHealthy": 1
+        },
+        "parent": {
+          "n": 75,
+          "healthy": 36,
+          "damaged": 39,
+          "brier": 0.14947264070552532,
+          "auc": 0.8632478632478633,
+          "healthyMisses": 6,
+          "damagedMajorityHealthy": 8,
+          "damagedHighHealthy": 2
+        },
+        "candidate": {
+          "n": 75,
+          "healthy": 36,
+          "damaged": 39,
+          "brier": 0.1401352040773067,
+          "auc": 0.8782051282051282,
+          "healthyMisses": 5,
+          "damagedMajorityHealthy": 8,
+          "damagedHighHealthy": 2
+        },
+        "candidateMinusParentCI": [
+          -0.01656933448546336,
+          -0.001486749271752533
+        ]
+      },
+      "betel": {
+        "current": {
+          "n": 80,
+          "healthy": 40,
+          "damaged": 40,
+          "brier": 0.18392533567449246,
+          "auc": 0.961875,
+          "healthyMisses": 21,
+          "damagedMajorityHealthy": 0,
+          "damagedHighHealthy": 0
+        },
+        "parent": {
+          "n": 80,
+          "healthy": 40,
+          "damaged": 40,
+          "brier": 0.13473987570544382,
+          "auc": 0.950625,
+          "healthyMisses": 12,
+          "damagedMajorityHealthy": 1,
+          "damagedHighHealthy": 0
+        },
+        "candidate": {
+          "n": 80,
+          "healthy": 40,
+          "damaged": 40,
+          "brier": 0.13934375177680808,
+          "auc": 0.944375,
+          "healthyMisses": 15,
+          "damagedMajorityHealthy": 1,
+          "damagedHighHealthy": 0
+        },
+        "candidateMinusParentCI": [
+          -0.00045972081996098165,
+          0.009484880988893779
+        ]
+      },
+      "groundnut": {
+        "current": {
+          "n": 80,
+          "healthy": 40,
+          "damaged": 40,
+          "brier": 0.1105039251659889,
+          "auc": 0.928125,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 13,
+          "damagedHighHealthy": 3
+        },
+        "parent": {
+          "n": 80,
+          "healthy": 40,
+          "damaged": 40,
+          "brier": 0.07834734535169288,
+          "auc": 0.96625,
+          "healthyMisses": 0,
+          "damagedMajorityHealthy": 6,
+          "damagedHighHealthy": 2
+        },
+        "candidate": {
+          "n": 80,
+          "healthy": 40,
+          "damaged": 40,
+          "brier": 0.07579752108312117,
+          "auc": 0.97,
+          "healthyMisses": 1,
+          "damagedMajorityHealthy": 4,
+          "damagedHighHealthy": 2
+        },
+        "candidateMinusParentCI": [
+          -0.00954755222220643,
+          0.005923965272823702
+        ]
+      },
+      "taro": {
+        "current": {
+          "n": 52,
+          "healthy": 26,
+          "damaged": 26,
+          "brier": 0.15898654538936424,
+          "auc": 0.8698224852071006,
+          "healthyMisses": 4,
+          "damagedMajorityHealthy": 9,
+          "damagedHighHealthy": 2
+        },
+        "parent": {
+          "n": 52,
+          "healthy": 26,
+          "damaged": 26,
+          "brier": 0.1944181714167776,
+          "auc": 0.8653846153846154,
+          "healthyMisses": 1,
+          "damagedMajorityHealthy": 16,
+          "damagedHighHealthy": 5
+        },
+        "candidate": {
+          "n": 52,
+          "healthy": 26,
+          "damaged": 26,
+          "brier": 0.20194049814970733,
+          "auc": 0.8831360946745562,
+          "healthyMisses": 1,
+          "damagedMajorityHealthy": 17,
+          "damagedHighHealthy": 6
+        },
+        "candidateMinusParentCI": [
+          -0.008848564297949486,
+          0.026163839087364582
+        ]
+      }
+    }
+  }
+}

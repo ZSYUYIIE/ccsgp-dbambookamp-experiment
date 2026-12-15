@@ -1,0 +1,13 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const read=p=>JSON.parse(fs.readFileSync(p)),edit=(p,f)=>fs.writeFileSync(p,f(fs.readFileSync(p,'utf8')));
+const bundle=read('mobile-test/trained-heads.json'),general=read('results/general/sig-candidate.json');
+for(const crop of Object.keys(bundle.siglip.heads))assert.deepEqual(bundle.siglip.heads[crop],general.heads[crop]);
+assert.deepEqual(bundle.siglip.leaf,general.leaf);
+bundle.siglip.heads.other=general.heads.other;
+fs.writeFileSync('mobile-test/trained-heads.json',JSON.stringify(bundle));
+edit('mobile-test/index.html',s=>s.replace('Cek Daun · Six-crop test','Cek Daun · Leaf check').replace('Six-crop test','Leaf checks').replace('data-id="Enam tanaman"','data-id="Pemeriksaan daun"').replace('</div>\n        <label for="mode"','  <label class="other-plant"><input type="radio" name="plant" value="other"><span data-id="Tanaman lain">Other plants</span></label>\n        </div>\n        <div id="otherNote" class="preview-label" hidden data-id="Eksperimental · Cek mendalam">Experimental · Detailed check</div>\n        <label for="mode"').replace('../trained/" data-id="Buka versi cadangan"','../mobile-backup/" data-id="Buka versi cadangan"').replaceAll('conservative-1','other-plants-1'));
+edit('mobile-test/checker.js',s=>s.replace("fetch('./trained-heads.json')","fetch('./trained-heads.json?v=other-plants-1')"));
+edit('mobile-test/sw.js',s=>s.replace("'cek-daun-mobile-test-v2'","'cek-daun-mobile-test-other-1'").replaceAll('conservative-1','other-plants-1').replace("'trained-heads.json'","'trained-heads.json?v=other-plants-1'"));
+edit('mobile-backup/sw.js',s=>s.replaceAll('cek-daun-mobile-test-','cek-daun-mobile-backup-'));
+edit('mobile-backup/manifest.webmanifest',s=>s.replaceAll('Cek Daun · Field Test','Cek Daun · Six Crop Backup').replaceAll('Cek Daun Test','Cek Daun Backup'));
+console.log('Added SigLIP other head. Six crop heads and leaf classifier preserved.');

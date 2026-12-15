@@ -1,0 +1,11 @@
+{
+  "audit-sample.json": "7309ea25c1f4fbb301bcfbb7d184dcdfa24c908cc75c568ae0b2b12651d5d0f9",
+  "backup-SHA256.json": "fb5651515c0295e974f7745486014ed89c95a470ae3a987f2e2ff75487d00f50",
+  "excluded.json": "5b85ee6a9f24e7446753d6540f5df4163bd7ba22bd39d91fba3c6a9a27ecfc31",
+  "fit.json": "a1ef7bb63c9591bb8ed2f75cc48420def04846d8deaaf736aef21204f7e69943",
+  "locked-candidates.json": "ff7469525dcd8fac084bd80638b86023ffd3173752eec26d008c5559d3acbbf5",
+  "mobilenetv2-candidate.json": "5276067bcfd6cfee846641688ca73b525df9b9f3b8e05ecaa0bd11d991c8769a",
+  "protocol.json": "2af8b204c73819c4ebc81cc44398774d4a3283b008e0c97a17a7ef3788ac03ee",
+  "report.json": "4308f530b22f53f7a4c6ddfe9d8139c72d7db2850956470f848c408da771238c",
+  "siglip-candidate.json": "bced84f6a65a9174fcb4f8acd8b49f98e9eec22bd8a3266f3aa48645bef16327"
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model test page · Cek Daun</title>
+  <!-- Team tool: the library loads from a CDN, so this page needs internet.
+       The staff app (app/) self-hosts it in app/vendor/ and works offline. -->
+  <script type="importmap">
+    { "imports": { "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2" } }
+  </script>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #1d2a1d; background: #f6f8f3; }
+    body { margin: 0 auto; max-width: 760px; padding: 12px; }
+    h1 { font-size: 1.25rem; margin: 0 0 4px; }
+    h2 { font-size: 1.05rem; margin: 0 0 8px; }
+    section { background: #fff; border: 1px solid #d9e2d0; border-radius: 10px; padding: 12px; margin: 12px 0; }
+    label { display: inline-block; margin: 4px 12px 4px 0; }
+    button, .filebtn { font-size: 1rem; padding: 10px 14px; border-radius: 8px; border: 0; background: #2f6b2f; color: #fff; cursor: pointer; margin: 4px 6px 4px 0; display: inline-block; }
+    button:disabled { background: #9aa99a; cursor: default; }
+    .filebtn input { display: none; }
+    .filebtn.off { background: #9aa99a; cursor: default; }
+    .hint { color: #b35900; font-size: 0.9rem; }
+    .muted { color: #5b6b5b; font-size: 0.9rem; }
+    .verdict { font-size: 1.4rem; font-weight: 700; margin: 8px 0 2px; }
+    .healthy { color: #1f7a1f; } .stressed { color: #b35900; } .unsure { color: #555; }
+    img.preview { max-width: 100%; max-height: 300px; border-radius: 8px; display: block; margin: 8px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+    th, td { border-bottom: 1px solid #e3e9dc; padding: 4px; text-align: left; vertical-align: top; }
+    .bar { height: 10px; background: #2f6b2f; border-radius: 4px; }
+    .scroll { overflow-x: auto; }
+    input[type=number] { width: 4.5em; }
+    pre { white-space: pre-wrap; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <h1>Model test page (CLIP / SigLIP)</h1>
+  <p class="muted">For the team only: not the final app. Photos stay on this phone; only the model files are downloaded.</p>
+
+  <section>
+    <h2>1. Load the model</h2>
+    <label>Model <select id="model"></select></label>
+    <label>Backend <select id="device"></select></label>
+    <label>Precision <select id="dtype">
+      <option value="q8">q8 (int8, works everywhere)</option>
+      <option value="fp16">fp16 (WebGPU)</option>
+      <option value="q4f16">q4f16 (WebGPU, smallest)</option>
+      <option value="fp32">fp32 (largest)</option>
+    </select></label>
+    <br><button id="load">Load model</button>
+    <div id="loadStatus" class="muted"></div>
+    <div id="deviceInfo" class="muted"></div>
+  </section>
+
+  <section>
+    <h2>2. Check one leaf</h2>
+    <label>Species <select id="species"></select></label><br>
+    <label class="filebtn off">📷 Take a photo
+      <input id="single" type="file" accept="image/*" capture="environment" disabled>
+    </label>
+    <label class="filebtn off">🖼️ Pick from gallery
+      <input id="singleGallery" type="file" accept="image/*" disabled>
+    </label>
+    <div class="hint needs-model">Tap "Load model" in step 1 first and wait until it says "Loaded".</div>
+    <div id="singleOut"></div>
+  </section>
+
+  <section>
+    <h2>3. Batch test</h2>
+    <p class="muted">Pick many photos of the species above (results go into a CSV you fill in with labels), or run the bundled sample set, which has labels.</p>
+    <label class="filebtn off">🖼️ Pick several photos
+      <input id="batch" type="file" accept="image/*" multiple disabled>
+    </label>
+    <button id="sample" disabled>Run sample set</button>
+    <div class="hint needs-model">Tap "Load model" in step 1 first.</div>
+    <button id="csv" disabled>Download CSV</button>
+    <div id="batchStatus" class="muted"></div>
+    <div id="timing" class="muted"></div>
+    <div id="summary" class="scroll"></div>
+    <div id="batchOut" class="scroll"></div>
+  </section>
+
+  <section>
+    <h2>Verdict settings</h2>
+    <p class="muted">Changing these re-scores the photos already checked; no need to run them again. Loading a model fills in that model's margins from config/prompts.json.</p>
+    <label>Group method <select id="groupMethod"><option value="max">max</option><option value="mean">mean</option></select></label>
+    <label>Healthy margin <input id="healthyMargin" type="number" step="0.05" min="0" max="1"></label>
+    <label>Stressed margin <input id="stressedMargin" type="number" step="0.05" min="0" max="1"></label>
+    <label>Not-a-leaf max <input id="notLeafMax" type="number" step="0.05" min="0" max="1"></label>
+    <label><input id="qualityOn" type="checkbox" checked> Photo-quality check (as in the app; thresholds in config/prompts.json)</label>
+  </section>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "seed": "banana-papaya-v1",
+  "task": "Other plants condition classifier; encoders, leaf detector and six named heads unchanged",
+  "trainingSources": [
+    "BananaLSD raw Bangladesh",
+    "banana disease Tanzania",
+    "BDPapayaLeaf detection single-condition frames"
+  ],
+  "freshFinalSources": [
+    "BLADE India banana via author Kaggle mirror",
+    "Agri-Vision4 original papaya via author Kaggle collection"
+  ],
+  "capPerConditionTraining": 120,
+  "capPerConditionFreshTest": 80,
+  "split": "Whole fresh final sources excluded; grouped source row/file blocks for new-source validation; prior Bintan 365 kept entirely for regression evaluation",
+  "parents": {
+    "sig": "expanded softened SigLIP",
+    "v2": "expanded raw MobileNetV2"
+  },
+  "selection": "Fit a small grid on training only and choose by held-out development validation. Preserve non-target behaviour using original general training examples with soft parent labels. No fitting, calibration or selection on Bintan or fresh final predictions.",
+  "lambdas": [
+    0.1,
+    1
+  ],
+  "replayWeights": [
+    2,
+    8
+  ],
+  "temperatures": [
+    1,
+    2
+  ],
+  "regressionToleranceBrier": 0.01,
+  "report": "Compare deployed baseline, expanded parent and new candidates on all eight Bintan crops plus entirely held-out banana and papaya collections; do not deploy automatically.",
+  "availabilityAmendment": "Before feature extraction, fitting or new-photo predictions: Al Banna raw archive inaccessible from public download endpoint; omit rather than substitute augmented copies. Add one independent papaya training collection to existing papaya training source. Preserve the whole Agri-Vision4 papaya collection for final evaluation.",
+  "residualDetails": "Fit regularised delta logits with frozen parent logits as offsets. Temperature scales the residual only; folded into one standard-size classifier. Non-target replay uses frozen parent probabilities as soft targets. Select the best mean banana/papaya validation Brier among candidates improving both and with no non-target validation crop worsening by more than 0.01; if none qualify, report the least-regressing candidate without calling it a replacement.",
+  "visualAuditAmendment": "Before fitting or new image prediction, inspect 72 class-stratified new training images and all 120 BDPapaya healthy references. Omit 23 visually ambiguous healthy references with yellow/brown tissue; preserve original labels and log exclusions. Natural papaya leaf lobes are not treated as damage. Disease identities are not independently certified.",
+  "validationAmendment": "Before fitting: grouped hash splitting initially omitted BananaLSD healthy validation. Stratify the deterministic 20% block draw by each source label, union selected blocks across boundary labels, and keep each complete block on one side. Validation Brier gives equal mass to condition and source cells within each crop."
+}
