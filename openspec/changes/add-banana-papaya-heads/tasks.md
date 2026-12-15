@@ -52,7 +52,12 @@
 
 ## 4. Confirmation collection
 
-- [ ] 4.1 Collect the confirmation photos for each crop (farm photos preferred; otherwise public collections that meet the spec). Run the similarity screen against every earlier photo and record the provenance in a local manifest, with no photos committed. Verify each crop has ≥ 30 healthy and ≥ 30 damaged photos with natural backgrounds, or record that confirmation is missing.
+- [x] 4.1 Collect the confirmation photos for each crop (farm photos preferred; otherwise public collections that meet the spec). Run the similarity screen against every earlier photo and record the provenance in a local manifest, with no photos committed. Verify each crop has ≥ 30 healthy and ≥ 30 damaged photos with natural backgrounds, or record that confirmation is missing.
+
+> Done 15 Dec, search and screen only (nothing scored). List: `lab/bp2/confirmation-candidates.md`; counts: `lab/bp2/confirmation-screen.json`; local manifest: `data/bp2-confirm/manifest.json` (gitignored, added to `.gitignore`).
+> - **Banana:** Banana_Leaf_Disease_Dataset_Bangladesh (Mendeley `wfzpdmc5vx`, CC BY 4.0, phone photos in the field) qualifies with 107 healthy and 314 damaged after the screen. Three other banana collections were rejected: Tamil Nadu (contains BananaLSD, BLADE and Tanzania photos), Kaggle Banana Disease Recognition (augmented) and nutrient deficiency (black backgrounds).
+> - **Papaya: confirmation missing.** Every public collection found contains earlier development photos. The Rajasthan sets (PSMCMD, Chilli-Papaya MCMD, TriCrop-Field) hold rotated BDPapayaLeaf copies, the Dhaka combined set holds Agri-Vision4 photos, and AgML papaya Bd holds BDPapayaLeaf photos. Farm photos from the owner are needed.
+> - **Changes from the plan:** `eval/bp2-screen.mjs` uses the `eval/bp-screen.mjs` thresholds against `lab/bp2/known-thumbs.json`, and also checks rotated and mirrored versions, because the Rajasthan sets rotate their copies. Large collections were screened on deterministic samples; task 4.2 or 5.1 must screen any further photos it adds.
 - [ ] 4.2 Define the bootstrap blocks (same plant or original photo) for each confirmation collection. Verify that patches from one original photo share a block.
 
 ## 5. Confirmation and decision
